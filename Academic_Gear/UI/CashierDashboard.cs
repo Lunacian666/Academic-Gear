@@ -36,6 +36,7 @@ namespace UI
 
         private void StyleGridHeaders()
         {
+            dgvCashierItems.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             dgvCashierItems.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(147, 196, 236);
             dgvCashierItems.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
             dgvCashierItems.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
