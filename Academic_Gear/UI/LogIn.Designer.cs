@@ -18,6 +18,8 @@
         private void InitializeComponent()
         {
             this.panelLogin = new System.Windows.Forms.Panel();
+            this.chkboxShowPassword = new System.Windows.Forms.CheckBox();
+            this.panelTop = new System.Windows.Forms.Panel();
             this.lblAcademicGear = new System.Windows.Forms.Label();
             this.lblPass = new System.Windows.Forms.Label();
             this.lblUsername = new System.Windows.Forms.Label();
@@ -25,8 +27,6 @@
             this.txtUsername = new System.Windows.Forms.TextBox();
             this.lblWelcome = new System.Windows.Forms.Label();
             this.btnLogIn = new System.Windows.Forms.Button();
-            this.panelTop = new System.Windows.Forms.Panel();
-            this.chkboxShowPassword = new System.Windows.Forms.CheckBox();
             this.panelLogin.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -47,6 +47,27 @@
             this.panelLogin.Size = new System.Drawing.Size(600, 500);
             this.panelLogin.TabIndex = 9;
             this.panelLogin.Paint += new System.Windows.Forms.PaintEventHandler(this.panelLogin_Paint);
+            // 
+            // chkboxShowPassword
+            // 
+            this.chkboxShowPassword.AutoSize = true;
+            this.chkboxShowPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkboxShowPassword.Location = new System.Drawing.Point(141, 368);
+            this.chkboxShowPassword.Name = "chkboxShowPassword";
+            this.chkboxShowPassword.Size = new System.Drawing.Size(136, 22);
+            this.chkboxShowPassword.TabIndex = 17;
+            this.chkboxShowPassword.Text = "Show Password";
+            this.chkboxShowPassword.UseVisualStyleBackColor = true;
+            this.chkboxShowPassword.CheckedChanged += new System.EventHandler(this.chkboxShowPassword_CheckedChanged);
+            // 
+            // panelTop
+            // 
+            this.panelTop.BackColor = System.Drawing.Color.RoyalBlue;
+            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelTop.Location = new System.Drawing.Point(0, 0);
+            this.panelTop.Name = "panelTop";
+            this.panelTop.Size = new System.Drawing.Size(600, 8);
+            this.panelTop.TabIndex = 16;
             // 
             // lblAcademicGear
             // 
@@ -123,27 +144,6 @@
             this.btnLogIn.UseVisualStyleBackColor = false;
             this.btnLogIn.Click += new System.EventHandler(this.btnLogIn_Click_1);
             // 
-            // panelTop
-            // 
-            this.panelTop.BackColor = System.Drawing.Color.RoyalBlue;
-            this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(600, 8);
-            this.panelTop.TabIndex = 16;
-            // 
-            // chkboxShowPassword
-            // 
-            this.chkboxShowPassword.AutoSize = true;
-            this.chkboxShowPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkboxShowPassword.Location = new System.Drawing.Point(141, 368);
-            this.chkboxShowPassword.Name = "chkboxShowPassword";
-            this.chkboxShowPassword.Size = new System.Drawing.Size(136, 22);
-            this.chkboxShowPassword.TabIndex = 17;
-            this.chkboxShowPassword.Text = "Show Password";
-            this.chkboxShowPassword.UseVisualStyleBackColor = true;
-            this.chkboxShowPassword.CheckedChanged += new System.EventHandler(this.chkboxShowPassword_CheckedChanged);
-            // 
             // LogInAdmin
             // 
             this.AcceptButton = this.btnLogIn;
@@ -151,7 +151,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(1904, 1041);
+            this.ClientSize = new System.Drawing.Size(1264, 681);
             this.Controls.Add(this.panelLogin);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4);
@@ -159,7 +159,6 @@
             this.Name = "LogInAdmin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "LogIn";
-            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.LogInAdmin_Load);
             this.panelLogin.ResumeLayout(false);
             this.panelLogin.PerformLayout();

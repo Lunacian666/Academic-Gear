@@ -95,18 +95,24 @@
       <DependentUpon>ProductRegistrations.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="ReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportsForm.Designer.cs">
+      <DependentUpon>ReportsForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Session.cs" />
+    <Compile Include="SupplierManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SupplierManagement.Designer.cs">
+      <DependentUpon>SupplierManagement.cs</DependentUpon>
+    </Compile>
     <Compile Include="UiPrompts.cs" />
     <Compile Include="ProfileEditor.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="SupplierManagement.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="StockAvailability.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ReportsForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
