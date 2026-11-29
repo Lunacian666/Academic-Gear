@@ -1,103 +1,144 @@
-using System;
-using System.Data;
-using System.Drawing;
+﻿using System;
 using System.Windows.Forms;
 using BusinessLogic.Repository;
 
 namespace UI
 {
-    public sealed class SupplierManagement : Form
+    public partial class SupplierManagement : Form
     {
         private readonly SupplierRepo suppliers = new SupplierRepo();
-        private readonly DataGridView grid = new DataGridView();
-        private readonly TextBox name = new TextBox();
-        private readonly TextBox contact = new TextBox();
-        private readonly TextBox phone = new TextBox();
-        private int selectedId;
+        private readonly UserRepo users = new UserRepo();
+        private int selectedSupplierId = 0;
 
         public SupplierManagement()
         {
-            Text = "Supplier Management";
-            Size = new Size(930, 615);
-            StartPosition = FormStartPosition.CenterScreen;
-            var inputs = new Panel { Dock = DockStyle.Top, Height = 112, Padding = new Padding(10) };
-            var labels = new[] { "Supplier Name", "Contact Person", "Contact Number" };
-            var fields = new[] { name, contact, phone };
-            for (int i = 0; i < fields.Length; i++)
-            {
-                int x = 15 + i * 290;
-                inputs.Controls.Add(new Label { Text = labels[i], Location = new Point(x, 8), Width = 210 });
-                fields[i].Location = new Point(x, 30);
-                fields[i].Width = 270;
-                inputs.Controls.Add(fields[i]);
-            }
-            var save = new Button { Text = "Save / Update", Location = new Point(15, 68), Width = 130 };
-            var clear = new Button { Text = "New Supplier", Location = new Point(155, 68), Width = 120 };
-            var delete = new Button { Text = "Delete Selected", Location = new Point(285, 68), Width = 130 };
-            var refresh = new Button { Text = "Refresh", Location = new Point(425, 68), Width = 100 };
-            var back = new Button { Text = "Back", Location = new Point(535, 68), Width = 100 };
-            inputs.Controls.AddRange(new Control[] { save, clear, delete, refresh, back });
-            save.Click += Save;
-            clear.Click += (s, e) => Reset();
-            delete.Click += Delete;
-            refresh.Click += (s, e) => Reload();
-            back.Click += (s, e) => Close();
-            grid.Dock = DockStyle.Fill;
-            grid.ReadOnly = true;
-            grid.AllowUserToAddRows = false;
-            grid.MultiSelect = false;
-            grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            grid.SelectionChanged += (s, e) => SelectRow();
-            Controls.Add(grid);
-            Controls.Add(inputs);
-            Shown += (s, e) => Reload();
+            InitializeComponent();
+            Shown += (s, e) => LoadSuppliers();
         }
 
-        private void Reload()
+        private void BtnNewSupplier_Click(object sender, EventArgs e)
         {
-            try { grid.DataSource = suppliers.GetSuppliers(); Reset(); }
-            catch (Exception ex) { Error(ex); }
+            ClearForm();
         }
 
-        private void SelectRow()
+        private void BtnRefresh_Click(object sender, EventArgs e)
         {
-            DataRowView row = grid.CurrentRow?.DataBoundItem as DataRowView;
-            if (row == null) return;
-            selectedId = Convert.ToInt32(row["Id"]);
-            name.Text = Convert.ToString(row["SupplierName"]);
-            contact.Text = Convert.ToString(row["ContactPerson"]);
-            phone.Text = Convert.ToString(row["ContactNumber"]);
+            LoadSuppliers();
         }
 
-        private void Reset()
+        private void BtnBack_Click(object sender, EventArgs e)
         {
+            Close();
+        }
+
+        private void ClearForm()
+        {
+            selectedSupplierId = 0;
+            txtSupplierName.Clear();
+            txtContactPerson.Clear();
+            txtContactNumber.Clear();
             grid.ClearSelection();
-            grid.CurrentCell = null;
-            selectedId = 0;
-            name.Clear();
-            contact.Clear();
-            phone.Clear();
+            txtSupplierName.Focus();
         }
 
-        private void Save(object sender, EventArgs e)
+        private void Grid_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            try { suppliers.Save(selectedId, name.Text, contact.Text, phone.Text); Reload(); }
-            catch (Exception ex) { Error(ex); }
+            if (e.RowIndex < 0 || grid.Rows.Count == 0) return;
+
+            var row = grid.Rows[e.RowIndex];
+            selectedSupplierId = row.Cells["Id"]?.Value != null && int.TryParse(row.Cells["Id"].Value.ToString(), out int id)
+                ? id
+                : 0;
+
+            txtSupplierName.Text = row.Cells["SupplierName"]?.Value?.ToString() ?? string.Empty;
+            txtContactPerson.Text = row.Cells["ContactPerson"]?.Value?.ToString() ?? string.Empty;
+            txtContactNumber.Text = row.Cells["ContactNumber"]?.Value?.ToString() ?? string.Empty;
         }
 
-        private void Delete(object sender, EventArgs e)
+        private void BtnSaveUpdate_Click(object sender, EventArgs e)
         {
-            if (selectedId <= 0) { MessageBox.Show("Select a supplier."); return; }
-            if (MessageBox.Show("Delete selected supplier?", "Confirm", MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning) != DialogResult.Yes) return;
-            try { suppliers.Delete(selectedId); Reload(); }
-            catch (Exception ex) { Error(ex); }
+            try
+            {
+                suppliers.Save(
+                    selectedSupplierId,
+                    txtSupplierName.Text.Trim(),
+                    txtContactPerson.Text.Trim(),
+                    txtContactNumber.Text.Trim());
+
+                MessageBox.Show(
+                    selectedSupplierId == 0 ? "Supplier added." : "Supplier updated.",
+                    "Supplier Management");
+
+                ClearForm();
+                LoadSuppliers();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Supplier Management");
+            }
         }
 
-        private static void Error(Exception ex)
+        private void BtnDeleteSelected_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(ex.Message, "Supplier Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            int idToDelete = selectedSupplierId;
+            if (idToDelete <= 0 && grid.CurrentRow?.Cells["Id"]?.Value != null &&
+                int.TryParse(grid.CurrentRow.Cells["Id"].Value.ToString(), out int rowId))
+            {
+                idToDelete = rowId;
+            }
+
+            if (idToDelete <= 0)
+            {
+                MessageBox.Show("Select a supplier first.", "Supplier Management");
+                return;
+            }
+
+            string name = txtSupplierName.Text.Trim();
+            string prompt = string.IsNullOrWhiteSpace(name)
+                ? "Delete the selected supplier?"
+                : $"Delete supplier \"{name}\"?";
+
+            if (MessageBox.Show(prompt, "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                suppliers.Delete(idToDelete);
+                MessageBox.Show("Supplier deleted.", "Supplier Management");
+                ClearForm();
+                LoadSuppliers();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Supplier Management");
+            }
+        }
+
+        private void LoadSuppliers()
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(Session.Username))
+                {
+                    var profile = users.GetProfile(Session.Username);
+                    string rawUser = profile != null && !string.IsNullOrWhiteSpace(profile.Username)
+                        ? profile.Username.ToUpper()
+                        : Session.Username.ToUpper();
+
+                    lblAdminAcc.Text = rawUser == "ADMIN" ? "ADMINACC" : rawUser;
+                    lblAdministrator.Text = "ADMINISTRATOR";
+                }
+
+                grid.DataSource = suppliers.GetSuppliers();
+                if (grid.Columns["Id"] != null)
+                {
+                    grid.Columns["Id"].FillWeight = 10F;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Supplier Management Error");
+            }
         }
     }
 }
