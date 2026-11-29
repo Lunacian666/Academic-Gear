@@ -13,33 +13,22 @@ namespace UI
         public InventoryManagement()
         {
             InitializeComponent();
+            btnView.Click += btnView_Click;
+            btnEdit.Click += btnEdit_Click;
+            btnRemove.Click += btnRemove_Click;
             dgvProductManagement.ReadOnly = true;
             dgvProductManagement.AllowUserToAddRows = false;
             dgvProductManagement.MultiSelect = false;
             dgvProductManagement.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvProductManagement.AutoGenerateColumns = false;
             dgvProductManagement.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            AddAction("ViewProduct", "VIEW", "View");
-            AddAction("AddProductStock", "ADD STOCK", "Add Stock");
-            AddAction("EditProduct", "EDIT", "Edit");
-            AddAction("DeleteProduct", "DELETE", "Delete");
-            dgvProductManagement.CellContentClick += ProductClicked;
             btnSearchPN.Click += (s, e) => LoadProducts();
             txtSearchProduct.TextChanged += (s, e) => LoadProducts();
             txtSearchProduct.Enter += (s, e) => { if (txtSearchProduct.Text == "Search by product name...") txtSearchProduct.Clear(); };
             cmbCategories.SelectedIndexChanged += (s, e) => { if (!loading) LoadProducts(); };
             Shown += (s, e) => Reload();
             chkLowStock.CheckedChanged += (s, e) => LoadProducts();
-        }
 
-        private void AddAction(string name, string header, string value)
-        {
-            if (dgvProductManagement.Columns.Contains(name)) return;
-            dgvProductManagement.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = name, HeaderText = header, Text = value, UseColumnTextForButtonValue = true,
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-            });
         }
 
         private void Reload()
@@ -64,75 +53,41 @@ namespace UI
         private void LoadProducts()
         {
             if (loading) return;
+
             try
             {
-                string search = txtSearchProduct.Text == "Search by product name..." ? "" : txtSearchProduct.Text.Trim();
+                string search = txtSearchProduct.Text == "Search by Product Name..." ? "" : txtSearchProduct.Text.Trim();
                 int? category = (cmbCategories.SelectedItem as CategoryInfo)?.Id;
+
+                var productList = products.GetProducts(search, category);
+
+                //Filtering pag 5 or less na ang stocks
+                if (chkLowStock.Checked)
+                {
+                    productList = productList.Where(p => p.Quantity <= 5).ToList();
+                }
+
                 dgvProductManagement.Rows.Clear();
-                foreach (ProductInfo product in products.GetProducts(search, category))
+
+                foreach (ProductInfo product in productList)
                 {
-                    var productList = products.GetProducts(search, category);
+                    int row = dgvProductManagement.Rows.Add(
+                        product.ProductCode,
+                        product.ProductName,
+                        "",
+                        product.CategoryName,
+                        product.Price.ToString("N2"),
+                        product.Quantity);
 
-                    if (chkLowStock.Checked)
-                    {
-                        productList = productList
-                            .Where(p => p.Quantity < 5)
-                            .ToList();
-                    }
-
-                    foreach(ProductInfo productInfo in productList)
-                    {
-                        int row = dgvProductManagement.Rows.Add(
-                            product.ProductCode,
-                            product.ProductName,
-                            product.CategoryName,
-                            product.Price.ToString("N2"),
-                            product.Quantity);
-                        dgvProductManagement.Rows[row].Tag = product; 
-                    }
+                    dgvProductManagement.Rows[row].Tag = product;
                 }
             }
-            catch (Exception ex) { ShowError(ex); }
-        }
 
-        private void ProductClicked(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            ProductInfo product = dgvProductManagement.Rows[e.RowIndex].Tag as ProductInfo;
-            if (product == null) return;
-            string action = dgvProductManagement.Columns[e.ColumnIndex].Name;
-            try
+            catch (Exception ex)
             {
-                if (action == "ViewProduct")
-                    MessageBox.Show("Code: " + product.ProductCode + "\nName: " + product.ProductName +
-                        "\nCategory: " + product.CategoryName + "\nUnit: " + product.UnitOfMeasure +
-                        "\nPrice: " + product.Price.ToString("N2") + "\nStock: " + product.Quantity,
-                        "Product Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                else if (action == "AddProductStock")
-                {
-                    using (var form = new AddStock(product))
-                        if (form.ShowDialog(this) == DialogResult.OK) LoadProducts();
-                }
-                else if (action == "EditProduct") OpenProduct(product.Id);
-                else if (action == "DeleteProduct")
-                {
-                    if (MessageBox.Show("Delete " + product.ProductName + "?", "Delete Product",
-                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
-                    products.DeleteProduct(product.Id);
-                    LoadProducts();
-                }
+                ShowError(ex);
             }
-            catch (Exception ex) { ShowError(ex); }
         }
-
-        private void OpenProduct(int id)
-        {
-            var form = new ProductRegistrations(id);
-            form.FormClosed += (s, e) => { Show(); Reload(); };
-            form.Show();
-            Hide();
-        }
-
         private void btnBack_Click(object sender, EventArgs e) { Close(); }
 
         private static void ShowError(Exception ex)
@@ -142,7 +97,81 @@ namespace UI
 
         private void btnView_Click(object sender, EventArgs e)
         {
+            ProductInfo product = GetSelectedProduct();
+            if(product == null) return;
 
+            MessageBox.Show(
+                "PRODUCT DETAILS\n\n" +
+                "Product Code: " + product.ProductCode + "\n" +
+                "Product Name: " + product.ProductName + "\n" +
+                "Category: " + product.CategoryName + "\n" +
+                "Unit: " + product.UnitOfMeasure + "\n" +
+                "Price: " + product.Price.ToString("N2") + "\n" +
+                "Available Stock: " + product.Quantity, "View Product", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private ProductInfo GetSelectedProduct()
+        {
+            if (dgvProductManagement.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(
+                    "Please select a product first.",
+                    "No Product Selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return null;
+            }
+
+            return dgvProductManagement.SelectedRows[0].Tag as ProductInfo;
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            ProductInfo product = GetSelectedProduct();
+            if (product == null) return;
+            OpenProduct(product.Id);
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            ProductInfo product = GetSelectedProduct();
+            if (product == null) return;
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to remove this product?\n\n" +
+                "Product Name: " + product.ProductName +
+                "\nProduct Code: " + product.ProductCode,
+                "Confirm Product Removal",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    products.DeleteProduct(product.Id);
+
+                    MessageBox.Show(
+                        "Product removed successfully!",
+                        "Success",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Reload();
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex);
+                }
+            }
+        }
+
+        private void OpenProduct(int id)
+        {
+            var form = new ProductRegistrations(id);
+            form.FormClosed += (s, e) =>
+            {
+                Show();
+                Reload();
+            };
+            form.Show();
+            Hide();
         }
     }
 }
