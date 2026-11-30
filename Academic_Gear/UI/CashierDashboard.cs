@@ -21,7 +21,6 @@ namespace UI
 
             FormClosed += CashierDashboard_FormClosed;
             btnReceipt.Click += (s, e) => OpenChild(new SearchReceipt());
-            btnSalesHistory.Click += (s, e) => OpenChild(new SalesHistory());
             btnManageAccount.Click += (s, e) => OpenChild(new ManageAccountCashier());
             btnHome.Click += (s, e) =>
             {

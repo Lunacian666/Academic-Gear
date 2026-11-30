@@ -43,20 +43,23 @@ namespace UI
                 cmbSupplier.DataSource = products.GetSuppliers();
                 cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
                 cmbSupplier.SelectedIndex = -1;
+
                 if (editingId > 0)
                 {
                     ProductInfo product = products.GetProduct(editingId);
                     if (product == null) { MessageBox.Show("Product no longer exists."); Close(); return; }
                     txtProductCode.Text = product.ProductCode;
                     txtProductName.Text = product.ProductName;
-                    txtCostPrice.Text = product.Cost.ToString("0.00");
                     txtSellingPrice.Text = product.Price.ToString("0.00");
                     txtQuantity.Text = product.Quantity.ToString();
+
                     for (int i = 0; i < cmbCategory.Items.Count; i++)
                         if (((CategoryInfo)cmbCategory.Items[i]).Id == product.CategoryId) cmbCategory.SelectedIndex = i;
+
                     if (!cmbUnitPerMeasure.Items.Contains(product.UnitOfMeasure))
                         cmbUnitPerMeasure.Items.Add(product.UnitOfMeasure);
                     cmbUnitPerMeasure.SelectedItem = product.UnitOfMeasure;
+
                     cmbSupplier.SelectedValue = product.SupplierId;
                     lblAddProduct.Text = "Edit Product";
                     btnSave.Text = "Update";
@@ -64,10 +67,11 @@ namespace UI
                 else
                 {
                     txtProductName.Clear();
-                    txtCostPrice.Clear();
                     txtSellingPrice.Clear();
                     txtQuantity.Clear();
                     txtProductCode.Clear();
+                    if (cmbUnitPerMeasure.Items.Count > 0)
+                        cmbUnitPerMeasure.SelectedIndex = 0;
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Database Error"); }
@@ -88,20 +92,23 @@ namespace UI
         private void btnSave_Click(object sender, EventArgs e)
         {
             CategoryInfo category = cmbCategory.SelectedItem as CategoryInfo;
+            int supplierId = cmbSupplier.SelectedValue != null ? Convert.ToInt32(cmbSupplier.SelectedValue) : 0;
             string unit = cmbUnitPerMeasure.SelectedItem as string;
             string name = txtProductName.Text.Trim();
-            decimal price;
+            decimal sellingPrice;
             int stock;
-            if (category == null || string.IsNullOrWhiteSpace(name) || name.Length > 100 ||
+
+            if (category == null || supplierId <= 0 || string.IsNullOrWhiteSpace(name) || name.Length > 100 ||
                 string.IsNullOrEmpty(unit) || string.IsNullOrWhiteSpace(txtProductCode.Text) ||
-                !decimal.TryParse(txtCostPrice.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out price) ||
-                price < 0 || price > 9999999999999999m ||
+                !decimal.TryParse(txtSellingPrice.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out sellingPrice) ||
+                sellingPrice < 0 || sellingPrice > 9999999999999999m ||
                 !int.TryParse(txtQuantity.Text.Trim(), out stock) || stock < 0)
             {
-                MessageBox.Show("Enter valid product name, category, unit, price and stock.", "Product Validation",
+                MessageBox.Show("Enter valid product name, category, supplier, unit, selling price, and stock.", "Product Validation",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             try
             {
                 products.SaveProduct(new ProductInfo
@@ -110,12 +117,14 @@ namespace UI
                     ProductCode = txtProductCode.Text.Trim(),
                     ProductName = name,
                     CategoryId = category.Id,
+                    SupplierId = supplierId,
                     UnitOfMeasure = unit,
-                    Price = price,
+                    Price = sellingPrice,
                     Quantity = stock
                 });
                 MessageBox.Show(editingId > 0 ? "Product updated." : "Product registered.", "Success",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
                 Close();
             }
             catch (System.Data.SqlClient.SqlException ex)
@@ -127,6 +136,7 @@ namespace UI
         }
 
         private void btnBack_Click(object sender, EventArgs e) { Close(); }
+
         private void btnCancel_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Reset the fields?", "Reset", MessageBoxButtons.YesNo) == DialogResult.Yes)
