@@ -211,6 +211,9 @@
     <EmbeddedResource Include="SearchReceipt.resx">
       <DependentUpon>SearchReceipt.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SupplierManagement.resx">
+      <DependentUpon>SupplierManagement.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
