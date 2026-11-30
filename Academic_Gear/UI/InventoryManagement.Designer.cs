@@ -1,4 +1,4 @@
-﻿namespace UI
+namespace UI
 {
     partial class InventoryManagement
     {
@@ -13,7 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
         private void InitializeComponent()
         {
@@ -48,9 +48,9 @@
             this.pnlTP.SuspendLayout();
             this.pnlLSP.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panelTop
-            // 
+            
+            
+            
             this.panelTop.BackColor = System.Drawing.Color.Navy;
             this.panelTop.Controls.Add(this.lblInventoryManagement);
             this.panelTop.Controls.Add(this.lblAdminAcc);
@@ -60,9 +60,9 @@
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1707, 69);
             this.panelTop.TabIndex = 4;
-            // 
-            // lblInventoryManagement
-            // 
+            
+            
+            
             this.lblInventoryManagement.AutoSize = true;
             this.lblInventoryManagement.BackColor = System.Drawing.Color.Navy;
             this.lblInventoryManagement.Font = new System.Drawing.Font("Britannic Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -72,9 +72,9 @@
             this.lblInventoryManagement.Size = new System.Drawing.Size(317, 33);
             this.lblInventoryManagement.TabIndex = 0;
             this.lblInventoryManagement.Text = "Inventory Management";
-            // 
-            // lblAdminAcc
-            // 
+            
+            
+            
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.BackColor = System.Drawing.Color.Navy;
             this.lblAdminAcc.Font = new System.Drawing.Font("Perpetua Titling MT", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -84,9 +84,9 @@
             this.lblAdminAcc.Size = new System.Drawing.Size(112, 21);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "AdminAcc";
-            // 
-            // lblAdministrator
-            // 
+            
+            
+            
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.BackColor = System.Drawing.Color.Navy;
             this.lblAdministrator.Font = new System.Drawing.Font("Perpetua Titling MT", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -96,9 +96,9 @@
             this.lblAdministrator.Size = new System.Drawing.Size(108, 15);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "Administrator";
-            // 
-            // dgvProductManagement
-            // 
+            
+            
+            
             this.dgvProductManagement.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvProductManagement.BackgroundColor = System.Drawing.Color.White;
             this.dgvProductManagement.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -116,56 +116,56 @@
             this.dgvProductManagement.RowTemplate.Height = 24;
             this.dgvProductManagement.Size = new System.Drawing.Size(1643, 460);
             this.dgvProductManagement.TabIndex = 18;
-            // 
-            // ProductCode
-            // 
+            
+            
+            
             this.ProductCode.DataPropertyName = "ProductCode";
             this.ProductCode.FillWeight = 16F;
             this.ProductCode.HeaderText = "PRODUCT CODE";
             this.ProductCode.MinimumWidth = 6;
             this.ProductCode.Name = "ProductCode";
-            // 
-            // ProductName
-            // 
+            
+            
+            
             this.ProductName.DataPropertyName = "ProductName";
             this.ProductName.FillWeight = 24F;
             this.ProductName.HeaderText = "PRODUCT NAME";
             this.ProductName.MinimumWidth = 6;
             this.ProductName.Name = "ProductName";
-            // 
-            // clmSupplier
-            // 
+            
+            
+            
             this.clmSupplier.FillWeight = 18F;
             this.clmSupplier.HeaderText = "SUPPLIER";
             this.clmSupplier.MinimumWidth = 6;
             this.clmSupplier.Name = "clmSupplier";
-            // 
-            // Category
-            // 
+            
+            
+            
             this.Category.DataPropertyName = "Category";
             this.Category.FillWeight = 16F;
             this.Category.HeaderText = "CATEGORY";
             this.Category.MinimumWidth = 6;
             this.Category.Name = "Category";
-            // 
-            // Price
-            // 
+            
+            
+            
             this.Price.DataPropertyName = "Price";
             this.Price.FillWeight = 13F;
             this.Price.HeaderText = "PRICE";
             this.Price.MinimumWidth = 6;
             this.Price.Name = "Price";
-            // 
-            // AvailableStock
-            // 
+            
+            
+            
             this.AvailableStock.DataPropertyName = "Quantity";
             this.AvailableStock.FillWeight = 13F;
             this.AvailableStock.HeaderText = "AVAILABLE STOCK";
             this.AvailableStock.MinimumWidth = 6;
             this.AvailableStock.Name = "AvailableStock";
-            // 
-            // txtSearchProduct
-            // 
+            
+            
+            
             this.txtSearchProduct.ForeColor = System.Drawing.Color.Black;
             this.txtSearchProduct.Location = new System.Drawing.Point(281, 290);
             this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -173,9 +173,9 @@
             this.txtSearchProduct.Size = new System.Drawing.Size(305, 22);
             this.txtSearchProduct.TabIndex = 19;
             this.txtSearchProduct.Text = "Search by product name...";
-            // 
-            // btnSearchPN
-            // 
+            
+            
+            
             this.btnSearchPN.Location = new System.Drawing.Point(604, 290);
             this.btnSearchPN.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSearchPN.Name = "btnSearchPN";
@@ -183,9 +183,9 @@
             this.btnSearchPN.TabIndex = 20;
             this.btnSearchPN.Text = "Search";
             this.btnSearchPN.UseVisualStyleBackColor = true;
-            // 
-            // cmbCategories
-            // 
+            
+            
+            
             this.cmbCategories.ForeColor = System.Drawing.Color.Black;
             this.cmbCategories.FormattingEnabled = true;
             this.cmbCategories.Location = new System.Drawing.Point(32, 290);
@@ -194,18 +194,18 @@
             this.cmbCategories.Size = new System.Drawing.Size(232, 24);
             this.cmbCategories.TabIndex = 21;
             this.cmbCategories.Text = "Select Category";
-            // 
-            // label1
-            // 
+            
+            
+            
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(0, 16);
             this.label1.TabIndex = 23;
             this.label1.Visible = false;
-            // 
-            // btnBack
-            // 
+            
+            
+            
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.Location = new System.Drawing.Point(32, 84);
@@ -216,9 +216,9 @@
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
-            // 
-            // btnView
-            // 
+            
+            
+            
             this.btnView.BackColor = System.Drawing.Color.Blue;
             this.btnView.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnView.ForeColor = System.Drawing.Color.White;
@@ -230,9 +230,9 @@
             this.btnView.Text = "View";
             this.btnView.UseVisualStyleBackColor = false;
             this.btnView.Click += new System.EventHandler(this.btnView_Click);
-            // 
-            // btnEdit
-            // 
+            
+            
+            
             this.btnEdit.BackColor = System.Drawing.Color.Orange;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEdit.ForeColor = System.Drawing.Color.White;
@@ -244,9 +244,9 @@
             this.btnEdit.Text = "Edit";
             this.btnEdit.UseVisualStyleBackColor = false;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            // 
-            // btnRemove
-            // 
+            
+            
+            
             this.btnRemove.BackColor = System.Drawing.Color.Red;
             this.btnRemove.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemove.ForeColor = System.Drawing.Color.White;
@@ -258,9 +258,9 @@
             this.btnRemove.Text = "Remove";
             this.btnRemove.UseVisualStyleBackColor = false;
             this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
-            // 
-            // pnlTP
-            // 
+            
+            
+            
             this.pnlTP.BackColor = System.Drawing.Color.White;
             this.pnlTP.Controls.Add(this.lblOutputTP);
             this.pnlTP.Controls.Add(this.lblTotalProducts);
@@ -269,9 +269,9 @@
             this.pnlTP.Name = "pnlTP";
             this.pnlTP.Size = new System.Drawing.Size(560, 135);
             this.pnlTP.TabIndex = 29;
-            // 
-            // lblOutputTP
-            // 
+            
+            
+            
             this.lblOutputTP.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOutputTP.Location = new System.Drawing.Point(21, 59);
             this.lblOutputTP.Name = "lblOutputTP";
@@ -279,9 +279,9 @@
             this.lblOutputTP.TabIndex = 31;
             this.lblOutputTP.Text = "---";
             this.lblOutputTP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblTotalProducts
-            // 
+            
+            
+            
             this.lblTotalProducts.AutoSize = true;
             this.lblTotalProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalProducts.Location = new System.Drawing.Point(21, 15);
@@ -289,9 +289,9 @@
             this.lblTotalProducts.Size = new System.Drawing.Size(144, 24);
             this.lblTotalProducts.TabIndex = 0;
             this.lblTotalProducts.Text = "Total Products";
-            // 
-            // lblLowStockProducts
-            // 
+            
+            
+            
             this.lblLowStockProducts.AutoSize = true;
             this.lblLowStockProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLowStockProducts.Location = new System.Drawing.Point(21, 15);
@@ -299,9 +299,9 @@
             this.lblLowStockProducts.Size = new System.Drawing.Size(193, 24);
             this.lblLowStockProducts.TabIndex = 1;
             this.lblLowStockProducts.Text = "Low Stock Products";
-            // 
-            // pnlLSP
-            // 
+            
+            
+            
             this.pnlLSP.BackColor = System.Drawing.Color.White;
             this.pnlLSP.Controls.Add(this.lblLowStockProducts);
             this.pnlLSP.Controls.Add(this.lblOutputLSP);
@@ -310,9 +310,9 @@
             this.pnlLSP.Name = "pnlLSP";
             this.pnlLSP.Size = new System.Drawing.Size(560, 135);
             this.pnlLSP.TabIndex = 32;
-            // 
-            // lblOutputLSP
-            // 
+            
+            
+            
             this.lblOutputLSP.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOutputLSP.Location = new System.Drawing.Point(21, 59);
             this.lblOutputLSP.Name = "lblOutputLSP";
@@ -320,9 +320,9 @@
             this.lblOutputLSP.TabIndex = 31;
             this.lblOutputLSP.Text = "---";
             this.lblOutputLSP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // chkLowStock
-            // 
+            
+            
+            
             this.chkLowStock.AutoSize = true;
             this.chkLowStock.Location = new System.Drawing.Point(1373, 294);
             this.chkLowStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -331,9 +331,9 @@
             this.chkLowStock.TabIndex = 33;
             this.chkLowStock.Text = "Show Low Stock Products (Below 5)";
             this.chkLowStock.UseVisualStyleBackColor = true;
-            // 
-            // InventoryManagement
-            // 
+            
+            
+            
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightGray;
@@ -365,7 +365,7 @@
 
         }
 
-        #endregion
+        
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblAdministrator;
         private System.Windows.Forms.Label lblInventoryManagement;

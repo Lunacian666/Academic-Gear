@@ -1,8 +1,9 @@
+.vs/
 **/bin/
 **/obj/
-.vs/
 *.user
 *.suo
+*.cache
 *.mdf
 *.ldf
 *.ndf

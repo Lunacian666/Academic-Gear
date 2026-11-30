@@ -1,4 +1,4 @@
-﻿namespace UI
+namespace UI
 {
     partial class SupplierManagement
     {
@@ -13,7 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
         private void InitializeComponent()
         {
@@ -40,9 +40,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
 
-            // 
-            // header
-            // 
+            
+            
+            
             this.header.BackColor = System.Drawing.Color.Navy;
             this.header.Controls.Add(this.lblTitle);
             this.header.Controls.Add(this.lblAdminAcc);
@@ -53,9 +53,9 @@
             this.header.Size = new System.Drawing.Size(1280, 56);
             this.header.TabIndex = 0;
 
-            // 
-            // lblTitle
-            // 
+            
+            
+            
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Britannic Bold", 18F);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
@@ -65,9 +65,9 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "AcademicGear Suppliers";
 
-            // 
-            // lblAdminAcc
-            // 
+            
+            
+            
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Perpetua Titling MT", 10.2F, System.Drawing.FontStyle.Bold);
             this.lblAdminAcc.ForeColor = System.Drawing.Color.White;
@@ -77,9 +77,9 @@
             this.lblAdminAcc.TabIndex = 1;
             this.lblAdminAcc.Text = "ADMINACC";
 
-            // 
-            // lblAdministrator
-            // 
+            
+            
+            
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Perpetua Titling MT", 7.2F);
             this.lblAdministrator.ForeColor = System.Drawing.Color.White;
@@ -89,9 +89,9 @@
             this.lblAdministrator.TabIndex = 2;
             this.lblAdministrator.Text = "ADMINISTRATOR";
 
-            // 
-            // formCard
-            // 
+            
+            
+            
             this.formCard.BackColor = System.Drawing.Color.White;
             this.formCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.formCard.Controls.Add(this.lblName);
@@ -105,9 +105,9 @@
             this.formCard.Size = new System.Drawing.Size(1232, 86);
             this.formCard.TabIndex = 1;
 
-            // 
-            // lblName
-            // 
+            
+            
+            
             this.lblName.AutoSize = true;
             this.lblName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblName.Location = new System.Drawing.Point(18, 12);
@@ -116,9 +116,9 @@
             this.lblName.TabIndex = 0;
             this.lblName.Text = "Supplier Name";
 
-            // 
-            // txtSupplierName
-            // 
+            
+            
+            
             this.txtSupplierName.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtSupplierName.Location = new System.Drawing.Point(18, 36);
             this.txtSupplierName.MaxLength = 100;
@@ -126,9 +126,9 @@
             this.txtSupplierName.Size = new System.Drawing.Size(375, 25);
             this.txtSupplierName.TabIndex = 1;
 
-            // 
-            // lblPerson
-            // 
+            
+            
+            
             this.lblPerson.AutoSize = true;
             this.lblPerson.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPerson.Location = new System.Drawing.Point(417, 12);
@@ -137,9 +137,9 @@
             this.lblPerson.TabIndex = 2;
             this.lblPerson.Text = "Contact Person";
 
-            // 
-            // txtContactPerson
-            // 
+            
+            
+            
             this.txtContactPerson.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtContactPerson.Location = new System.Drawing.Point(417, 36);
             this.txtContactPerson.MaxLength = 100;
@@ -147,9 +147,9 @@
             this.txtContactPerson.Size = new System.Drawing.Size(375, 25);
             this.txtContactPerson.TabIndex = 3;
 
-            // 
-            // lblNumber
-            // 
+            
+            
+            
             this.lblNumber.AutoSize = true;
             this.lblNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblNumber.Location = new System.Drawing.Point(816, 12);
@@ -158,9 +158,9 @@
             this.lblNumber.TabIndex = 4;
             this.lblNumber.Text = "Contact Number";
 
-            // 
-            // txtContactNumber
-            // 
+            
+            
+            
             this.txtContactNumber.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtContactNumber.Location = new System.Drawing.Point(816, 36);
             this.txtContactNumber.MaxLength = 20;
@@ -168,9 +168,9 @@
             this.txtContactNumber.Size = new System.Drawing.Size(396, 25);
             this.txtContactNumber.TabIndex = 5;
 
-            // 
-            // btnSaveUpdate
-            // 
+            
+            
+            
             this.btnSaveUpdate.BackColor = System.Drawing.Color.Navy;
             this.btnSaveUpdate.FlatAppearance.BorderSize = 0;
             this.btnSaveUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -184,9 +184,9 @@
             this.btnSaveUpdate.UseVisualStyleBackColor = false;
             this.btnSaveUpdate.Click += new System.EventHandler(this.BtnSaveUpdate_Click);
 
-            // 
-            // btnNewSupplier
-            // 
+            
+            
+            
             this.btnNewSupplier.BackColor = System.Drawing.Color.White;
             this.btnNewSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNewSupplier.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -198,9 +198,9 @@
             this.btnNewSupplier.UseVisualStyleBackColor = false;
             this.btnNewSupplier.Click += new System.EventHandler(this.BtnNewSupplier_Click);
 
-            // 
-            // btnDeleteSelected
-            // 
+            
+            
+            
             this.btnDeleteSelected.BackColor = System.Drawing.Color.White;
             this.btnDeleteSelected.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDeleteSelected.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -212,9 +212,9 @@
             this.btnDeleteSelected.UseVisualStyleBackColor = false;
             this.btnDeleteSelected.Click += new System.EventHandler(this.BtnDeleteSelected_Click);
 
-            // 
-            // btnRefresh
-            // 
+            
+            
+            
             this.btnRefresh.BackColor = System.Drawing.Color.White;
             this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -226,9 +226,9 @@
             this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.BtnRefresh_Click);
 
-            // 
-            // btnBack
-            // 
+            
+            
+            
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -240,9 +240,9 @@
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.BtnBack_Click);
 
-            // 
-            // grid
-            // 
+            
+            
+            
             this.grid.AllowUserToAddRows = false;
             this.grid.AllowUserToDeleteRows = false;
             this.grid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -258,9 +258,9 @@
             this.grid.TabIndex = 7;
             this.grid.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Grid_CellClick);
 
-            // 
-            // SupplierManagement
-            // 
+            
+            
+            
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightGray;
@@ -285,7 +285,7 @@
             this.ResumeLayout(false);
         }
 
-        #endregion
+        
 
         private System.Windows.Forms.Panel header;
         private System.Windows.Forms.Label lblTitle;

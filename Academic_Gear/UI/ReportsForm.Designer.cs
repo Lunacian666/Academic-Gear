@@ -1,4 +1,4 @@
-﻿namespace UI
+namespace UI
 {
     partial class ReportsForm
     {
@@ -13,7 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
         private void InitializeComponent()
         {
@@ -33,9 +33,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
 
-            // 
-            // header
-            // 
+            
+            
+            
             this.header.BackColor = System.Drawing.Color.Navy;
             this.header.Controls.Add(this.lblTitle);
             this.header.Controls.Add(this.lblAdminAcc);
@@ -46,9 +46,9 @@
             this.header.Size = new System.Drawing.Size(1280, 56);
             this.header.TabIndex = 0;
 
-            // 
-            // lblTitle
-            // 
+            
+            
+            
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Britannic Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.White;
@@ -58,9 +58,9 @@
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "AcademicGear Reports";
 
-            // 
-            // lblAdminAcc
-            // 
+            
+            
+            
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Perpetua Titling MT", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdminAcc.ForeColor = System.Drawing.Color.White;
@@ -70,9 +70,9 @@
             this.lblAdminAcc.TabIndex = 1;
             this.lblAdminAcc.Text = "ADMINACC";
 
-            // 
-            // lblAdministrator
-            // 
+            
+            
+            
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Perpetua Titling MT", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdministrator.ForeColor = System.Drawing.Color.White;
@@ -82,9 +82,9 @@
             this.lblAdministrator.TabIndex = 2;
             this.lblAdministrator.Text = "ADMINISTRATOR";
 
-            // 
-            // summaryCard
-            // 
+            
+            
+            
             this.summaryCard.BackColor = System.Drawing.Color.White;
             this.summaryCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.summaryCard.Controls.Add(this.lblSalesSummary);
@@ -94,9 +94,9 @@
             this.summaryCard.Size = new System.Drawing.Size(1232, 78);
             this.summaryCard.TabIndex = 1;
 
-            // 
-            // lblSalesSummary
-            // 
+            
+            
+            
             this.lblSalesSummary.AutoSize = true;
             this.lblSalesSummary.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesSummary.Location = new System.Drawing.Point(18, 12);
@@ -105,9 +105,9 @@
             this.lblSalesSummary.TabIndex = 0;
             this.lblSalesSummary.Text = "Sales: 0   Net: 0.00   Discounts: 0.00";
 
-            // 
-            // lblInventoryGrossSummary
-            // 
+            
+            
+            
             this.lblInventoryGrossSummary.AutoSize = true;
             this.lblInventoryGrossSummary.Font = new System.Drawing.Font("Segoe UI", 11.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryGrossSummary.Location = new System.Drawing.Point(18, 42);
@@ -116,9 +116,9 @@
             this.lblInventoryGrossSummary.TabIndex = 1;
             this.lblInventoryGrossSummary.Text = "Products: 0   Low stock: 0   Gross: 0.00";
 
-            // 
-            // refresh
-            // 
+            
+            
+            
             this.refresh.BackColor = System.Drawing.Color.White;
             this.refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.refresh.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -130,9 +130,9 @@
             this.refresh.UseVisualStyleBackColor = false;
             this.refresh.Click += new System.EventHandler(this.refresh_Click);
 
-            // 
-            // back
-            // 
+            
+            
+            
             this.back.BackColor = System.Drawing.Color.Gainsboro;
             this.back.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.back.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -144,9 +144,9 @@
             this.back.UseVisualStyleBackColor = false;
             this.back.Click += new System.EventHandler(this.back_Click);
 
-            // 
-            // grid
-            // 
+            
+            
+            
             this.grid.AllowUserToAddRows = false;
             this.grid.AllowUserToDeleteRows = false;
             this.grid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
@@ -160,9 +160,9 @@
             this.grid.Size = new System.Drawing.Size(1232, 490);
             this.grid.TabIndex = 4;
 
-            // 
-            // ReportsForm
-            // 
+            
+            
+            
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightGray;
@@ -184,7 +184,7 @@
             this.ResumeLayout(false);
         }
 
-        #endregion
+        
 
         private System.Windows.Forms.Panel header;
         private System.Windows.Forms.Label lblTitle;

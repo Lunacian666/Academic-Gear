@@ -30,6 +30,14 @@ namespace BusinessLogic.Repository
 
     public class ProductRepo
     {
+        private const string ProductColumns = @"
+SELECT p.Id, p.ProductCode, p.ProductName, p.CategoryId,
+       c.CategoryName, p.SupplierId, p.Price, p.Quantity,
+       p.UnitOfMeasure, s.SupplierName, p.CostPrice
+FROM dbo.tblProducts p
+INNER JOIN dbo.tblCategories c ON c.Id = p.CategoryId
+LEFT JOIN dbo.tblSuppliers s ON s.Id = p.SupplierId";
+
         public List<CategoryInfo> GetCategories()
         {
             var categories = new List<CategoryInfo>();
@@ -46,44 +54,32 @@ namespace BusinessLogic.Repository
             return categories;
         }
 
-
         public DataTable GetSuppliers()
         {
-            DataTable suppliers = new DataTable();
-
-            using (SqlConnection con = LocalDatabase.CreateConnection())
-            using (SqlDataAdapter adapter = new SqlDataAdapter(
-                "SELECT Id, SupplierName FROM dbo.tblSuppliers ORDER BY SupplierName",
-                con))
-            {
+            var suppliers = new DataTable();
+            using (var con = LocalDatabase.CreateConnection())
+            using (var adapter = new SqlDataAdapter("SELECT Id, SupplierName FROM dbo.tblSuppliers ORDER BY SupplierName", con))
                 adapter.Fill(suppliers);
-            }
-
             return suppliers;
         }
 
         public List<ProductInfo> GetProducts(string search = "", int? categoryId = null)
         {
             var products = new List<ProductInfo>();
-            const string query = @"
-SELECT p.Id, p.ProductCode, p.ProductName, p.CategoryId,
-       c.CategoryName, p.SupplierId, p.Price, p.Quantity, p.UnitOfMeasure
-FROM dbo.tblProducts p
-JOIN dbo.tblCategories c ON p.CategoryId = c.Id
-WHERE (@search = N'' OR p.ProductName LIKE N'%' + @search + N'%' OR p.ProductCode LIKE N'%' + @search + N'%')
+            string query = ProductColumns + @"
+WHERE (@search = N'' OR p.ProductName LIKE N'%' + @search + N'%'
+       OR p.ProductCode LIKE N'%' + @search + N'%')
   AND (@categoryId IS NULL OR p.CategoryId = @categoryId)
 ORDER BY p.ProductName, p.Id;";
             using (var con = LocalDatabase.CreateConnection())
             using (var cmd = new SqlCommand(query, con))
             {
                 cmd.Parameters.Add("@search", SqlDbType.NVarChar, 100).Value = (search ?? "").Trim();
-                cmd.Parameters.Add("@categoryId", SqlDbType.Int).Value =
-                    categoryId.HasValue ? (object)categoryId.Value : DBNull.Value;
+                cmd.Parameters.Add("@categoryId", SqlDbType.Int).Value = categoryId.HasValue ? (object)categoryId.Value : DBNull.Value;
                 con.Open();
                 using (var reader = cmd.ExecuteReader())
                 {
-                    while (reader.Read())
-                        products.Add(ReadProduct(reader));
+                    while (reader.Read()) products.Add(ReadProduct(reader));
                 }
             }
             return products;
@@ -91,12 +87,7 @@ ORDER BY p.ProductName, p.Id;";
 
         public ProductInfo GetProduct(int id)
         {
-            const string query = @"
-SELECT p.Id, p.ProductCode, p.ProductName, p.CategoryId,
-       c.CategoryName, p.SupplierId, p.Price, p.Quantity, p.UnitOfMeasure
-FROM dbo.tblProducts p
-JOIN dbo.tblCategories c ON p.CategoryId = c.Id
-WHERE p.Id = @id;";
+            string query = ProductColumns + " WHERE p.Id = @id;";
             using (var con = LocalDatabase.CreateConnection())
             using (var cmd = new SqlCommand(query, con))
             {
@@ -119,7 +110,9 @@ WHERE p.Id = @id;";
                 SupplierId = r.GetInt32(5),
                 Price = r.GetDecimal(6),
                 Quantity = r.GetInt32(7),
-                UnitOfMeasure = r.GetString(8)
+                UnitOfMeasure = r.GetString(8),
+                SupplierName = r.IsDBNull(9) ? "" : r.GetString(9),
+                Cost = r.GetDecimal(10)
             };
         }
 
@@ -128,71 +121,166 @@ WHERE p.Id = @id;";
             if (product == null) throw new ArgumentNullException("product");
             if (string.IsNullOrWhiteSpace(product.ProductCode) || product.ProductCode.Length > 50 ||
                 string.IsNullOrWhiteSpace(product.ProductName) || product.ProductName.Length > 100 ||
-                product.CategoryId <= 0 || product.Price < 0 || product.Quantity < 0 ||
-                string.IsNullOrWhiteSpace(product.UnitOfMeasure) || product.UnitOfMeasure.Length > 20)
-                throw new ArgumentException("Enter valid product details, including a category and unit.");
+                product.CategoryId <= 0 || product.SupplierId <= 0 ||
+                product.Price < 0 || product.Cost < 0 ||
+                product.Price > 9999999999999999.99m || product.Cost > 9999999999999999.99m ||
+                product.Quantity < 0 || string.IsNullOrWhiteSpace(product.UnitOfMeasure) ||
+                product.UnitOfMeasure.Length > 20)
+                throw new ArgumentException("Enter valid product information, including a supplier and both prices.");
 
             using (var con = LocalDatabase.CreateConnection())
             {
                 con.Open();
-                using (var supplierCmd = new SqlCommand(
-                    "SELECT TOP 1 Id FROM dbo.tblSuppliers WHERE SupplierName=N'Default Supplier' ORDER BY Id", con))
+                using (var tx = con.BeginTransaction())
                 {
-                    object supplier = supplierCmd.ExecuteScalar();
-                    if (supplier == null) throw new InvalidOperationException("Default Supplier missing. Restart the application.");
-                    product.SupplierId = Convert.ToInt32(supplier);
-                }
+                    try
+                    {
+                        using (var check = new SqlCommand(@"
+IF NOT EXISTS (SELECT 1 FROM dbo.tblCategories WHERE Id=@category)
+    THROW 50011, 'Category no longer exists.', 1;
+IF NOT EXISTS (SELECT 1 FROM dbo.tblSuppliers WHERE Id=@supplier)
+    THROW 50012, 'Supplier no longer exists.', 1;", con, tx))
+                        {
+                            check.Parameters.Add("@category", SqlDbType.Int).Value = product.CategoryId;
+                            check.Parameters.Add("@supplier", SqlDbType.Int).Value = product.SupplierId;
+                            check.ExecuteNonQuery();
+                        }
 
-                const string sql = @"
-IF @id = 0
-BEGIN
- INSERT INTO dbo.tblProducts
-    (ProductCode, ProductName, CategoryId, SupplierId, Price, Quantity, UnitOfMeasure)
- VALUES (@code, @name, @category, @supplier, @price, @quantity, @unit);
-END
-ELSE
-BEGIN
- UPDATE dbo.tblProducts SET
-    ProductCode=@code, ProductName=@name, CategoryId=@category,
-    Price=@price, Quantity=@quantity, UnitOfMeasure=@unit
- WHERE Id = @id;
- IF @@ROWCOUNT = 0 THROW 50002, 'Product no longer exists.', 1;
-END;";
-                using (var cmd = new SqlCommand(sql, con))
-                {
-                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = product.Id;
-                    cmd.Parameters.Add("@code", SqlDbType.NVarChar, 50).Value = product.ProductCode.Trim();
-                    cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = product.ProductName.Trim();
-                    cmd.Parameters.Add("@category", SqlDbType.Int).Value = product.CategoryId;
-                    cmd.Parameters.Add("@supplier", SqlDbType.Int).Value = product.SupplierId;
-                    var price = cmd.Parameters.Add("@price", SqlDbType.Decimal);
-                    price.Precision = 18; price.Scale = 2; price.Value = product.Price;
-                    cmd.Parameters.Add("@quantity", SqlDbType.Int).Value = product.Quantity;
-                    cmd.Parameters.Add("@unit", SqlDbType.NVarChar, 20).Value = product.UnitOfMeasure.Trim();
-                    cmd.ExecuteNonQuery();
+                        string query = product.Id == 0
+                            ? @"INSERT INTO dbo.tblProducts
+(ProductCode, ProductName, CategoryId, SupplierId, Price, CostPrice, Quantity, UnitOfMeasure)
+OUTPUT INSERTED.Id
+VALUES (@code, @name, @category, @supplier, @price, @cost, @quantity, @unit);"
+                            : @"UPDATE dbo.tblProducts SET
+ ProductCode=@code, ProductName=@name, CategoryId=@category,
+ SupplierId=@supplier, Price=@price, CostPrice=@cost, UnitOfMeasure=@unit
+WHERE Id=@id;
+IF @@ROWCOUNT=0 THROW 50002, 'Product no longer exists.', 1;";
+
+                        int newProductId = product.Id;
+                        using (var cmd = new SqlCommand(query, con, tx))
+                        {
+                            cmd.Parameters.Add("@id", SqlDbType.Int).Value = product.Id;
+                            cmd.Parameters.Add("@code", SqlDbType.NVarChar, 50).Value = product.ProductCode.Trim();
+                            cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = product.ProductName.Trim();
+                            cmd.Parameters.Add("@category", SqlDbType.Int).Value = product.CategoryId;
+                            cmd.Parameters.Add("@supplier", SqlDbType.Int).Value = product.SupplierId;
+                            AddMoney(cmd, "@price", product.Price);
+                            AddMoney(cmd, "@cost", product.Cost);
+                            cmd.Parameters.Add("@quantity", SqlDbType.Int).Value = product.Quantity;
+                            cmd.Parameters.Add("@unit", SqlDbType.NVarChar, 20).Value = product.UnitOfMeasure.Trim();
+                            if (product.Id == 0)
+                                newProductId = Convert.ToInt32(cmd.ExecuteScalar());
+                            else
+                                cmd.ExecuteNonQuery();
+                        }
+
+                        if (product.Id == 0 && product.Quantity > 0)
+                            RecordMovement(con, tx, newProductId, product.Quantity, "Initial", null, "Initial product registration", null);
+                        tx.Commit();
+                    }
+                    catch
+                    {
+                        try { tx.Rollback(); } catch (SqlException) { }
+                        throw;
+                    }
                 }
             }
         }
 
-        public int AddStock(int productId, int quantity)
+        private static void AddMoney(SqlCommand cmd, string name, decimal value)
         {
-            if (productId <= 0 || quantity <= 0) throw new ArgumentException("Enter a positive stock quantity.");
-            using (var con = LocalDatabase.CreateConnection())
-            using (var cmd = new SqlCommand(@"UPDATE dbo.tblProducts SET Quantity = Quantity + @amount
-WHERE Id = @id AND Quantity <= 2147483647 - @amount;
-SELECT CASE WHEN @@ROWCOUNT = 1 THEN 1 ELSE 0 END;", con))
+            var p = cmd.Parameters.Add(name, SqlDbType.Decimal);
+            p.Precision = 18;
+            p.Scale = 2;
+            p.Value = value;
+        }
+
+        internal static void RecordMovement(SqlConnection con, SqlTransaction tx, int productId,
+            int change, string type, int? referenceId, string note, string performedBy)
+        {
+            using (var cmd = new SqlCommand(@"
+INSERT INTO dbo.tblStockMovements
+(ProductId, QuantityChange, MovementType, ReferenceId, Note, PerformedBy)
+VALUES (@product, @change, @type, @reference, @note, @user);", con, tx))
             {
-                cmd.Parameters.Add("@amount", SqlDbType.Int).Value = quantity;
-                cmd.Parameters.Add("@id", SqlDbType.Int).Value = productId;
+                cmd.Parameters.Add("@product", SqlDbType.Int).Value = productId;
+                cmd.Parameters.Add("@change", SqlDbType.Int).Value = change;
+                cmd.Parameters.Add("@type", SqlDbType.NVarChar, 30).Value = type;
+                cmd.Parameters.Add("@reference", SqlDbType.Int).Value = referenceId.HasValue ? (object)referenceId.Value : DBNull.Value;
+                cmd.Parameters.Add("@note", SqlDbType.NVarChar, 255).Value = (object)(note ?? "");
+                cmd.Parameters.Add("@user", SqlDbType.NVarChar, 50).Value = (object)(performedBy ?? "");
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public int AddStock(int productId, int quantity, string performedBy = null)
+        {
+            return ChangeStock(productId, quantity, "Delivery", "Supplier delivery", performedBy);
+        }
+
+        public int AdjustStock(int productId, int change, string reason, string performedBy = null)
+        {
+            if (change == 0) throw new ArgumentException("Quantity change cannot be zero.");
+            if (string.IsNullOrWhiteSpace(reason) || reason.Trim().Length > 255)
+                throw new ArgumentException("A valid reason is required.");
+            return ChangeStock(productId, change, "Adjustment", reason.Trim(), performedBy);
+        }
+
+        private int ChangeStock(int productId, int change, string type, string note, string performedBy)
+        {
+            if (productId <= 0 || change == 0 || change == int.MinValue)
+                throw new ArgumentException("Enter a valid product and quantity.");
+            using (var con = LocalDatabase.CreateConnection())
+            {
                 con.Open();
-                if (Convert.ToInt32(cmd.ExecuteScalar()) != 1)
-                    throw new InvalidOperationException("Product not found or stock limit exceeded.");
-                using (var stock = new SqlCommand("SELECT Quantity FROM dbo.tblProducts WHERE Id=@id", con))
+                using (var tx = con.BeginTransaction())
                 {
-                    stock.Parameters.Add("@id", SqlDbType.Int).Value = productId;
-                    return Convert.ToInt32(stock.ExecuteScalar());
+                    try
+                    {
+                        object updated;
+                        using (var cmd = new SqlCommand(@"
+UPDATE dbo.tblProducts SET Quantity=Quantity+@change
+OUTPUT INSERTED.Quantity
+WHERE Id=@id AND Quantity+CONVERT(BIGINT,@change) BETWEEN 0 AND 2147483647;", con, tx))
+                        {
+                            cmd.Parameters.Add("@id", SqlDbType.Int).Value = productId;
+                            cmd.Parameters.Add("@change", SqlDbType.Int).Value = change;
+                            updated = cmd.ExecuteScalar();
+                        }
+                        if (updated == null || updated == DBNull.Value)
+                            throw new InvalidOperationException("Product not found or insufficient available stock.");
+                        RecordMovement(con, tx, productId, change, type, null, note, performedBy);
+                        tx.Commit();
+                        return Convert.ToInt32(updated);
+                    }
+                    catch
+                    {
+                        try { tx.Rollback(); } catch (SqlException) { }
+                        throw;
+                    }
                 }
             }
+        }
+
+        public DataTable GetStockHistory(int? productId = null)
+        {
+            var table = new DataTable();
+            using (var con = LocalDatabase.CreateConnection())
+            using (var cmd = new SqlCommand(@"
+SELECT TOP (500) m.CreatedAt AS [Date], p.ProductCode AS [Product Code],
+ p.ProductName AS [Product Name], m.MovementType AS [Type],
+ m.QuantityChange AS [Quantity Change], m.Note AS [Reason],
+ m.PerformedBy AS [User], m.ReferenceId AS [Sale ID]
+FROM dbo.tblStockMovements m
+JOIN dbo.tblProducts p ON p.Id=m.ProductId
+WHERE (@id IS NULL OR m.ProductId=@id)
+ORDER BY m.Id DESC;", con))
+            {
+                cmd.Parameters.Add("@id", SqlDbType.Int).Value = productId.HasValue ? (object)productId.Value : DBNull.Value;
+                using (var adapter = new SqlDataAdapter(cmd)) adapter.Fill(table);
+            }
+            return table;
         }
 
         public void DeleteProduct(int id)
@@ -206,8 +294,7 @@ SELECT CASE WHEN @@ROWCOUNT = 1 THEN 1 ELSE 0 END;", con))
                 catch (SqlException ex)
                 {
                     if (ex.Number == 547)
-                        throw new InvalidOperationException(
-                            "This product belongs to an existing sale and cannot be deleted. Change its stock to zero instead.", ex);
+                        throw new InvalidOperationException("Product has history and cannot be deleted.", ex);
                     throw;
                 }
             }

@@ -1,4 +1,4 @@
-﻿namespace UI
+namespace UI
 {
     partial class SearchReceipt
     {
@@ -13,7 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
         private void InitializeComponent()
         {
@@ -40,9 +40,9 @@
             this.panel3.SuspendLayout();
             this.SuspendLayout();
 
-            // 
-            // panel3 (Top Header Banner)
-            // 
+            
+            
+            
             this.panel3.BackColor = System.Drawing.Color.DarkBlue;
             this.panel3.Controls.Add(this.btnBack);
             this.panel3.Controls.Add(this.lblReceipt);
@@ -54,9 +54,9 @@
             this.panel3.Size = new System.Drawing.Size(1280, 60);
             this.panel3.TabIndex = 66;
 
-            // 
-            // btnBack
-            // 
+            
+            
+            
             this.btnBack.BackColor = System.Drawing.Color.White;
             this.btnBack.FlatAppearance.BorderSize = 0;
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -70,9 +70,9 @@
             this.btnBack.Text = "<- Back";
             this.btnBack.UseVisualStyleBackColor = false;
 
-            // 
-            // lblReceipt
-            // 
+            
+            
+            
             this.lblReceipt.AutoSize = true;
             this.lblReceipt.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblReceipt.ForeColor = System.Drawing.Color.White;
@@ -82,9 +82,9 @@
             this.lblReceipt.TabIndex = 4;
             this.lblReceipt.Text = "Receipt";
 
-            // 
-            // label5
-            // 
+            
+            
+            
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.label5.ForeColor = System.Drawing.Color.White;
@@ -94,9 +94,9 @@
             this.label5.TabIndex = 2;
             this.label5.Text = "CASHIERACC";
 
-            // 
-            // label2
-            // 
+            
+            
+            
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Regular);
             this.label2.ForeColor = System.Drawing.Color.Gainsboro;
@@ -106,9 +106,9 @@
             this.label2.TabIndex = 3;
             this.label2.Text = "Cashier";
 
-            // 
-            // btnSearchReceipt
-            // 
+            
+            
+            
             this.btnSearchReceipt.BackColor = System.Drawing.Color.DarkBlue;
             this.btnSearchReceipt.FlatAppearance.BorderSize = 0;
             this.btnSearchReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -122,9 +122,9 @@
             this.btnSearchReceipt.Text = "Search";
             this.btnSearchReceipt.UseVisualStyleBackColor = false;
 
-            // 
-            // txtSearchReceipt
-            // 
+            
+            
+            
             this.txtSearchReceipt.BackColor = System.Drawing.Color.White;
             this.txtSearchReceipt.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtSearchReceipt.ForeColor = System.Drawing.Color.Black;
@@ -135,9 +135,9 @@
             this.txtSearchReceipt.TabIndex = 67;
             this.txtSearchReceipt.Text = "Search by Receipt Number....";
 
-            // 
-            // lblDate
-            // 
+            
+            
+            
             this.lblDate.AutoSize = true;
             this.lblDate.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblDate.ForeColor = System.Drawing.Color.Black;
@@ -147,9 +147,9 @@
             this.lblDate.TabIndex = 69;
             this.lblDate.Text = "Date:";
 
-            // 
-            // dtReceipt
-            // 
+            
+            
+            
             this.dtReceipt.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtReceipt.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtReceipt.Location = new System.Drawing.Point(515, 83);
@@ -157,9 +157,9 @@
             this.dtReceipt.Size = new System.Drawing.Size(260, 24);
             this.dtReceipt.TabIndex = 72;
 
-            // 
-            // lblPayment
-            // 
+            
+            
+            
             this.lblPayment.AutoSize = true;
             this.lblPayment.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblPayment.ForeColor = System.Drawing.Color.Black;
@@ -170,9 +170,9 @@
             this.lblPayment.Text = "Payment:";
             this.lblPayment.TextAlign = System.Drawing.ContentAlignment.TopRight;
 
-            // 
-            // cmbPayment
-            // 
+            
+            
+            
             this.cmbPayment.BackColor = System.Drawing.Color.White;
             this.cmbPayment.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cmbPayment.FormattingEnabled = true;
@@ -181,9 +181,9 @@
             this.cmbPayment.Size = new System.Drawing.Size(360, 25);
             this.cmbPayment.TabIndex = 74;
 
-            // 
-            // dgSearchReceipt
-            // 
+            
+            
+            
             this.dgSearchReceipt.BackgroundColor = System.Drawing.Color.White;
             this.dgSearchReceipt.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.dgSearchReceipt.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -204,9 +204,9 @@
             this.dgSearchReceipt.Size = new System.Drawing.Size(1232, 572);
             this.dgSearchReceipt.TabIndex = 71;
 
-            // 
-            // Columns
-            // 
+            
+            
+            
             this.clmReceiptNo.HeaderText = "RECEIPT NO.";
             this.clmReceiptNo.MinimumWidth = 6;
             this.clmReceiptNo.Name = "clmReceiptNo";
@@ -239,9 +239,9 @@
             this.clmView.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             this.clmView.Width = 120;
 
-            // 
-            // SearchReceipt
-            // 
+            
+            
+            
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -268,7 +268,7 @@
             this.PerformLayout();
         }
 
-        #endregion
+        
 
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.DateTimePicker dtReceipt;

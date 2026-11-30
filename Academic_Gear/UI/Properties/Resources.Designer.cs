@@ -1,4 +1,3 @@
-﻿
 namespace UI.Properties {
     using System;
     

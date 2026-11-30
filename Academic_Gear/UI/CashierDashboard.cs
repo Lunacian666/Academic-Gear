@@ -1,4 +1,4 @@
-﻿using BusinessLogic.Repository;
+using BusinessLogic.Repository;
 using System;
 using System.Data;
 using System.Drawing;
@@ -63,11 +63,11 @@ namespace UI
 
                 var items = products.GetProducts();
                 int lowCount = items.Count(p => p.Quantity <= 10);
-                SalesSummary summary = sales.GetSummary();
+                decimal todaySales = sales.GetTodaySales();
 
                 lblTotalProductsValue.Text = items.Count.ToString();
                 lblLowStockValue.Text = lowCount.ToString();
-                lblTodaySalesValue.Text = "₱" + summary.Net.ToString("N2");
+                lblTodaySalesValue.Text = "₱" + todaySales.ToString("N2");
 
                 var table = new DataTable();
                 table.Columns.Add("PRODUCT CODE");
