@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Data;
 using System.Windows.Forms;
 using BusinessLogic.Repository;
@@ -12,16 +12,32 @@ namespace UI
         public SearchReceipt()
         {
             InitializeComponent();
+
             dgSearchReceipt.ReadOnly = true;
             dgSearchReceipt.AllowUserToAddRows = false;
             dgSearchReceipt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgSearchReceipt.MultiSelect = false;
             dgSearchReceipt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgSearchReceipt.EnableHeadersVisualStyles = false;
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(147, 196, 236);
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            dgSearchReceipt.ReadOnly = true;
+            dgSearchReceipt.AllowUserToAddRows = false;
+            dgSearchReceipt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgSearchReceipt.MultiSelect = false;
+            dgSearchReceipt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            clmView.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            clmView.Width = 75;
+
             cmbPayment.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbPayment.Items.AddRange(new object[] { "All Payments", "Cash", "Card", "GCash" });
+            cmbPayment.Items.Clear();
+            cmbPayment.Items.AddRange(new object[] { "All Payments", "Cash" });
             cmbPayment.SelectedIndex = 0;
+
             dtReceipt.ShowCheckBox = true;
             dtReceipt.Checked = false;
+
             btnBack.Click += (s, e) => Close();
             btnSearchReceipt.Click += (s, e) => LoadReceipts();
             txtSearchReceipt.Enter += (s, e) =>
@@ -35,6 +51,7 @@ namespace UI
             Shown += (s, e) => LoadReceipts();
         }
 
+
         private void LoadReceipts()
         {
             try
@@ -47,10 +64,13 @@ namespace UI
                 foreach (DataRow record in table.Rows)
                 {
                     bool cancelled = Convert.ToString(record["Status"]) == "Cancelled";
-                    int row = dgSearchReceipt.Rows.Add(record["Id"],
+                    int row = dgSearchReceipt.Rows.Add(
+                        record["Id"],
                         Convert.ToDateTime(record["SaleDate"]).ToString("yyyy-MM-dd HH:mm"),
-                        Convert.ToString(record["CashierUsername"]), Convert.ToDecimal(record["TotalAmount"]).ToString("N2"),
-                        Convert.ToString(record["PaymentMethod"]), cancelled ? "Cancelled" : "View",
+                        Convert.ToString(record["CashierUsername"]),
+                        "₱" + Convert.ToDecimal(record["TotalAmount"]).ToString("N2"),
+                        Convert.ToString(record["PaymentMethod"]),
+                        cancelled ? "Cancelled" : "View",
                         cancelled ? "Cancelled" : "Cancel Sale");
                     dgSearchReceipt.Rows[row].Tag = Convert.ToInt32(record["Id"]);
                     if (cancelled) dgSearchReceipt.Rows[row].DefaultCellStyle.ForeColor = System.Drawing.Color.Gray;

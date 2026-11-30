@@ -20,8 +20,19 @@ namespace UI
         {
             saleId = id;
             InitializeComponent();
+            ApplyTheme();
+
             dgvReceipt.ReadOnly = true;
             dgvReceipt.AllowUserToAddRows = false;
+            dgvReceipt.AllowUserToDeleteRows = false;
+            dgvReceipt.RowHeadersVisible = false;
+            dgvReceipt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvReceipt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReceipt.EnableHeadersVisualStyles = false;
+            dgvReceipt.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(147, 196, 236);
+            dgvReceipt.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            dgvReceipt.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+
             Shown += Receipt_Shown;
             document.PrintPage += Document_PrintPage;
 
@@ -32,6 +43,42 @@ namespace UI
                 new Margins(12, 30, 30, 12);
 
             document.OriginAtMargins = true;
+        }
+
+        private void ApplyTheme()
+        {
+            BackColor = Color.WhiteSmoke;
+            Font = new Font("Segoe UI", 9.5F);
+            StartPosition = FormStartPosition.CenterParent;
+
+            dgvReceipt.BackgroundColor = Color.White;
+            dgvReceipt.BorderStyle = BorderStyle.FixedSingle;
+
+            StylePrimaryButton(btnPrint);
+            StyleSecondaryButton(btnCancel);
+        }
+
+        private static void StylePrimaryButton(Button btn)
+        {
+            if (btn == null) return;
+            btn.BackColor = Color.DarkBlue;
+            btn.ForeColor = Color.White;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private static void StyleSecondaryButton(Button btn)
+        {
+            if (btn == null) return;
+            btn.BackColor = Color.White;
+            btn.ForeColor = Color.DarkBlue;
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderColor = Color.DarkBlue;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btn.UseVisualStyleBackColor = false;
         }
 
         private static string Peso(decimal amount)
@@ -57,7 +104,7 @@ namespace UI
                     return false;
                 }
                 Text = "Receipt #" + sale.Id;
-                dtReceipt.Value = sale.Date;
+                lblDateValue.Text = sale.Date.ToString("yyyy-MM-dd HH:mm");
                 lblCashierName.Text = sale.Cashier;
                 lblPayMethod.Text = sale.PaymentMethod;
                 lblNumTotalAmount.Text = Peso(sale.Total);
