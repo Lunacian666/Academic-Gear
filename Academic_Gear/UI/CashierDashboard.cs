@@ -20,9 +20,7 @@ namespace UI
             StyleGridHeaders();
 
             FormClosed += CashierDashboard_FormClosed;
-            btnProduct.Click += (s, e) => OpenChild(new StockAvailability());
             btnReceipt.Click += (s, e) => OpenChild(new SearchReceipt());
-            btnSalesHistory.Click += (s, e) => OpenChild(new SalesHistory());
             btnManageAccount.Click += (s, e) => OpenChild(new ManageAccountCashier());
             btnHome.Click += (s, e) =>
             {
@@ -37,10 +35,11 @@ namespace UI
         private void StyleGridHeaders()
         {
             dgvCashierItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCashierItems.EnableHeadersVisualStyles = false;
             dgvCashierItems.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(147, 196, 236);
             dgvCashierItems.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
-            dgvCashierItems.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            dgvCashierItems.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dgvCashierItems.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8.5F, FontStyle.Bold);
+            dgvCashierItems.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F);
             dgvCashierItems.RowTemplate.Height = 26;
         }
 
