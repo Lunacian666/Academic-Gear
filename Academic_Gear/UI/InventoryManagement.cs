@@ -164,7 +164,7 @@ namespace UI
 
         private void OpenProduct(int id)
         {
-            var form = new ProductRegistrations(id);
+            var form = new AddProduct(id);
             form.FormClosed += (s, e) =>
             {
                 Show();
