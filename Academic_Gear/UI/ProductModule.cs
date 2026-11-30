@@ -17,6 +17,8 @@ namespace UI
         {
             InitializeComponent();
 
+            txtSearchProduct.Enter += txtSearchProduct_Enter;
+            txtSearchProduct.Leave += txtSearchProduct_Leave;
             dgvProducts.AutoGenerateColumns = false;
             dgvProducts.AllowUserToAddRows = false;
             dgvProducts.AllowUserToDeleteRows = false;
@@ -27,8 +29,6 @@ namespace UI
 
             LoadProducts();
         }
-
-
 
         private void btnAddStock_Click(object sender, EventArgs e)
         {
@@ -53,10 +53,14 @@ namespace UI
         }
 
 
-        private void LoadProducts()
+        private void LoadProducts(string search = "")
         {
             ProductRepo repository = new ProductRepo();
-            var products = repository.GetProducts();
+
+            if (search == "Search by product name...")
+                search = "";
+
+            var products = repository.GetProducts(search.Trim());
 
             dgvProducts.DataSource = null;
             dgvProducts.AutoGenerateColumns = false;
@@ -71,6 +75,7 @@ namespace UI
             dgvProducts.Columns[7].DataPropertyName = "Price";
 
             dgvProducts.DataSource = products;
+            dgvProducts.ClearSelection();
 
             foreach (DataGridViewColumn column in dgvProducts.Columns)
             {
@@ -156,6 +161,26 @@ namespace UI
                 {
                     LoadProducts();
                 }
+            }
+        }
+
+        private void txtSearchProduct_TextChanged(object sender, EventArgs e)
+        {
+            LoadProducts(txtSearchProduct.Text);
+        }
+
+        private void txtSearchProduct_Enter(object sender, EventArgs e)
+        {
+            if(txtSearchProduct.Text == "Search by product name...")
+            {
+                txtSearchProduct.Clear();
+            }
+        }
+        private void txtSearchProduct_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchProduct.Text))
+            {
+                txtSearchProduct.Text = "Search by product name...";
             }
         }
     }

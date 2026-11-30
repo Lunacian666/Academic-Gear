@@ -13,6 +13,9 @@ namespace UI
         public InventoryManagement()
         {
             InitializeComponent();
+            {
+                LoadProducts();
+            };
             btnView.Click += btnView_Click;
             btnEdit.Click += btnEdit_Click;
             btnRemove.Click += btnRemove_Click;
@@ -50,21 +53,34 @@ namespace UI
             catch (Exception ex) { loading = false; ShowError(ex); }
         }
 
+
         private void LoadProducts()
         {
-            if (loading) return;
+            if (loading)
+                return;
 
             try
             {
-                string search = txtSearchProduct.Text == "Search by Product Name..." ? "" : txtSearchProduct.Text.Trim();
-                int? category = (cmbCategories.SelectedItem as CategoryInfo)?.Id;
+                string search = txtSearchProduct.Text.Trim();
+
+                if (string.Equals(
+                    search,
+                    "Search by product name...",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    search = "";
+                }
+
+                int? category =
+                    (cmbCategories.SelectedItem as CategoryInfo)?.Id;
 
                 var productList = products.GetProducts(search, category);
 
-                //Filtering pag 5 or less na ang stocks
                 if (chkLowStock.Checked)
                 {
-                    productList = productList.Where(p => p.Quantity <= 5).ToList();
+                    productList = productList
+                        .Where(p => p.Quantity <= 5)
+                        .ToList();
                 }
 
                 dgvProductManagement.Rows.Clear();
@@ -74,15 +90,18 @@ namespace UI
                     int row = dgvProductManagement.Rows.Add(
                         product.ProductCode,
                         product.ProductName,
-                        "",
+                        product.SupplierName ?? "",
                         product.CategoryName,
                         product.Price.ToString("N2"),
-                        product.Quantity);
+                        product.Quantity
+                    );
 
                     dgvProductManagement.Rows[row].Tag = product;
                 }
-            }
 
+                dgvProductManagement.ClearSelection();
+                dgvProductManagement.Refresh();
+            }
             catch (Exception ex)
             {
                 ShowError(ex);
