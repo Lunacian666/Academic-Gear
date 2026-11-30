@@ -36,8 +36,6 @@
             this.btnAddProduct = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.dgvProducts = new System.Windows.Forms.DataGridView();
-            this.btnAddStock = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -45,6 +43,8 @@
             this.colUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCost = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnAddStock = new System.Windows.Forms.Button();
+            this.button2 = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.SuspendLayout();
@@ -114,7 +114,7 @@
             // 
             this.btnAddProduct.BackColor = System.Drawing.Color.Blue;
             this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddProduct.Location = new System.Drawing.Point(957, 133);
+            this.btnAddProduct.Location = new System.Drawing.Point(813, 128);
             this.btnAddProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddProduct.Name = "btnAddProduct";
             this.btnAddProduct.Size = new System.Drawing.Size(160, 35);
@@ -150,38 +150,14 @@
             this.colCost,
             this.colSellingPrice});
             this.dgvProducts.GridColor = System.Drawing.Color.DimGray;
-            this.dgvProducts.Location = new System.Drawing.Point(38, 182);
+            this.dgvProducts.Location = new System.Drawing.Point(38, 185);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.RowHeadersWidth = 51;
             this.dgvProducts.RowTemplate.Height = 24;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(1329, 537);
+            this.dgvProducts.Size = new System.Drawing.Size(1185, 463);
             this.dgvProducts.TabIndex = 26;
-            // 
-            // btnAddStock
-            // 
-            this.btnAddStock.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnAddStock.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnAddStock.Location = new System.Drawing.Point(1123, 133);
-            this.btnAddStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnAddStock.Name = "btnAddStock";
-            this.btnAddStock.Size = new System.Drawing.Size(133, 35);
-            this.btnAddStock.TabIndex = 27;
-            this.btnAddStock.Text = "+ Add Stock";
-            this.btnAddStock.UseVisualStyleBackColor = false;
-            // 
-            // button2
-            // 
-            this.button2.BackColor = System.Drawing.Color.Orange;
-            this.button2.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.Location = new System.Drawing.Point(1262, 133);
-            this.button2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(105, 35);
-            this.button2.TabIndex = 28;
-            this.button2.Text = "Edit";
-            this.button2.UseVisualStyleBackColor = false;
             // 
             // colProductCode
             // 
@@ -231,6 +207,30 @@
             this.colSellingPrice.MinimumWidth = 6;
             this.colSellingPrice.Name = "colSellingPrice";
             this.colSellingPrice.ReadOnly = true;
+            // 
+            // btnAddStock
+            // 
+            this.btnAddStock.BackColor = System.Drawing.Color.LimeGreen;
+            this.btnAddStock.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAddStock.Location = new System.Drawing.Point(979, 128);
+            this.btnAddStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnAddStock.Name = "btnAddStock";
+            this.btnAddStock.Size = new System.Drawing.Size(133, 35);
+            this.btnAddStock.TabIndex = 27;
+            this.btnAddStock.Text = "+ Add Stock";
+            this.btnAddStock.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            this.button2.BackColor = System.Drawing.Color.Orange;
+            this.button2.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Location = new System.Drawing.Point(1118, 128);
+            this.button2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(105, 35);
+            this.button2.TabIndex = 28;
+            this.button2.Text = "Edit";
+            this.button2.UseVisualStyleBackColor = false;
             // 
             // ProductModule
             // 
