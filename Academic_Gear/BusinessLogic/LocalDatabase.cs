@@ -2,19 +2,15 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Collections.Generic;
 
 namespace BusinessLogic.Database
 {
     public static class LocalDatabase
     {
-        private static string selectedConnection;
-
         public static string ConnectionString
         {
             get
             {
-                if (!string.IsNullOrEmpty(selectedConnection)) return selectedConnection;
                 ConnectionStringSettings setting = ConfigurationManager.ConnectionStrings["POSDatabase"];
                 if (setting == null || string.IsNullOrWhiteSpace(setting.ConnectionString))
                     throw new InvalidOperationException("Missing POSDatabase in UI/App.config.");
@@ -27,71 +23,12 @@ namespace BusinessLogic.Database
             return new SqlConnection(ConnectionString);
         }
 
-        private static bool IsLocalInstance(string name)
-        {
-            string value = (name ?? "").Trim().ToLowerInvariant();
-            string machine = Environment.MachineName.ToLowerInvariant();
-            return value == "." || value == "(local)" || value == "localhost" ||
-                value == "127.0.0.1" || value == machine ||
-                value.StartsWith(@"(localdb)\") || value.StartsWith(@".\") ||
-                value.StartsWith(@"(local)\") || value.StartsWith(@"localhost\") ||
-                value.StartsWith(@"127.0.0.1\") || value.StartsWith(machine + @"\");
-        }
-
         public static void Initialize()
         {
-            var configured = new SqlConnectionStringBuilder(ConnectionString);
-            if (!string.Equals(configured.InitialCatalog, "AcademicGearDB", StringComparison.OrdinalIgnoreCase))
+            var target = new SqlConnectionStringBuilder(ConnectionString);
+            if (!string.Equals(target.InitialCatalog, "AcademicGearDB", StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("Connection database must be AcademicGearDB.");
-            if (!IsLocalInstance(configured.DataSource))
-                throw new InvalidOperationException("Only a local SQL Server instance is permitted.");
 
-            string[] candidates =
-            {
-                configured.DataSource,
-                @"(localdb)\MSSQLLocalDB",
-                @".\SQLEXPRESS",
-                @"localhost\SQLEXPRESS",
-                @"."
-            };
-            string connected = null;
-            var attempted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string instance in candidates)
-            {
-                if (!attempted.Add(instance)) continue;
-                var test = new SqlConnectionStringBuilder(configured.ConnectionString)
-                {
-                    DataSource = instance,
-                    InitialCatalog = "master",
-                    IntegratedSecurity = true,
-                    ConnectTimeout = 3
-                };
-                try
-                {
-                    using (var connection = new SqlConnection(test.ConnectionString))
-                    {
-                        connection.Open();
-                        connected = instance;
-                        break;
-                    }
-                }
-                catch (SqlException) { }
-                catch (InvalidOperationException) { }
-            }
-
-            if (connected == null)
-                throw new InvalidOperationException(
-                    "No local SQL Server could be reached. Install SQL Server Express LocalDB or SQL Server Express " +
-                    "with Windows Authentication, then start AcademicGear again.");
-
-            var target = new SqlConnectionStringBuilder(configured.ConnectionString)
-            {
-                DataSource = connected,
-                InitialCatalog = "AcademicGearDB",
-                IntegratedSecurity = true,
-                ConnectTimeout = 30
-            };
-            selectedConnection = target.ConnectionString;
             var master = new SqlConnectionStringBuilder(target.ConnectionString);
             master.InitialCatalog = "master";
 
@@ -124,7 +61,6 @@ END;", con))
                 }
                 using (var cmd = new SqlCommand(ValidateSql, con))
                 {
-                    cmd.CommandTimeout = 90;
                     cmd.ExecuteNonQuery();
                 }
             }
@@ -176,7 +112,6 @@ BEGIN
         CategoryId INT NOT NULL REFERENCES dbo.tblCategories(Id),
         SupplierId INT NOT NULL REFERENCES dbo.tblSuppliers(Id),
         Price DECIMAL(18,2) NOT NULL CHECK (Price >= 0),
-        CostPrice DECIMAL(18,2) NOT NULL DEFAULT (0) CHECK (CostPrice >= 0),
         Quantity INT NOT NULL DEFAULT (0) CHECK (Quantity >= 0),
         UnitOfMeasure NVARCHAR(20) NOT NULL DEFAULT (N'Piece')
     );
@@ -188,28 +123,6 @@ BEGIN
     ALTER TABLE dbo.tblProducts
         ADD UnitOfMeasure NVARCHAR(20) NOT NULL
             CONSTRAINT DF_AcademicGear_Unit DEFAULT (N'Piece') WITH VALUES;
-END;
-
-IF OBJECT_ID(N'dbo.tblProducts', N'U') IS NOT NULL
-   AND COL_LENGTH(N'dbo.tblProducts', N'CostPrice') IS NULL
-BEGIN
-    ALTER TABLE dbo.tblProducts
-        ADD CostPrice DECIMAL(18,2) NOT NULL
-            CONSTRAINT DF_AcademicGear_CostPrice DEFAULT (0) WITH VALUES;
-END;
-
-IF OBJECT_ID(N'dbo.tblStockMovements', N'U') IS NULL
-BEGIN
-    CREATE TABLE dbo.tblStockMovements (
-        Id INT IDENTITY(1,1) PRIMARY KEY,
-        ProductId INT NOT NULL REFERENCES dbo.tblProducts(Id),
-        CreatedAt DATETIME2(0) NOT NULL DEFAULT (SYSDATETIME()),
-        QuantityChange INT NOT NULL CHECK (QuantityChange <> 0),
-        MovementType NVARCHAR(30) NOT NULL,
-        ReferenceId INT NULL,
-        Note NVARCHAR(255) NULL,
-        PerformedBy NVARCHAR(50) NULL
-    );
 END;
 
 IF OBJECT_ID(N'dbo.tblSales', N'U') IS NULL
@@ -286,8 +199,6 @@ IF COL_LENGTH(N'dbo.tblLogin', N'Username') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'SupplierId') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'Price') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'Quantity') IS NULL
- OR COL_LENGTH(N'dbo.tblProducts', N'CostPrice') IS NULL
- OR COL_LENGTH(N'dbo.tblStockMovements', N'QuantityChange') IS NULL
  OR COL_LENGTH(N'dbo.tblSales', N'TotalAmount') IS NULL
  OR COL_LENGTH(N'dbo.tblSaleItems', N'UnitPrice') IS NULL
     THROW 50001, 'Existing AcademicGearDB has an incompatible table layout. Back up the database and compare it with START_HERE.md before migrating.', 1;";

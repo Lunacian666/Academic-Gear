@@ -1,4 +1,4 @@
-namespace UI
+﻿namespace UI
 {
     partial class ManageAccountCashier
     {
@@ -13,7 +13,7 @@ namespace UI
             base.Dispose(disposing);
         }
 
-        
+        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
@@ -155,7 +155,7 @@ namespace UI
 
         }
 
-        
+        #endregion
 
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label lblManageAccount;

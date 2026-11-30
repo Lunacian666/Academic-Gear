@@ -1,4 +1,4 @@
-using BusinessLogic.Repository;
+﻿using BusinessLogic.Repository;
 using System;
 using System.Data;
 using System.Drawing;
@@ -20,6 +20,7 @@ namespace UI
             StyleGridHeaders();
 
             FormClosed += CashierDashboard_FormClosed;
+            btnProduct.Click += (s, e) => OpenChild(new StockAvailability());
             btnReceipt.Click += (s, e) => OpenChild(new SearchReceipt());
             btnSalesHistory.Click += (s, e) => OpenChild(new SalesHistory());
             btnManageAccount.Click += (s, e) => OpenChild(new ManageAccountCashier());
@@ -63,11 +64,11 @@ namespace UI
 
                 var items = products.GetProducts();
                 int lowCount = items.Count(p => p.Quantity <= 10);
-                decimal todaySales = sales.GetTodaySales();
+                SalesSummary summary = sales.GetSummary();
 
                 lblTotalProductsValue.Text = items.Count.ToString();
                 lblLowStockValue.Text = lowCount.ToString();
-                lblTodaySalesValue.Text = "₱" + todaySales.ToString("N2");
+                lblTodaySalesValue.Text = "₱" + summary.Net.ToString("N2");
 
                 var table = new DataTable();
                 table.Columns.Add("PRODUCT CODE");
