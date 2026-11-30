@@ -62,7 +62,7 @@
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.SystemColors.MenuHighlight;
             this.btnBack.Location = new System.Drawing.Point(30, 67);
-            this.btnBack.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(2);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(103, 26);
             this.btnBack.TabIndex = 39;
@@ -76,7 +76,7 @@
             this.panel1.Controls.Add(this.lblTotalSales);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Location = new System.Drawing.Point(311, 496);
-            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(338, 46);
             this.panel1.TabIndex = 37;
@@ -124,7 +124,7 @@
             this.colSalesAmount});
             this.dgvProductSalesReport.GridColor = System.Drawing.Color.DimGray;
             this.dgvProductSalesReport.Location = new System.Drawing.Point(30, 138);
-            this.dgvProductSalesReport.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dgvProductSalesReport.Margin = new System.Windows.Forms.Padding(2);
             this.dgvProductSalesReport.Name = "dgvProductSalesReport";
             this.dgvProductSalesReport.ReadOnly = true;
             this.dgvProductSalesReport.RowHeadersWidth = 51;
@@ -187,7 +187,7 @@
             this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(776, 106);
-            this.cmbCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.cmbCategory.Margin = new System.Windows.Forms.Padding(2);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(155, 25);
             this.cmbCategory.TabIndex = 35;
@@ -208,9 +208,9 @@
             // 
             this.dtpDateFrom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtpDateFrom.Location = new System.Drawing.Point(124, 106);
-            this.dtpDateFrom.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpDateFrom.Margin = new System.Windows.Forms.Padding(2);
             this.dtpDateFrom.Name = "dtpDateFrom";
-            this.dtpDateFrom.Size = new System.Drawing.Size(231, 24);
+            this.dtpDateFrom.Size = new System.Drawing.Size(252, 24);
             this.dtpDateFrom.TabIndex = 33;
             // 
             // lblReportAsOf
@@ -288,9 +288,9 @@
             // 
             this.dtpTo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.dtpTo.Location = new System.Drawing.Point(419, 106);
-            this.dtpTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dtpTo.Margin = new System.Windows.Forms.Padding(2);
             this.dtpTo.Name = "dtpTo";
-            this.dtpTo.Size = new System.Drawing.Size(230, 24);
+            this.dtpTo.Size = new System.Drawing.Size(248, 24);
             this.dtpTo.TabIndex = 41;
             // 
             // ProductSalesReport
@@ -308,7 +308,7 @@
             this.Controls.Add(this.dtpDateFrom);
             this.Controls.Add(this.lblReportAsOf);
             this.Controls.Add(this.panelTop);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ProductSalesReport";
             this.Text = "ProducrSalesReport";
             this.panel1.ResumeLayout(false);

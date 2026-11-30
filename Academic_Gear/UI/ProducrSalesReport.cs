@@ -39,8 +39,8 @@ namespace UI
         {
             InitializeComponent();
             AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(1280, 720);
-            Size = new Size(1280, 720);
+            ClientSize = new Size(1296, 759);
+            Size = new Size(1296, 759);
             AlignReportLayout();
 
             dgvProductSalesReport.ReadOnly = true;
