@@ -1,16 +1,16 @@
-﻿namespace UI
+namespace UI
 {
     partial class ProductModule
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
+        
+        
+        
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        
+        
+        
+        
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +20,12 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
+        
+        
+        
+        
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -50,9 +50,9 @@
             this.panelTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.SuspendLayout();
-            // 
-            // panelTop
-            // 
+            
+            
+            
             this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
             this.panelTop.Controls.Add(this.lblAdministrator);
             this.panelTop.Controls.Add(this.lblProduct);
@@ -63,9 +63,9 @@
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1262, 71);
             this.panelTop.TabIndex = 1;
-            // 
-            // lblAdministrator
-            // 
+            
+            
+            
             this.lblAdministrator.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Times New Roman", 7.8F);
@@ -76,9 +76,9 @@
             this.lblAdministrator.Size = new System.Drawing.Size(112, 15);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
-            // 
-            // lblProduct
-            // 
+            
+            
+            
             this.lblProduct.AutoSize = true;
             this.lblProduct.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
             this.lblProduct.ForeColor = System.Drawing.Color.White;
@@ -88,9 +88,9 @@
             this.lblProduct.Size = new System.Drawing.Size(116, 35);
             this.lblProduct.TabIndex = 0;
             this.lblProduct.Text = "Product";
-            // 
-            // lblAdminAcc
-            // 
+            
+            
+            
             this.lblAdminAcc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold);
@@ -101,9 +101,9 @@
             this.lblAdminAcc.Size = new System.Drawing.Size(101, 19);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "ADMINACC";
-            // 
-            // txtSearchProduct
-            // 
+            
+            
+            
             this.txtSearchProduct.ForeColor = System.Drawing.Color.Black;
             this.txtSearchProduct.Location = new System.Drawing.Point(38, 141);
             this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -115,6 +115,9 @@
             // 
             // btnAddProduct
             // 
+            
+            
+            
             this.btnAddProduct.BackColor = System.Drawing.Color.Blue;
             this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddProduct.Location = new System.Drawing.Point(714, 128);
@@ -125,9 +128,9 @@
             this.btnAddProduct.Text = "+ Add Product";
             this.btnAddProduct.UseVisualStyleBackColor = false;
             this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
-            // 
-            // btnBack
-            // 
+            
+            
+            
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.Color.Black;
@@ -139,9 +142,9 @@
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
-            // 
-            // dgvProducts
-            // 
+            
+            
+            
             this.dgvProducts.AllowUserToAddRows = false;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle3.ForeColor = System.Drawing.Color.Black;
@@ -170,65 +173,65 @@
             this.dgvProducts.Size = new System.Drawing.Size(1185, 463);
             this.dgvProducts.TabIndex = 26;
             this.dgvProducts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellContentClick);
-            // 
-            // colProductCode
-            // 
+            
+            
+            
             this.colProductCode.HeaderText = "PRODUCT CODE";
             this.colProductCode.MinimumWidth = 6;
             this.colProductCode.Name = "colProductCode";
             this.colProductCode.ReadOnly = true;
-            // 
-            // colProductName
-            // 
+            
+            
+            
             this.colProductName.HeaderText = "PRODUCT NAME";
             this.colProductName.MinimumWidth = 6;
             this.colProductName.Name = "colProductName";
             this.colProductName.ReadOnly = true;
-            // 
-            // colSupplier
-            // 
+            
+            
+            
             this.colSupplier.HeaderText = "SUPPLIER";
             this.colSupplier.MinimumWidth = 6;
             this.colSupplier.Name = "colSupplier";
             this.colSupplier.ReadOnly = true;
-            // 
-            // colCategory
-            // 
+            
+            
+            
             this.colCategory.HeaderText = "CATEGORY";
             this.colCategory.MinimumWidth = 6;
             this.colCategory.Name = "colCategory";
             this.colCategory.ReadOnly = true;
-            // 
-            // colQuantity
-            // 
+            
+            
+            
             this.colQuantity.HeaderText = "QUANTITY";
             this.colQuantity.MinimumWidth = 6;
             this.colQuantity.Name = "colQuantity";
             this.colQuantity.ReadOnly = true;
-            // 
-            // colUnit
-            // 
+            
+            
+            
             this.colUnit.HeaderText = "UNIT";
             this.colUnit.MinimumWidth = 6;
             this.colUnit.Name = "colUnit";
             this.colUnit.ReadOnly = true;
-            // 
-            // colCost
-            // 
+            
+            
+            
             this.colCost.HeaderText = "COST";
             this.colCost.MinimumWidth = 6;
             this.colCost.Name = "colCost";
             this.colCost.ReadOnly = true;
-            // 
-            // colSellingPrice
-            // 
+            
+            
+            
             this.colSellingPrice.HeaderText = "SELLING PRICE";
             this.colSellingPrice.MinimumWidth = 6;
             this.colSellingPrice.Name = "colSellingPrice";
             this.colSellingPrice.ReadOnly = true;
-            // 
-            // btnAddStock
-            // 
+            
+            
+            
             this.btnAddStock.BackColor = System.Drawing.Color.LimeGreen;
             this.btnAddStock.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddStock.Location = new System.Drawing.Point(918, 128);
@@ -239,9 +242,9 @@
             this.btnAddStock.Text = "+ Add Stock";
             this.btnAddStock.UseVisualStyleBackColor = false;
             this.btnAddStock.Click += new System.EventHandler(this.btnAddStock_Click);
-            // 
-            // btnEdit
-            // 
+            
+            
+            
             this.btnEdit.BackColor = System.Drawing.Color.Orange;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI Emoji", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEdit.Location = new System.Drawing.Point(1118, 128);
@@ -252,9 +255,9 @@
             this.btnEdit.Text = "Edit";
             this.btnEdit.UseVisualStyleBackColor = false;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            // 
-            // ProductModule
-            // 
+            
+            
+            
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1262, 673);
@@ -276,7 +279,7 @@
 
         }
 
-        #endregion
+        
 
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblAdministrator;

@@ -1,4 +1,4 @@
-﻿using BusinessLogic.Repository;
+using BusinessLogic.Repository;
 using System;
 using System.Data;
 using System.Drawing;
@@ -27,7 +27,11 @@ namespace UI
             FormClosed += Dashboard_FormClosed;
 
             btnSupplier.Click += (s, e) => OpenChild(new SupplierManagement());
-            btnReports.Click += (s, e) => OpenChild(new ReportsForm());
+            btnInventoryReport.Click += (s, e) => OpenChild(new InventoryReportForm());
+            btnSalesReport.Click += (s, e) => OpenChild(new ReportsForm());
+            btnInventoryReport.Visible = false;
+            btnSalesReport.Visible = false;
+            pnlReportSubmenu.Visible = false;
             btnManageAcc.Click += (s, e) => OpenChild(new ManageAccountCashier());
             btnHome.Click += (s, e) =>
             {
@@ -68,7 +72,7 @@ namespace UI
                     }
                 }
 
-                // load products and count low stock under 5
+                
                 List<ProductInfo> products = _productRepo.GetProducts();
                 int totalProducts = products.Count;
                 int lowStockCount = products.Count(p => p.Quantity < 5);
@@ -76,23 +80,12 @@ namespace UI
                 lblTotalProductsValue.Text = totalProducts.ToString("N0");
                 lblLowStockValue.Text = lowStockCount.ToString("N0");
 
-                // only count completed sales from today
-                DataTable todaySalesTable = _salesRepo.SearchReceipts("", "", DateTime.Today);
-                decimal todaySales = 0m;
-
-                foreach (DataRow row in todaySalesTable.Rows)
-                {
-                    string status = row["Status"] == DBNull.Value ? "" : row["Status"].ToString();
-                    if (string.Equals(status, "Completed", StringComparison.OrdinalIgnoreCase) &&
-                        row["TotalAmount"] != DBNull.Value)
-                    {
-                        todaySales += Convert.ToDecimal(row["TotalAmount"]);
-                    }
-                }
+                
+                decimal todaySales = _salesRepo.GetTodaySales();
 
                 lblTodaySalesValue.Text = "₱" + todaySales.ToString("N2");
 
-                // show lowest stock items first
+                
                 dgvRecentActivity.Rows.Clear();
 
                 foreach (var item in products.OrderBy(p => p.Quantity).Take(15))
@@ -124,6 +117,7 @@ namespace UI
             Button[] navButtons =
             {
                 btnHome,
+                btnProducts,
                 lblInventory,
                 btnReports,
                 btnSalesHistory,
@@ -228,7 +222,10 @@ namespace UI
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            pnlReportSubmenu.Visible = !pnlReportSubmenu.Visible;
+            bool visible = !btnInventoryReport.Visible;
+            btnInventoryReport.Visible = visible;
+            btnSalesReport.Visible = visible;
+            pnlReportSubmenu.Visible = visible;
         }
 
         private void btnProducts_Click(object sender, EventArgs e)

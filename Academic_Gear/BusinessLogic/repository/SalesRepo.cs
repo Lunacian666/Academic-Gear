@@ -140,6 +140,8 @@ WHERE Id = @id AND Quantity >= @qty;", con, tx))
                                 if (cmd.ExecuteNonQuery() != 1)
                                     throw new InvalidOperationException("Stock changed during checkout. No sale was saved.");
                             }
+                            ProductRepo.RecordMovement(con, tx, item.ProductId, -item.Quantity,
+                                "Sale", saleId, "POS checkout", cashier);
                         }
                         tx.Commit();
                         return saleId;
@@ -305,6 +307,21 @@ WHERE si.SaleId=@id AND p.Quantity <= 2147483647-si.Quantity;", con, tx))
                                     throw new InvalidOperationException("Could not restore stock safely.");
                             }
                         }
+                        using (var movement = new SqlCommand(@"
+SELECT ProductId, SUM(Quantity) AS Returned
+FROM dbo.tblSaleItems WHERE SaleId=@id GROUP BY ProductId;", con, tx))
+                        {
+                            movement.Parameters.Add("@id", SqlDbType.Int).Value = saleId;
+                            var entries = new List<KeyValuePair<int, int>>();
+                            using (var reader = movement.ExecuteReader())
+                            {
+                                while (reader.Read())
+                                    entries.Add(new KeyValuePair<int, int>(reader.GetInt32(0), reader.GetInt32(1)));
+                            }
+                            foreach (var entry in entries)
+                                ProductRepo.RecordMovement(con, tx, entry.Key, entry.Value,
+                                    "Sale Cancellation", saleId, "Cancelled sale stock returned", null);
+                        }
                         tx.Commit();
                     }
                     catch
@@ -313,6 +330,21 @@ WHERE si.SaleId=@id AND p.Quantity <= 2147483647-si.Quantity;", con, tx))
                         throw;
                     }
                 }
+            }
+        }
+
+        public decimal GetTodaySales()
+        {
+            using (var con = LocalDatabase.CreateConnection())
+            using (var cmd = new SqlCommand(@"
+SELECT COALESCE(SUM(TotalAmount), 0)
+FROM dbo.tblSales
+WHERE Status=N'Completed' AND SaleDate >= @start AND SaleDate < @end;", con))
+            {
+                cmd.Parameters.Add("@start", SqlDbType.DateTime).Value = DateTime.Today;
+                cmd.Parameters.Add("@end", SqlDbType.DateTime).Value = DateTime.Today.AddDays(1);
+                con.Open();
+                return Convert.ToDecimal(cmd.ExecuteScalar());
             }
         }
 

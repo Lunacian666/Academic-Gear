@@ -1,4 +1,4 @@
-﻿namespace UI
+namespace UI
 {
     partial class LogInAdmin
     {
@@ -13,7 +13,7 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
+        
 
         private void InitializeComponent()
         {
@@ -29,9 +29,9 @@
             this.btnLogIn = new System.Windows.Forms.Button();
             this.panelLogin.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panelLogin
-            // 
+            
+            
+            
             this.panelLogin.BackColor = System.Drawing.Color.White;
             this.panelLogin.Controls.Add(this.chkboxShowPassword);
             this.panelLogin.Controls.Add(this.panelTop);
@@ -47,9 +47,9 @@
             this.panelLogin.Size = new System.Drawing.Size(600, 500);
             this.panelLogin.TabIndex = 9;
             this.panelLogin.Paint += new System.Windows.Forms.PaintEventHandler(this.panelLogin_Paint);
-            // 
-            // chkboxShowPassword
-            // 
+            
+            
+            
             this.chkboxShowPassword.AutoSize = true;
             this.chkboxShowPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkboxShowPassword.Location = new System.Drawing.Point(141, 368);
@@ -59,18 +59,18 @@
             this.chkboxShowPassword.Text = "Show Password";
             this.chkboxShowPassword.UseVisualStyleBackColor = true;
             this.chkboxShowPassword.CheckedChanged += new System.EventHandler(this.chkboxShowPassword_CheckedChanged);
-            // 
-            // panelTop
-            // 
+            
+            
+            
             this.panelTop.BackColor = System.Drawing.Color.RoyalBlue;
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(600, 8);
             this.panelTop.TabIndex = 16;
-            // 
-            // lblAcademicGear
-            // 
+            
+            
+            
             this.lblAcademicGear.AutoSize = true;
             this.lblAcademicGear.BackColor = System.Drawing.Color.Transparent;
             this.lblAcademicGear.Font = new System.Drawing.Font("Segoe UI Symbol", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -80,9 +80,9 @@
             this.lblAcademicGear.Size = new System.Drawing.Size(476, 86);
             this.lblAcademicGear.TabIndex = 15;
             this.lblAcademicGear.Text = "Academic Gear";
-            // 
-            // lblPass
-            // 
+            
+            
+            
             this.lblPass.AutoSize = true;
             this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPass.Location = new System.Drawing.Point(136, 295);
@@ -90,9 +90,9 @@
             this.lblPass.Size = new System.Drawing.Size(120, 29);
             this.lblPass.TabIndex = 14;
             this.lblPass.Text = "Password";
-            // 
-            // lblUsername
-            // 
+            
+            
+            
             this.lblUsername.AutoSize = true;
             this.lblUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsername.Location = new System.Drawing.Point(136, 212);
@@ -100,26 +100,26 @@
             this.lblUsername.Size = new System.Drawing.Size(124, 29);
             this.lblUsername.TabIndex = 13;
             this.lblUsername.Text = "Username";
-            // 
-            // txtPassword
-            // 
+            
+            
+            
             this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPassword.Location = new System.Drawing.Point(141, 327);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(322, 35);
             this.txtPassword.TabIndex = 12;
             this.txtPassword.UseSystemPasswordChar = true;
-            // 
-            // txtUsername
-            // 
+            
+            
+            
             this.txtUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUsername.Location = new System.Drawing.Point(140, 244);
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(322, 35);
             this.txtUsername.TabIndex = 11;
-            // 
-            // lblWelcome
-            // 
+            
+            
+            
             this.lblWelcome.AutoSize = true;
             this.lblWelcome.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcome.Location = new System.Drawing.Point(202, 74);
@@ -127,9 +127,9 @@
             this.lblWelcome.Size = new System.Drawing.Size(189, 33);
             this.lblWelcome.TabIndex = 10;
             this.lblWelcome.Text = "Welcome To";
-            // 
-            // btnLogIn
-            // 
+            
+            
+            
             this.btnLogIn.BackColor = System.Drawing.Color.RoyalBlue;
             this.btnLogIn.FlatAppearance.BorderSize = 0;
             this.btnLogIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -143,9 +143,9 @@
             this.btnLogIn.Text = "Login";
             this.btnLogIn.UseVisualStyleBackColor = false;
             this.btnLogIn.Click += new System.EventHandler(this.btnLogIn_Click_1);
-            // 
-            // LogInAdmin
-            // 
+            
+            
+            
             this.AcceptButton = this.btnLogIn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -166,7 +166,7 @@
 
         }
 
-        #endregion
+        
 
         private System.Windows.Forms.Panel panelLogin;
         private System.Windows.Forms.Label lblAcademicGear;
