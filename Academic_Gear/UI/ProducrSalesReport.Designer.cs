@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnBack = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblTotalSales = new System.Windows.Forms.Label();
@@ -59,11 +59,12 @@
             // btnBack
             // 
             this.btnBack.BackColor = System.Drawing.SystemColors.HighlightText;
-            this.btnBack.Font = new System.Drawing.Font("Segoe UI Variable Text", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.SystemColors.MenuHighlight;
-            this.btnBack.Location = new System.Drawing.Point(33, 78);
+            this.btnBack.Location = new System.Drawing.Point(30, 67);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(137, 30);
+            this.btnBack.Size = new System.Drawing.Size(103, 26);
             this.btnBack.TabIndex = 39;
             this.btnBack.Text = "<- Back";
             this.btnBack.UseVisualStyleBackColor = false;
@@ -74,9 +75,10 @@
             this.panel1.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.panel1.Controls.Add(this.lblTotalSales);
             this.panel1.Controls.Add(this.label2);
-            this.panel1.Location = new System.Drawing.Point(429, 606);
+            this.panel1.Location = new System.Drawing.Point(311, 496);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(449, 55);
+            this.panel1.Size = new System.Drawing.Size(338, 46);
             this.panel1.TabIndex = 37;
             // 
             // lblTotalSales
@@ -84,10 +86,9 @@
             this.lblTotalSales.AutoSize = true;
             this.lblTotalSales.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalSales.ForeColor = System.Drawing.Color.Black;
-            this.lblTotalSales.Location = new System.Drawing.Point(251, 13);
-            this.lblTotalSales.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTotalSales.Location = new System.Drawing.Point(165, 10);
             this.lblTotalSales.Name = "lblTotalSales";
-            this.lblTotalSales.Size = new System.Drawing.Size(41, 32);
+            this.lblTotalSales.Size = new System.Drawing.Size(33, 25);
             this.lblTotalSales.TabIndex = 4;
             this.lblTotalSales.Text = "---";
             // 
@@ -96,21 +97,20 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(13, 12);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(12, 10);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(151, 32);
+            this.label2.Size = new System.Drawing.Size(121, 25);
             this.label2.TabIndex = 4;
             this.label2.Text = "Total Sales:";
             // 
             // dgvProductSalesReport
             // 
             this.dgvProductSalesReport.AllowUserToAddRows = false;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvProductSalesReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            this.dgvProductSalesReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvProductSalesReport.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvProductSalesReport.BackgroundColor = System.Drawing.Color.White;
             this.dgvProductSalesReport.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -123,13 +123,14 @@
             this.colQuantitySold,
             this.colSalesAmount});
             this.dgvProductSalesReport.GridColor = System.Drawing.Color.DimGray;
-            this.dgvProductSalesReport.Location = new System.Drawing.Point(35, 170);
+            this.dgvProductSalesReport.Location = new System.Drawing.Point(30, 138);
+            this.dgvProductSalesReport.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvProductSalesReport.Name = "dgvProductSalesReport";
             this.dgvProductSalesReport.ReadOnly = true;
             this.dgvProductSalesReport.RowHeadersWidth = 51;
-            this.dgvProductSalesReport.RowTemplate.Height = 24;
+            this.dgvProductSalesReport.RowTemplate.Height = 26;
             this.dgvProductSalesReport.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProductSalesReport.Size = new System.Drawing.Size(1185, 430);
+            this.dgvProductSalesReport.Size = new System.Drawing.Size(900, 341);
             this.dgvProductSalesReport.TabIndex = 36;
             // 
             // colProductCode
@@ -183,10 +184,12 @@
             // 
             // cmbCategory
             // 
+            this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.Location = new System.Drawing.Point(1058, 129);
+            this.cmbCategory.Location = new System.Drawing.Point(776, 106);
+            this.cmbCategory.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(162, 24);
+            this.cmbCategory.Size = new System.Drawing.Size(155, 25);
             this.cmbCategory.TabIndex = 35;
             // 
             // label1
@@ -194,17 +197,20 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(945, 127);
+            this.label1.Location = new System.Drawing.Point(690, 106);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(107, 25);
+            this.label1.Size = new System.Drawing.Size(86, 20);
             this.label1.TabIndex = 34;
             this.label1.Text = "Category:";
             // 
             // dtpDateFrom
             // 
-            this.dtpDateFrom.Location = new System.Drawing.Point(155, 130);
+            this.dtpDateFrom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dtpDateFrom.Location = new System.Drawing.Point(124, 106);
+            this.dtpDateFrom.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dtpDateFrom.Name = "dtpDateFrom";
-            this.dtpDateFrom.Size = new System.Drawing.Size(228, 22);
+            this.dtpDateFrom.Size = new System.Drawing.Size(231, 24);
             this.dtpDateFrom.TabIndex = 33;
             // 
             // lblReportAsOf
@@ -212,9 +218,10 @@
             this.lblReportAsOf.AutoSize = true;
             this.lblReportAsOf.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReportAsOf.ForeColor = System.Drawing.Color.Black;
-            this.lblReportAsOf.Location = new System.Drawing.Point(30, 127);
+            this.lblReportAsOf.Location = new System.Drawing.Point(30, 106);
+            this.lblReportAsOf.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblReportAsOf.Name = "lblReportAsOf";
-            this.lblReportAsOf.Size = new System.Drawing.Size(119, 25);
+            this.lblReportAsOf.Size = new System.Drawing.Size(99, 20);
             this.lblReportAsOf.TabIndex = 32;
             this.lblReportAsOf.Text = "Date From:";
             // 
@@ -226,9 +233,8 @@
             this.panelTop.Controls.Add(this.lblAdminAcc);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(4);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1262, 71);
+            this.panelTop.Size = new System.Drawing.Size(948, 55);
             this.panelTop.TabIndex = 31;
             // 
             // lblAdministrator
@@ -237,10 +243,9 @@
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Times New Roman", 7.8F);
             this.lblAdministrator.ForeColor = System.Drawing.Color.Gainsboro;
-            this.lblAdministrator.Location = new System.Drawing.Point(1115, 40);
-            this.lblAdministrator.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAdministrator.Location = new System.Drawing.Point(842, 28);
             this.lblAdministrator.Name = "lblAdministrator";
-            this.lblAdministrator.Size = new System.Drawing.Size(112, 15);
+            this.lblAdministrator.Size = new System.Drawing.Size(99, 14);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
             // 
@@ -249,10 +254,9 @@
             this.lblProductSalesReport.AutoSize = true;
             this.lblProductSalesReport.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
             this.lblProductSalesReport.ForeColor = System.Drawing.Color.White;
-            this.lblProductSalesReport.Location = new System.Drawing.Point(27, 18);
-            this.lblProductSalesReport.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblProductSalesReport.Location = new System.Drawing.Point(21, 14);
             this.lblProductSalesReport.Name = "lblProductSalesReport";
-            this.lblProductSalesReport.Size = new System.Drawing.Size(285, 35);
+            this.lblProductSalesReport.Size = new System.Drawing.Size(231, 26);
             this.lblProductSalesReport.TabIndex = 0;
             this.lblProductSalesReport.Text = "Product Sales Report";
             // 
@@ -262,10 +266,9 @@
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold);
             this.lblAdminAcc.ForeColor = System.Drawing.Color.White;
-            this.lblAdminAcc.Location = new System.Drawing.Point(1119, 17);
-            this.lblAdminAcc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAdminAcc.Location = new System.Drawing.Point(847, 11);
             this.lblAdminAcc.Name = "lblAdminAcc";
-            this.lblAdminAcc.Size = new System.Drawing.Size(101, 19);
+            this.lblAdminAcc.Size = new System.Drawing.Size(85, 17);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "ADMINACC";
             // 
@@ -274,24 +277,27 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(407, 128);
+            this.label3.Location = new System.Drawing.Point(380, 106);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(45, 25);
+            this.label3.Size = new System.Drawing.Size(34, 20);
             this.label3.TabIndex = 40;
             this.label3.Text = "To:";
             // 
             // dtpTo
             // 
-            this.dtpTo.Location = new System.Drawing.Point(458, 131);
+            this.dtpTo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dtpTo.Location = new System.Drawing.Point(419, 106);
+            this.dtpTo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dtpTo.Name = "dtpTo";
-            this.dtpTo.Size = new System.Drawing.Size(228, 22);
+            this.dtpTo.Size = new System.Drawing.Size(230, 24);
             this.dtpTo.TabIndex = 41;
             // 
             // ProductSalesReport
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1262, 673);
+            this.ClientSize = new System.Drawing.Size(948, 553);
             this.Controls.Add(this.dtpTo);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.btnBack);
@@ -302,6 +308,7 @@
             this.Controls.Add(this.dtpDateFrom);
             this.Controls.Add(this.lblReportAsOf);
             this.Controls.Add(this.panelTop);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "ProductSalesReport";
             this.Text = "ProducrSalesReport";
             this.panel1.ResumeLayout(false);
