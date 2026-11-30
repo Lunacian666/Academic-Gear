@@ -25,7 +25,6 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.btnHome = new System.Windows.Forms.Button();
             this.btnPOS = new System.Windows.Forms.Button();
-            this.btnProduct = new System.Windows.Forms.Button();
             this.btnSalesHistory = new System.Windows.Forms.Button();
             this.btnReceipt = new System.Windows.Forms.Button();
             this.btnManageAccount = new System.Windows.Forms.Button();
@@ -44,7 +43,6 @@
             this.pnlGridCard = new System.Windows.Forms.Panel();
             this.lblGridTitle = new System.Windows.Forms.Label();
             this.dgvCashierItems = new System.Windows.Forms.DataGridView();
-
             this.panelTop.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.cardTotalProducts.SuspendLayout();
@@ -53,7 +51,6 @@
             this.pnlGridCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCashierItems)).BeginInit();
             this.SuspendLayout();
-
             // 
             // panelTop
             // 
@@ -65,7 +62,6 @@
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1280, 56);
             this.panelTop.TabIndex = 0;
-
             // 
             // lblHome
             // 
@@ -75,10 +71,9 @@
             this.lblHome.ForeColor = System.Drawing.Color.White;
             this.lblHome.Location = new System.Drawing.Point(24, 13);
             this.lblHome.Name = "lblHome";
-            this.lblHome.Size = new System.Drawing.Size(218, 30);
+            this.lblHome.Size = new System.Drawing.Size(208, 30);
             this.lblHome.TabIndex = 0;
             this.lblHome.Text = "Cashier Dashboard";
-
             // 
             // lblCashierAcc
             // 
@@ -88,23 +83,21 @@
             this.lblCashierAcc.ForeColor = System.Drawing.Color.White;
             this.lblCashierAcc.Location = new System.Drawing.Point(1135, 10);
             this.lblCashierAcc.Name = "lblCashierAcc";
-            this.lblCashierAcc.Size = new System.Drawing.Size(102, 19);
+            this.lblCashierAcc.Size = new System.Drawing.Size(95, 19);
             this.lblCashierAcc.TabIndex = 1;
             this.lblCashierAcc.Text = "CASHIERACC";
-
             // 
             // lblCashier
             // 
             this.lblCashier.AutoSize = true;
             this.lblCashier.BackColor = System.Drawing.Color.DarkBlue;
-            this.lblCashier.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Regular);
+            this.lblCashier.Font = new System.Drawing.Font("Segoe UI", 7.5F);
             this.lblCashier.ForeColor = System.Drawing.Color.Gainsboro;
             this.lblCashier.Location = new System.Drawing.Point(1152, 31);
             this.lblCashier.Name = "lblCashier";
-            this.lblCashier.Size = new System.Drawing.Size(51, 15);
+            this.lblCashier.Size = new System.Drawing.Size(43, 12);
             this.lblCashier.TabIndex = 2;
             this.lblCashier.Text = "CASHIER";
-
             // 
             // panelLeft
             // 
@@ -112,7 +105,6 @@
             this.panelLeft.Controls.Add(this.lblBrand);
             this.panelLeft.Controls.Add(this.btnHome);
             this.panelLeft.Controls.Add(this.btnPOS);
-            this.panelLeft.Controls.Add(this.btnProduct);
             this.panelLeft.Controls.Add(this.btnSalesHistory);
             this.panelLeft.Controls.Add(this.btnReceipt);
             this.panelLeft.Controls.Add(this.btnManageAccount);
@@ -122,7 +114,6 @@
             this.panelLeft.Name = "panelLeft";
             this.panelLeft.Size = new System.Drawing.Size(215, 664);
             this.panelLeft.TabIndex = 1;
-
             // 
             // lblBrand
             // 
@@ -131,10 +122,9 @@
             this.lblBrand.ForeColor = System.Drawing.Color.DarkBlue;
             this.lblBrand.Location = new System.Drawing.Point(18, 18);
             this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(124, 17);
+            this.lblBrand.Size = new System.Drawing.Size(112, 17);
             this.lblBrand.TabIndex = 0;
             this.lblBrand.Text = "ACADEMIC GEAR";
-
             // 
             // btnHome
             // 
@@ -151,16 +141,15 @@
             this.btnHome.Text = "Home";
             this.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHome.UseVisualStyleBackColor = false;
-
             // 
             // btnPOS
             // 
             this.btnPOS.BackColor = System.Drawing.Color.Gainsboro;
             this.btnPOS.FlatAppearance.BorderSize = 0;
             this.btnPOS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPOS.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.btnPOS.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnPOS.ForeColor = System.Drawing.Color.Black;
-            this.btnPOS.Location = new System.Drawing.Point(10, 96);
+            this.btnPOS.Location = new System.Drawing.Point(10, 94);
             this.btnPOS.Name = "btnPOS";
             this.btnPOS.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnPOS.Size = new System.Drawing.Size(195, 38);
@@ -169,33 +158,15 @@
             this.btnPOS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnPOS.UseVisualStyleBackColor = false;
             this.btnPOS.Click += new System.EventHandler(this.btnPOS_Click);
-
-            // 
-            // btnProduct
-            // 
-            this.btnProduct.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnProduct.FlatAppearance.BorderSize = 0;
-            this.btnProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnProduct.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnProduct.ForeColor = System.Drawing.Color.Black;
-            this.btnProduct.Location = new System.Drawing.Point(10, 142);
-            this.btnProduct.Name = "btnProduct";
-            this.btnProduct.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnProduct.Size = new System.Drawing.Size(195, 38);
-            this.btnProduct.TabIndex = 3;
-            this.btnProduct.Text = "Product";
-            this.btnProduct.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProduct.UseVisualStyleBackColor = false;
-
             // 
             // btnSalesHistory
             // 
             this.btnSalesHistory.BackColor = System.Drawing.Color.Gainsboro;
             this.btnSalesHistory.FlatAppearance.BorderSize = 0;
             this.btnSalesHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnSalesHistory.ForeColor = System.Drawing.Color.Black;
-            this.btnSalesHistory.Location = new System.Drawing.Point(10, 188);
+            this.btnSalesHistory.Location = new System.Drawing.Point(10, 138);
             this.btnSalesHistory.Name = "btnSalesHistory";
             this.btnSalesHistory.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnSalesHistory.Size = new System.Drawing.Size(195, 38);
@@ -203,16 +174,15 @@
             this.btnSalesHistory.Text = "Sales History";
             this.btnSalesHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSalesHistory.UseVisualStyleBackColor = false;
-
             // 
             // btnReceipt
             // 
             this.btnReceipt.BackColor = System.Drawing.Color.Gainsboro;
             this.btnReceipt.FlatAppearance.BorderSize = 0;
             this.btnReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReceipt.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.btnReceipt.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnReceipt.ForeColor = System.Drawing.Color.Black;
-            this.btnReceipt.Location = new System.Drawing.Point(10, 234);
+            this.btnReceipt.Location = new System.Drawing.Point(10, 182);
             this.btnReceipt.Name = "btnReceipt";
             this.btnReceipt.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnReceipt.Size = new System.Drawing.Size(195, 38);
@@ -220,16 +190,15 @@
             this.btnReceipt.Text = "Receipt";
             this.btnReceipt.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReceipt.UseVisualStyleBackColor = false;
-
             // 
             // btnManageAccount
             // 
             this.btnManageAccount.BackColor = System.Drawing.Color.Gainsboro;
             this.btnManageAccount.FlatAppearance.BorderSize = 0;
             this.btnManageAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnManageAccount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.btnManageAccount.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnManageAccount.ForeColor = System.Drawing.Color.Black;
-            this.btnManageAccount.Location = new System.Drawing.Point(10, 280);
+            this.btnManageAccount.Location = new System.Drawing.Point(10, 226);
             this.btnManageAccount.Name = "btnManageAccount";
             this.btnManageAccount.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnManageAccount.Size = new System.Drawing.Size(195, 38);
@@ -237,7 +206,6 @@
             this.btnManageAccount.Text = "Manage Account";
             this.btnManageAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnManageAccount.UseVisualStyleBackColor = false;
-
             // 
             // label2
             // 
@@ -246,10 +214,9 @@
             this.label2.ForeColor = System.Drawing.Color.Silver;
             this.label2.Location = new System.Drawing.Point(14, 540);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(185, 15);
+            this.label2.Size = new System.Drawing.Size(197, 15);
             this.label2.TabIndex = 7;
             this.label2.Text = "--------------------------------------";
-
             // 
             // btnLogout
             // 
@@ -265,7 +232,6 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-
             // 
             // lblWelcomeCashier
             // 
@@ -274,10 +240,9 @@
             this.lblWelcomeCashier.ForeColor = System.Drawing.Color.Black;
             this.lblWelcomeCashier.Location = new System.Drawing.Point(242, 76);
             this.lblWelcomeCashier.Name = "lblWelcomeCashier";
-            this.lblWelcomeCashier.Size = new System.Drawing.Size(230, 32);
+            this.lblWelcomeCashier.Size = new System.Drawing.Size(213, 32);
             this.lblWelcomeCashier.TabIndex = 2;
             this.lblWelcomeCashier.Text = "Welcome, cashier";
-
             // 
             // cardTotalProducts
             // 
@@ -289,7 +254,6 @@
             this.cardTotalProducts.Name = "cardTotalProducts";
             this.cardTotalProducts.Size = new System.Drawing.Size(316, 112);
             this.cardTotalProducts.TabIndex = 3;
-
             // 
             // lblCardTotalTitle
             // 
@@ -298,10 +262,9 @@
             this.lblCardTotalTitle.ForeColor = System.Drawing.Color.Black;
             this.lblCardTotalTitle.Location = new System.Drawing.Point(16, 14);
             this.lblCardTotalTitle.Name = "lblCardTotalTitle";
-            this.lblCardTotalTitle.Size = new System.Drawing.Size(124, 19);
+            this.lblCardTotalTitle.Size = new System.Drawing.Size(105, 19);
             this.lblCardTotalTitle.TabIndex = 0;
             this.lblCardTotalTitle.Text = "Total Products";
-
             // 
             // lblTotalProductsValue
             // 
@@ -310,10 +273,9 @@
             this.lblTotalProductsValue.ForeColor = System.Drawing.Color.DarkBlue;
             this.lblTotalProductsValue.Location = new System.Drawing.Point(132, 48);
             this.lblTotalProductsValue.Name = "lblTotalProductsValue";
-            this.lblTotalProductsValue.Size = new System.Drawing.Size(34, 41);
+            this.lblTotalProductsValue.Size = new System.Drawing.Size(35, 41);
             this.lblTotalProductsValue.TabIndex = 1;
             this.lblTotalProductsValue.Text = "0";
-
             // 
             // cardLowStock
             // 
@@ -325,7 +287,6 @@
             this.cardLowStock.Name = "cardLowStock";
             this.cardLowStock.Size = new System.Drawing.Size(316, 112);
             this.cardLowStock.TabIndex = 4;
-
             // 
             // lblCardLowTitle
             // 
@@ -334,10 +295,9 @@
             this.lblCardLowTitle.ForeColor = System.Drawing.Color.Black;
             this.lblCardLowTitle.Location = new System.Drawing.Point(16, 14);
             this.lblCardLowTitle.Name = "lblCardLowTitle";
-            this.lblCardLowTitle.Size = new System.Drawing.Size(156, 19);
+            this.lblCardLowTitle.Size = new System.Drawing.Size(140, 19);
             this.lblCardLowTitle.TabIndex = 0;
             this.lblCardLowTitle.Text = "Low Stock Products";
-
             // 
             // lblLowStockValue
             // 
@@ -346,10 +306,9 @@
             this.lblLowStockValue.ForeColor = System.Drawing.Color.DarkOrange;
             this.lblLowStockValue.Location = new System.Drawing.Point(132, 48);
             this.lblLowStockValue.Name = "lblLowStockValue";
-            this.lblLowStockValue.Size = new System.Drawing.Size(34, 41);
+            this.lblLowStockValue.Size = new System.Drawing.Size(35, 41);
             this.lblLowStockValue.TabIndex = 1;
             this.lblLowStockValue.Text = "0";
-
             // 
             // cardTodaySales
             // 
@@ -361,7 +320,6 @@
             this.cardTodaySales.Name = "cardTodaySales";
             this.cardTodaySales.Size = new System.Drawing.Size(344, 112);
             this.cardTodaySales.TabIndex = 5;
-
             // 
             // lblCardSalesTitle
             // 
@@ -370,10 +328,9 @@
             this.lblCardSalesTitle.ForeColor = System.Drawing.Color.Black;
             this.lblCardSalesTitle.Location = new System.Drawing.Point(16, 14);
             this.lblCardSalesTitle.Name = "lblCardSalesTitle";
-            this.lblCardSalesTitle.Size = new System.Drawing.Size(113, 19);
+            this.lblCardSalesTitle.Size = new System.Drawing.Size(97, 19);
             this.lblCardSalesTitle.TabIndex = 0;
-            this.lblCardSalesTitle.Text = "Today's Sales";
-
+            this.lblCardSalesTitle.Text = "Today\'s Sales";
             // 
             // lblTodaySalesValue
             // 
@@ -382,10 +339,9 @@
             this.lblTodaySalesValue.ForeColor = System.Drawing.Color.Green;
             this.lblTodaySalesValue.Location = new System.Drawing.Point(92, 48);
             this.lblTodaySalesValue.Name = "lblTodaySalesValue";
-            this.lblTodaySalesValue.Size = new System.Drawing.Size(134, 41);
+            this.lblTodaySalesValue.Size = new System.Drawing.Size(96, 41);
             this.lblTodaySalesValue.TabIndex = 1;
             this.lblTodaySalesValue.Text = "₱0.00";
-
             // 
             // pnlGridCard
             // 
@@ -397,7 +353,6 @@
             this.pnlGridCard.Name = "pnlGridCard";
             this.pnlGridCard.Size = new System.Drawing.Size(1012, 440);
             this.pnlGridCard.TabIndex = 6;
-
             // 
             // lblGridTitle
             // 
@@ -406,10 +361,9 @@
             this.lblGridTitle.ForeColor = System.Drawing.Color.Black;
             this.lblGridTitle.Location = new System.Drawing.Point(16, 12);
             this.lblGridTitle.Name = "lblGridTitle";
-            this.lblGridTitle.Size = new System.Drawing.Size(172, 19);
+            this.lblGridTitle.Size = new System.Drawing.Size(176, 19);
             this.lblGridTitle.TabIndex = 0;
             this.lblGridTitle.Text = "Low Stock / Recent Items";
-
             // 
             // dgvCashierItems
             // 
@@ -426,7 +380,6 @@
             this.dgvCashierItems.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCashierItems.Size = new System.Drawing.Size(978, 382);
             this.dgvCashierItems.TabIndex = 1;
-
             // 
             // CashierDashboard
             // 
@@ -461,6 +414,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvCashierItems)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
+
         }
 
         #endregion
@@ -473,7 +427,6 @@
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.Button btnHome;
         private System.Windows.Forms.Button btnPOS;
-        private System.Windows.Forms.Button btnProduct;
         private System.Windows.Forms.Button btnSalesHistory;
         private System.Windows.Forms.Button btnReceipt;
         private System.Windows.Forms.Button btnManageAccount;
