@@ -59,7 +59,7 @@
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Margin = new System.Windows.Forms.Padding(4);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1424, 71);
+            this.panelTop.Size = new System.Drawing.Size(1262, 71);
             this.panelTop.TabIndex = 1;
             // 
             // lblAdministrator
@@ -68,7 +68,7 @@
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Times New Roman", 7.8F);
             this.lblAdministrator.ForeColor = System.Drawing.Color.Gainsboro;
-            this.lblAdministrator.Location = new System.Drawing.Point(1232, 38);
+            this.lblAdministrator.Location = new System.Drawing.Point(1070, 38);
             this.lblAdministrator.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAdministrator.Name = "lblAdministrator";
             this.lblAdministrator.Size = new System.Drawing.Size(112, 15);
@@ -93,7 +93,7 @@
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold);
             this.lblAdminAcc.ForeColor = System.Drawing.Color.White;
-            this.lblAdminAcc.Location = new System.Drawing.Point(1232, 15);
+            this.lblAdminAcc.Location = new System.Drawing.Point(1070, 15);
             this.lblAdminAcc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblAdminAcc.Name = "lblAdminAcc";
             this.lblAdminAcc.Size = new System.Drawing.Size(101, 19);
@@ -236,7 +236,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1424, 775);
+            this.ClientSize = new System.Drawing.Size(1262, 673);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.btnAddStock);
             this.Controls.Add(this.dgvProducts);
