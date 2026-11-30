@@ -1,5 +1,6 @@
 using BusinessLogic.Repository;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -8,20 +9,18 @@ namespace UI
 {
     public partial class InventoryManagement : Form
     {
+        private const string SearchPlaceholder = "Search by product name...";
+        private const int LowStockLimit = 5; // low stock = below this number
+
         private readonly ProductRepo products = new ProductRepo();
         private bool loading;
+        private Label totalValueLabel;    // the "---" under Total Products
+        private Label lowStockValueLabel; // the "---" under Low Stock Products
 
         public InventoryManagement()
         {
             InitializeComponent();
-
-            AutoScaleMode = AutoScaleMode.None;
-            ClientSize = new Size(1296, 759);
-            Size = new Size(1296, 759);
-
-            btnView.Click += btnView_Click;
-            btnEdit.Click += btnEdit_Click;
-            btnRemove.Click += btnRemove_Click;
+            SetupSummaryLabels();
             dgvProductManagement.ReadOnly = true;
             dgvProductManagement.AllowUserToAddRows = false;
             dgvProductManagement.MultiSelect = false;
@@ -30,11 +29,10 @@ namespace UI
             dgvProductManagement.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             btnSearchPN.Click += (s, e) => LoadProducts();
             txtSearchProduct.TextChanged += (s, e) => LoadProducts();
-            txtSearchProduct.Enter += (s, e) => { if (txtSearchProduct.Text == "Search by product name...") txtSearchProduct.Clear(); };
+            txtSearchProduct.Enter += (s, e) => { if (txtSearchProduct.Text == SearchPlaceholder) txtSearchProduct.Clear(); };
             cmbCategories.SelectedIndexChanged += (s, e) => { if (!loading) LoadProducts(); };
-            Shown += (s, e) => Reload();
             chkLowStock.CheckedChanged += (s, e) => LoadProducts();
-
+            Shown += (s, e) => Reload();
         }
 
         private void Reload()
@@ -51,9 +49,70 @@ namespace UI
                     for (int i = 1; i < cmbCategories.Items.Count; i++)
                         if ((cmbCategories.Items[i] as CategoryInfo).Name == previous) cmbCategories.SelectedIndex = i;
                 loading = false;
+
+                UpdateSummary();
                 LoadProducts();
             }
-            catch (Exception ex) { loading = false; ShowError(ex); }
+            catch (Exception ex)
+            {
+                loading = false;
+                ShowError(ex);
+            }
+        }
+
+        // Finds the two "---" labels (left = total, right = low stock) and enlarges them
+        private void SetupSummaryLabels()
+        {
+            var dashLabels = GetLabels(this)
+                .Where(l => l.Text.Trim().Length > 0 && l.Text.Trim().Trim('-', '_').Length == 0)
+                .OrderBy(l => GetLeftOnForm(l))
+                .ToList();
+
+            if (dashLabels.Count != 2) return;
+
+            totalValueLabel = dashLabels[0];
+            lowStockValueLabel = dashLabels[1];
+
+            foreach (Label label in dashLabels)
+            {
+                int centerX = label.Left + label.Width / 2;
+                int centerY = label.Top + label.Height / 2;
+
+                label.AutoSize = false;
+                label.Font = new Font(label.Font.FontFamily, 28F, FontStyle.Bold); // change 28F to resize
+                label.Size = new Size(200, 60);
+                label.Location = new Point(centerX - 100, centerY - 30);
+                label.TextAlign = ContentAlignment.MiddleCenter;
+            }
+        }
+
+        // Gets all labels, including those inside panels
+        private static IEnumerable<Label> GetLabels(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is Label label) yield return label;
+
+                foreach (Label child in GetLabels(control)) yield return child;
+            }
+        }
+
+        private int GetLeftOnForm(Control control)
+        {
+            int left = 0;
+            for (Control c = control; c != null && c != this; c = c.Parent) left += c.Left;
+            return left;
+        }
+
+        // Counts all products, regardless of search or category filter
+        private void UpdateSummary()
+        {
+            if (totalValueLabel == null || lowStockValueLabel == null) return;
+
+            var allProducts = products.GetProducts("", null).ToList();
+
+            totalValueLabel.Text = allProducts.Count.ToString();
+            lowStockValueLabel.Text = allProducts.Count(p => p.Quantity < LowStockLimit).ToString();
         }
 
         private void LoadProducts()
@@ -62,15 +121,15 @@ namespace UI
 
             try
             {
-                string search = txtSearchProduct.Text == "Search by Product Name..." ? "" : txtSearchProduct.Text.Trim();
+                string search = txtSearchProduct.Text == SearchPlaceholder ? "" : txtSearchProduct.Text.Trim();
                 int? category = (cmbCategories.SelectedItem as CategoryInfo)?.Id;
 
-                var productList = products.GetProducts(search, category);
+                var productList = products.GetProducts(search, category).ToList();
 
-                //Filtering pag 5 or less na ang stocks
+                // Show only low stock products when checked
                 if (chkLowStock.Checked)
                 {
-                    productList = productList.Where(p => p.Quantity <= 5).ToList();
+                    productList = productList.Where(p => p.Quantity < LowStockLimit).ToList();
                 }
 
                 dgvProductManagement.Rows.Clear();
@@ -80,7 +139,7 @@ namespace UI
                     int row = dgvProductManagement.Rows.Add(
                         product.ProductCode,
                         product.ProductName,
-                        "",
+                        "", // Supplier (not filled yet)
                         product.CategoryName,
                         product.Price.ToString("N2"),
                         product.Quantity);
@@ -88,13 +147,16 @@ namespace UI
                     dgvProductManagement.Rows[row].Tag = product;
                 }
             }
-
             catch (Exception ex)
             {
                 ShowError(ex);
             }
         }
-        private void btnBack_Click(object sender, EventArgs e) { Close(); }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
 
         private static void ShowError(Exception ex)
         {
@@ -104,7 +166,7 @@ namespace UI
         private void btnView_Click(object sender, EventArgs e)
         {
             ProductInfo product = GetSelectedProduct();
-            if(product == null) return;
+            if (product == null) return;
 
             MessageBox.Show(
                 "PRODUCT DETAILS\n\n" +
@@ -113,7 +175,8 @@ namespace UI
                 "Category: " + product.CategoryName + "\n" +
                 "Unit: " + product.UnitOfMeasure + "\n" +
                 "Price: " + product.Price.ToString("N2") + "\n" +
-                "Available Stock: " + product.Quantity, "View Product", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "Available Stock: " + product.Quantity,
+                "View Product", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private ProductInfo GetSelectedProduct()
