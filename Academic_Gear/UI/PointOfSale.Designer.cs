@@ -1,4 +1,4 @@
-namespace UI
+﻿namespace UI
 {
     partial class PointOfSale
     {
@@ -13,7 +13,7 @@ namespace UI
             base.Dispose(disposing);
         }
 
-        
+        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
@@ -72,9 +72,9 @@ namespace UI
                 this.panel2.SuspendLayout();
                 this.SuspendLayout();
 
-                
-                
-                
+                // 
+                // panelTop
+                // 
                 this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
                 this.panelTop.Controls.Add(this.lblProducts);
                 this.panelTop.Controls.Add(this.lblCashierAcc);
@@ -85,9 +85,9 @@ namespace UI
                 this.panelTop.Size = new System.Drawing.Size(1280, 56);
                 this.panelTop.TabIndex = 0;
 
-                
-                
-                
+                // 
+                // lblProducts
+                // 
                 this.lblProducts.AutoSize = true;
                 this.lblProducts.BackColor = System.Drawing.Color.DarkBlue;
                 this.lblProducts.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
@@ -98,9 +98,9 @@ namespace UI
                 this.lblProducts.TabIndex = 0;
                 this.lblProducts.Text = "Point of Sale";
 
-                
-                
-                
+                // 
+                // lblCashierAcc
+                // 
                 this.lblCashierAcc.AutoSize = true;
                 this.lblCashierAcc.BackColor = System.Drawing.Color.DarkBlue;
                 this.lblCashierAcc.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -111,9 +111,9 @@ namespace UI
                 this.lblCashierAcc.TabIndex = 1;
                 this.lblCashierAcc.Text = "CASHIERACC";
 
-                
-                
-                
+                // 
+                // lblCashier
+                // 
                 this.lblCashier.AutoSize = true;
                 this.lblCashier.BackColor = System.Drawing.Color.DarkBlue;
                 this.lblCashier.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Regular);
@@ -124,9 +124,9 @@ namespace UI
                 this.lblCashier.TabIndex = 2;
                 this.lblCashier.Text = "CASHIER";
 
-                
-                
-                
+                // 
+                // btnSearchPN
+                // 
                 this.btnSearchPN.BackColor = System.Drawing.Color.DarkBlue;
                 this.btnSearchPN.FlatAppearance.BorderSize = 0;
                 this.btnSearchPN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -140,9 +140,9 @@ namespace UI
                 this.btnSearchPN.Text = "Search";
                 this.btnSearchPN.UseVisualStyleBackColor = false;
 
-                
-                
-                
+                // 
+                // txtSearchProduct
+                // 
                 this.txtSearchProduct.BackColor = System.Drawing.Color.White;
                 this.txtSearchProduct.Font = new System.Drawing.Font("Segoe UI", 10F);
                 this.txtSearchProduct.ForeColor = System.Drawing.Color.Black;
@@ -153,9 +153,9 @@ namespace UI
                 this.txtSearchProduct.TabIndex = 2;
                 this.txtSearchProduct.Text = "Search by product name...";
 
-                
-                
-                
+                // 
+                // dgvProducts
+                // 
                 this.dgvProducts.BackgroundColor = System.Drawing.Color.White;
                 this.dgvProducts.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
                 this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -175,49 +175,49 @@ namespace UI
                 this.dgvProducts.Size = new System.Drawing.Size(596, 466);
                 this.dgvProducts.TabIndex = 3;
 
-                
-                
-                
+                // 
+                // ProductCode
+                // 
                 this.ProductCode.HeaderText = "PRODUCT CODE";
                 this.ProductCode.MinimumWidth = 6;
                 this.ProductCode.Name = "ProductCode";
                 this.ProductCode.Width = 110;
 
-                
-                
-                
+                // 
+                // ProductName
+                // 
                 this.ProductName.HeaderText = "PRODUCT NAME";
                 this.ProductName.MinimumWidth = 6;
                 this.ProductName.Name = "ProductName";
                 this.ProductName.Width = 140;
 
-                
-                
-                
+                // 
+                // Category
+                // 
                 this.Category.HeaderText = "CATEGORY";
                 this.Category.MinimumWidth = 6;
                 this.Category.Name = "Category";
                 this.Category.Width = 110;
 
-                
-                
-                
+                // 
+                // Price
+                // 
                 this.Price.HeaderText = "PRICE";
                 this.Price.MinimumWidth = 6;
                 this.Price.Name = "Price";
                 this.Price.Width = 90;
 
-                
-                
-                
+                // 
+                // AvailableStock
+                // 
                 this.AvailableStock.HeaderText = "AVAILABLE STOCK";
                 this.AvailableStock.MinimumWidth = 6;
                 this.AvailableStock.Name = "AvailableStock";
                 this.AvailableStock.Width = 110;
 
-                
-                
-                
+                // 
+                // lblQuantity
+                // 
                 this.lblQuantity.AutoSize = true;
                 this.lblQuantity.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
                 this.lblQuantity.Location = new System.Drawing.Point(24, 588);
@@ -226,9 +226,9 @@ namespace UI
                 this.lblQuantity.TabIndex = 4;
                 this.lblQuantity.Text = "Quantity:";
 
-                
-                
-                
+                // 
+                // udQuantity
+                // 
                 this.udQuantity.Font = new System.Drawing.Font("Segoe UI", 10F);
                 this.udQuantity.Location = new System.Drawing.Point(110, 586);
                 this.udQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -236,9 +236,9 @@ namespace UI
                 this.udQuantity.Size = new System.Drawing.Size(110, 25);
                 this.udQuantity.TabIndex = 5;
 
-                
-                
-                
+                // 
+                // btnAddProduct
+                // 
                 this.btnAddProduct.BackColor = System.Drawing.Color.DarkBlue;
                 this.btnAddProduct.FlatAppearance.BorderSize = 0;
                 this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -252,9 +252,9 @@ namespace UI
                 this.btnAddProduct.Text = "Add Product";
                 this.btnAddProduct.UseVisualStyleBackColor = false;
 
-                
-                
-                
+                // 
+                // panel1
+                // 
                 this.panel1.BackColor = System.Drawing.Color.White;
                 this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
                 this.panel1.Controls.Add(this.lblSalesItems);
@@ -267,9 +267,9 @@ namespace UI
                 this.panel1.Size = new System.Drawing.Size(620, 44);
                 this.panel1.TabIndex = 7;
 
-                
-                
-                
+                // 
+                // lblSalesItems
+                // 
                 this.lblSalesItems.AutoSize = true;
                 this.lblSalesItems.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
                 this.lblSalesItems.ForeColor = System.Drawing.Color.DarkBlue;
@@ -279,9 +279,9 @@ namespace UI
                 this.lblSalesItems.TabIndex = 0;
                 this.lblSalesItems.Text = "Sales Items";
 
-                
-                
-                
+                // 
+                // btnClear
+                // 
                 this.btnClear.BackColor = System.Drawing.Color.Gainsboro;
                 this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
                 this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -293,9 +293,9 @@ namespace UI
                 this.btnClear.Text = "Clear";
                 this.btnClear.UseVisualStyleBackColor = false;
 
-                
-                
-                
+                // 
+                // label1
+                // 
                 this.label1.AutoSize = true;
                 this.label1.Name = "label1";
                 this.label1.Size = new System.Drawing.Size(10, 13);
@@ -303,9 +303,9 @@ namespace UI
                 this.label1.Text = "";
                 this.label1.Visible = false;
 
-                
-                
-                
+                // 
+                // label3
+                // 
                 this.label3.AutoSize = true;
                 this.label3.Name = "label3";
                 this.label3.Size = new System.Drawing.Size(10, 13);
@@ -313,9 +313,9 @@ namespace UI
                 this.label3.Text = "";
                 this.label3.Visible = false;
 
-                
-                
-                
+                // 
+                // dgvSalesItem
+                // 
                 this.dgvSalesItem.BackgroundColor = System.Drawing.Color.White;
                 this.dgvSalesItem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
                 this.dgvSalesItem.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -334,41 +334,41 @@ namespace UI
                 this.dgvSalesItem.Size = new System.Drawing.Size(620, 260);
                 this.dgvSalesItem.TabIndex = 8;
 
-                
-                
-                
+                // 
+                // clmProductName
+                // 
                 this.clmProductName.HeaderText = "PRODUCT NAME";
                 this.clmProductName.MinimumWidth = 6;
                 this.clmProductName.Name = "clmProductName";
                 this.clmProductName.Width = 150;
 
-                
-                
-                
+                // 
+                // clmQty
+                // 
                 this.clmQty.HeaderText = "QTY";
                 this.clmQty.MinimumWidth = 6;
                 this.clmQty.Name = "clmQty";
                 this.clmQty.Width = 70;
 
-                
-                
-                
+                // 
+                // clmPrice
+                // 
                 this.clmPrice.HeaderText = "PRICE";
                 this.clmPrice.MinimumWidth = 6;
                 this.clmPrice.Name = "clmPrice";
                 this.clmPrice.Width = 90;
 
-                
-                
-                
+                // 
+                // clmTotal
+                // 
                 this.clmTotal.HeaderText = "TOTAL";
                 this.clmTotal.MinimumWidth = 6;
                 this.clmTotal.Name = "clmTotal";
                 this.clmTotal.Width = 90;
 
-                
-                
-                
+                // 
+                // panel3
+                // 
                 this.panel3.BackColor = System.Drawing.Color.White;
                 this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
                 this.panel3.Controls.Add(this.lblPayment);
@@ -380,9 +380,9 @@ namespace UI
                 this.panel3.Size = new System.Drawing.Size(620, 40);
                 this.panel3.TabIndex = 9;
 
-                
-                
-                
+                // 
+                // lblPayment
+                // 
                 this.lblPayment.AutoSize = true;
                 this.lblPayment.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
                 this.lblPayment.ForeColor = System.Drawing.Color.DarkBlue;
@@ -392,9 +392,9 @@ namespace UI
                 this.lblPayment.TabIndex = 0;
                 this.lblPayment.Text = "Cash Payment";
 
-                
-                
-                
+                // 
+                // label2
+                // 
                 this.label2.AutoSize = true;
                 this.label2.Name = "label2";
                 this.label2.Size = new System.Drawing.Size(10, 13);
@@ -402,9 +402,9 @@ namespace UI
                 this.label2.Text = "";
                 this.label2.Visible = false;
 
-                
-                
-                
+                // 
+                // label5
+                // 
                 this.label5.AutoSize = true;
                 this.label5.Name = "label5";
                 this.label5.Size = new System.Drawing.Size(10, 13);
@@ -412,9 +412,9 @@ namespace UI
                 this.label5.Text = "";
                 this.label5.Visible = false;
 
-                
-                
-                
+                // 
+                // panel4
+                // 
                 this.panel4.BackColor = System.Drawing.Color.White;
                 this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
                 this.panel4.Controls.Add(this.lblSubTotal);
@@ -431,9 +431,9 @@ namespace UI
                 this.panel4.Size = new System.Drawing.Size(620, 198);
                 this.panel4.TabIndex = 10;
 
-                
-                
-                
+                // 
+                // lblSubTotal
+                // 
                 this.lblSubTotal.AutoSize = true;
                 this.lblSubTotal.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
                 this.lblSubTotal.Location = new System.Drawing.Point(20, 18);
@@ -442,9 +442,9 @@ namespace UI
                 this.lblSubTotal.TabIndex = 0;
                 this.lblSubTotal.Text = "Subtotal:";
 
-                
-                
-                
+                // 
+                // lblNumSubTotal
+                // 
                 this.lblNumSubTotal.AutoSize = true;
                 this.lblNumSubTotal.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
                 this.lblNumSubTotal.Location = new System.Drawing.Point(490, 18);
@@ -453,9 +453,9 @@ namespace UI
                 this.lblNumSubTotal.TabIndex = 1;
                 this.lblNumSubTotal.Text = "0.00";
 
-                
-                
-                
+                // 
+                // lblDiscount
+                // 
                 this.lblDiscount.AutoSize = true;
                 this.lblDiscount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
                 this.lblDiscount.Location = new System.Drawing.Point(20, 58);
@@ -464,9 +464,9 @@ namespace UI
                 this.lblDiscount.TabIndex = 2;
                 this.lblDiscount.Text = "Cash Tendered:";
 
-                
-                
-                
+                // 
+                // txtDiscount
+                // 
                 this.txtDiscount.Font = new System.Drawing.Font("Segoe UI", 10F);
                 this.txtDiscount.Location = new System.Drawing.Point(450, 55);
                 this.txtDiscount.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -474,9 +474,9 @@ namespace UI
                 this.txtDiscount.Size = new System.Drawing.Size(145, 25);
                 this.txtDiscount.TabIndex = 3;
 
-                
-                
-                
+                // 
+                // lblChangeLabel
+                // 
                 this.lblChangeLabel.AutoSize = true;
                 this.lblChangeLabel.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
                 this.lblChangeLabel.ForeColor = System.Drawing.Color.DarkBlue;
@@ -486,9 +486,9 @@ namespace UI
                 this.lblChangeLabel.TabIndex = 4;
                 this.lblChangeLabel.Text = "Change:";
 
-                
-                
-                
+                // 
+                // lblNumDiscount
+                // 
                 this.lblNumDiscount.AutoSize = true;
                 this.lblNumDiscount.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
                 this.lblNumDiscount.ForeColor = System.Drawing.Color.Green;
@@ -498,9 +498,9 @@ namespace UI
                 this.lblNumDiscount.TabIndex = 5;
                 this.lblNumDiscount.Text = "0.00";
 
-                
-                
-                
+                // 
+                // lblTotalAmount
+                // 
                 this.lblTotalAmount.AutoSize = true;
                 this.lblTotalAmount.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
                 this.lblTotalAmount.ForeColor = System.Drawing.Color.DarkBlue;
@@ -510,9 +510,9 @@ namespace UI
                 this.lblTotalAmount.TabIndex = 6;
                 this.lblTotalAmount.Text = "Total Amount:";
 
-                
-                
-                
+                // 
+                // lblNumTotalAmount
+                // 
                 this.lblNumTotalAmount.AutoSize = true;
                 this.lblNumTotalAmount.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
                 this.lblNumTotalAmount.ForeColor = System.Drawing.Color.Green;
@@ -522,9 +522,9 @@ namespace UI
                 this.lblNumTotalAmount.TabIndex = 7;
                 this.lblNumTotalAmount.Text = "0.00";
 
-                
-                
-                
+                // 
+                // btnProcessPayment
+                // 
                 this.btnProcessPayment.BackColor = System.Drawing.Color.DarkBlue;
                 this.btnProcessPayment.FlatAppearance.BorderSize = 0;
                 this.btnProcessPayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -538,9 +538,9 @@ namespace UI
                 this.btnProcessPayment.Text = "Process Payment";
                 this.btnProcessPayment.UseVisualStyleBackColor = false;
 
-                
-                
-                
+                // 
+                // panel2
+                // 
                 this.panel2.BackColor = System.Drawing.Color.Gainsboro;
                 this.panel2.Controls.Add(this.btnNewSale);
                 this.panel2.Controls.Add(this.btnPrintReceipt);
@@ -551,9 +551,9 @@ namespace UI
                 this.panel2.Size = new System.Drawing.Size(625, 84);
                 this.panel2.TabIndex = 12;
 
-                
-                
-                
+                // 
+                // btnNewSale
+                // 
                 this.btnNewSale.BackColor = System.Drawing.Color.White;
                 this.btnNewSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
                 this.btnNewSale.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -565,9 +565,9 @@ namespace UI
                 this.btnNewSale.Text = "New Sale";
                 this.btnNewSale.UseVisualStyleBackColor = false;
 
-                
-                
-                
+                // 
+                // btnPrintReceipt
+                // 
                 this.btnPrintReceipt.BackColor = System.Drawing.Color.White;
                 this.btnPrintReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
                 this.btnPrintReceipt.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
@@ -580,9 +580,9 @@ namespace UI
                 this.btnPrintReceipt.UseVisualStyleBackColor = false;
                 this.btnPrintReceipt.Click += new System.EventHandler(this.btnPrintReceipt_Click);
 
-                
-                
-                
+                // 
+                // btnCancelSale
+                // 
                 this.btnCancelSale.BackColor = System.Drawing.Color.Red;
                 this.btnCancelSale.FlatAppearance.BorderSize = 0;
                 this.btnCancelSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -597,9 +597,9 @@ namespace UI
                 this.btnCancelSale.UseVisualStyleBackColor = false;
                 this.btnCancelSale.Click += new System.EventHandler(this.btnCancelSale_Click);
 
-                
-                
-                
+                // 
+                // PointOfSale
+                // 
                 this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
                 this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
                 this.BackColor = System.Drawing.Color.WhiteSmoke;
@@ -640,7 +640,7 @@ namespace UI
             }
         }
 
-        
+        #endregion
 
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblProducts;

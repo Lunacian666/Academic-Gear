@@ -1,4 +1,4 @@
-namespace UI
+﻿namespace UI
 {
     partial class AddStock
     {
@@ -13,7 +13,7 @@ namespace UI
             base.Dispose(disposing);
         }
 
-        
+        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
@@ -54,9 +54,9 @@ namespace UI
             this.panel6.SuspendLayout();
             this.panel4.SuspendLayout();
             this.SuspendLayout();
-            
-            
-            
+            // 
+            // lblProductInfo
+            // 
             this.lblProductInfo.AutoSize = true;
             this.lblProductInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblProductInfo.ForeColor = System.Drawing.Color.White;
@@ -65,9 +65,9 @@ namespace UI
             this.lblProductInfo.Size = new System.Drawing.Size(199, 25);
             this.lblProductInfo.TabIndex = 1;
             this.lblProductInfo.Text = "Product Information";
-            
-            
-            
+            // 
+            // label3
+            // 
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.White;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -76,9 +76,9 @@ namespace UI
             this.label3.Size = new System.Drawing.Size(130, 22);
             this.label3.TabIndex = 2;
             this.label3.Text = "Product Code: ";
-            
-            
-            
+            // 
+            // label4
+            // 
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.White;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -87,9 +87,9 @@ namespace UI
             this.label4.Size = new System.Drawing.Size(129, 22);
             this.label4.TabIndex = 3;
             this.label4.Text = "Product Name:";
-            
-            
-            
+            // 
+            // label5
+            // 
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.White;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -98,9 +98,9 @@ namespace UI
             this.label5.Size = new System.Drawing.Size(88, 22);
             this.label5.TabIndex = 4;
             this.label5.Text = "Category:";
-            
-            
-            
+            // 
+            // label6
+            // 
             this.label6.AutoSize = true;
             this.label6.BackColor = System.Drawing.Color.White;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -109,9 +109,9 @@ namespace UI
             this.label6.Size = new System.Drawing.Size(125, 22);
             this.label6.TabIndex = 5;
             this.label6.Text = "Current Stock:";
-            
-            
-            
+            // 
+            // label8
+            // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
@@ -120,9 +120,9 @@ namespace UI
             this.label8.Size = new System.Drawing.Size(118, 16);
             this.label8.TabIndex = 7;
             this.label8.Text = "Additional Quantity";
-            
-            
-            
+            // 
+            // numAdditionalQuantity
+            // 
             this.numAdditionalQuantity.Location = new System.Drawing.Point(100, 48);
             this.numAdditionalQuantity.Maximum = new decimal(new int[] {
             100000,
@@ -142,9 +142,9 @@ namespace UI
             0,
             0,
             0});
-            
-            
-            
+            // 
+            // btnCancel
+            // 
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI Symbol", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.Location = new System.Drawing.Point(699, 618);
             this.btnCancel.Name = "btnCancel";
@@ -152,9 +152,9 @@ namespace UI
             this.btnCancel.TabIndex = 9;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
-            
-            
-            
+            // 
+            // btnConfirmAdd
+            // 
             this.btnConfirmAdd.BackColor = System.Drawing.SystemColors.Highlight;
             this.btnConfirmAdd.Font = new System.Drawing.Font("Segoe UI Symbol", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnConfirmAdd.ForeColor = System.Drawing.Color.Snow;
@@ -164,9 +164,9 @@ namespace UI
             this.btnConfirmAdd.TabIndex = 10;
             this.btnConfirmAdd.Text = "Confirm Add";
             this.btnConfirmAdd.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // lblProductCode
+            // 
             this.lblProductCode.AutoSize = true;
             this.lblProductCode.BackColor = System.Drawing.Color.White;
             this.lblProductCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -175,9 +175,9 @@ namespace UI
             this.lblProductCode.Size = new System.Drawing.Size(106, 20);
             this.lblProductCode.TabIndex = 11;
             this.lblProductCode.Text = "ProductCode";
-            
-            
-            
+            // 
+            // lblProductName
+            // 
             this.lblProductName.AutoSize = true;
             this.lblProductName.BackColor = System.Drawing.Color.White;
             this.lblProductName.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -186,9 +186,9 @@ namespace UI
             this.lblProductName.Size = new System.Drawing.Size(111, 20);
             this.lblProductName.TabIndex = 12;
             this.lblProductName.Text = "ProductName";
-            
-            
-            
+            // 
+            // lblCategory
+            // 
             this.lblCategory.AutoSize = true;
             this.lblCategory.BackColor = System.Drawing.Color.White;
             this.lblCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -197,9 +197,9 @@ namespace UI
             this.lblCategory.Size = new System.Drawing.Size(76, 20);
             this.lblCategory.TabIndex = 13;
             this.lblCategory.Text = "Category";
-            
-            
-            
+            // 
+            // lblCurrentStock
+            // 
             this.lblCurrentStock.AutoSize = true;
             this.lblCurrentStock.BackColor = System.Drawing.Color.White;
             this.lblCurrentStock.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -208,9 +208,9 @@ namespace UI
             this.lblCurrentStock.Size = new System.Drawing.Size(107, 20);
             this.lblCurrentStock.TabIndex = 14;
             this.lblCurrentStock.Text = "CurrentStock";
-            
-            
-            
+            // 
+            // panelTop
+            // 
             this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
             this.panelTop.Controls.Add(this.lblAdministrator);
             this.panelTop.Controls.Add(this.lblProduct);
@@ -220,9 +220,9 @@ namespace UI
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1113, 63);
             this.panelTop.TabIndex = 17;
-            
-            
-            
+            // 
+            // lblAdministrator
+            // 
             this.lblAdministrator.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Times New Roman", 7.8F);
@@ -233,9 +233,9 @@ namespace UI
             this.lblAdministrator.Size = new System.Drawing.Size(112, 15);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
-            
-            
-            
+            // 
+            // lblProduct
+            // 
             this.lblProduct.AutoSize = true;
             this.lblProduct.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
             this.lblProduct.ForeColor = System.Drawing.Color.White;
@@ -245,9 +245,9 @@ namespace UI
             this.lblProduct.Size = new System.Drawing.Size(116, 35);
             this.lblProduct.TabIndex = 0;
             this.lblProduct.Text = "Product";
-            
-            
-            
+            // 
+            // lblAdminAcc
+            // 
             this.lblAdminAcc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold);
@@ -258,9 +258,9 @@ namespace UI
             this.lblAdminAcc.Size = new System.Drawing.Size(101, 19);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "ADMINACC";
-            
-            
-            
+            // 
+            // label2
+            // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.White;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -269,9 +269,9 @@ namespace UI
             this.label2.Size = new System.Drawing.Size(81, 22);
             this.label2.TabIndex = 18;
             this.label2.Text = "Supplier:";
-            
-            
-            
+            // 
+            // lblSupplier
+            // 
             this.lblSupplier.AutoSize = true;
             this.lblSupplier.BackColor = System.Drawing.Color.White;
             this.lblSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -280,9 +280,9 @@ namespace UI
             this.lblSupplier.Size = new System.Drawing.Size(70, 20);
             this.lblSupplier.TabIndex = 19;
             this.lblSupplier.Text = "Supplier";
-            
-            
-            
+            // 
+            // panel1
+            // 
             this.panel1.BackColor = System.Drawing.Color.MidnightBlue;
             this.panel1.Controls.Add(this.lblProductInfo);
             this.panel1.Location = new System.Drawing.Point(63, 122);
@@ -290,18 +290,18 @@ namespace UI
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(969, 55);
             this.panel1.TabIndex = 18;
-            
-            
-            
+            // 
+            // panel2
+            // 
             this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.Location = new System.Drawing.Point(63, 175);
             this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(969, 207);
             this.panel2.TabIndex = 19;
-            
-            
-            
+            // 
+            // panel3
+            // 
             this.panel3.BackColor = System.Drawing.Color.MidnightBlue;
             this.panel3.Controls.Add(this.label1);
             this.panel3.Location = new System.Drawing.Point(121, 425);
@@ -309,9 +309,9 @@ namespace UI
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(374, 55);
             this.panel3.TabIndex = 19;
-            
-            
-            
+            // 
+            // label1
+            // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
@@ -320,9 +320,9 @@ namespace UI
             this.label1.Size = new System.Drawing.Size(152, 25);
             this.label1.TabIndex = 1;
             this.label1.Text = "Stock Addition";
-            
-            
-            
+            // 
+            // panel5
+            // 
             this.panel5.BackColor = System.Drawing.Color.White;
             this.panel5.Controls.Add(this.numAdditionalQuantity);
             this.panel5.Controls.Add(this.label8);
@@ -330,9 +330,9 @@ namespace UI
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(374, 100);
             this.panel5.TabIndex = 20;
-            
-            
-            
+            // 
+            // panel6
+            // 
             this.panel6.BackColor = System.Drawing.Color.MidnightBlue;
             this.panel6.Controls.Add(this.label10);
             this.panel6.Location = new System.Drawing.Point(612, 425);
@@ -340,9 +340,9 @@ namespace UI
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(374, 55);
             this.panel6.TabIndex = 21;
-            
-            
-            
+            // 
+            // label10
+            // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.White;
@@ -351,18 +351,18 @@ namespace UI
             this.label10.Size = new System.Drawing.Size(170, 25);
             this.label10.TabIndex = 1;
             this.label10.Text = "New Total Stock";
-            
-            
-            
+            // 
+            // panel4
+            // 
             this.panel4.BackColor = System.Drawing.Color.White;
             this.panel4.Controls.Add(this.lblNewTotalStock);
             this.panel4.Location = new System.Drawing.Point(612, 480);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(374, 100);
             this.panel4.TabIndex = 22;
-            
-            
-            
+            // 
+            // btnBack
+            // 
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.Color.Black;
@@ -373,9 +373,9 @@ namespace UI
             this.btnBack.TabIndex = 26;
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // lblNewTotalStock
+            // 
             this.lblNewTotalStock.AutoSize = true;
             this.lblNewTotalStock.BackColor = System.Drawing.Color.White;
             this.lblNewTotalStock.Font = new System.Drawing.Font("Segoe UI Variable Display", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -384,9 +384,9 @@ namespace UI
             this.lblNewTotalStock.Size = new System.Drawing.Size(36, 27);
             this.lblNewTotalStock.TabIndex = 27;
             this.lblNewTotalStock.Text = "---";
-            
-            
-            
+            // 
+            // AddStock
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1112, 686);
@@ -430,7 +430,7 @@ namespace UI
 
         }
 
-        
+        #endregion
         private System.Windows.Forms.Label lblProductInfo;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;

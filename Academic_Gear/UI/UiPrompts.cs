@@ -19,18 +19,6 @@ namespace UI
             }
         }
 
-        public static int? AskStockCount(string product, int current)
-        {
-            NumericUpDown value;
-            using (var window = MakeDialog("Correct Warehouse Stock", "New total stock for " + product, out value))
-            {
-                value.Minimum = 0;
-                value.Maximum = int.MaxValue;
-                value.Value = current;
-                return window.ShowDialog() == DialogResult.OK ? (int?)value.Value : null;
-            }
-        }
-
         public static decimal? AskPayment(decimal total)
         {
             NumericUpDown value;

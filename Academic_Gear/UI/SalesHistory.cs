@@ -15,7 +15,7 @@ namespace UI
 
             InitializeComponent();
             
-            
+            //search bar
             txtSearchProduct.Text = "Search by Product Name...";
             txtSearchProduct.ForeColor = Color.Black;
 

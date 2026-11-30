@@ -1,4 +1,4 @@
-namespace UI
+﻿namespace UI
 {
     partial class Dashboard
     {
@@ -13,7 +13,7 @@ namespace UI
             base.Dispose(disposing);
         }
 
-        
+        #region Windows Form Designer generated code
 
         private void InitializeComponent()
         {
@@ -58,9 +58,9 @@ namespace UI
             this.cardLowStock.SuspendLayout();
             this.cardTotalProducts.SuspendLayout();
             this.SuspendLayout();
-            
-            
-            
+            // 
+            // panelTop
+            // 
             this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
             this.panelTop.Controls.Add(this.lblAdministrator);
             this.panelTop.Controls.Add(this.lblHome);
@@ -71,9 +71,9 @@ namespace UI
             this.panelTop.Name = "panelTop";
             this.panelTop.Size = new System.Drawing.Size(1685, 71);
             this.panelTop.TabIndex = 0;
-            
-            
-            
+            // 
+            // lblAdministrator
+            // 
             this.lblAdministrator.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdministrator.AutoSize = true;
             this.lblAdministrator.Font = new System.Drawing.Font("Times New Roman", 7.8F);
@@ -84,9 +84,9 @@ namespace UI
             this.lblAdministrator.Size = new System.Drawing.Size(112, 15);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
-            
-            
-            
+            // 
+            // lblHome
+            // 
             this.lblHome.AutoSize = true;
             this.lblHome.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
             this.lblHome.ForeColor = System.Drawing.Color.White;
@@ -96,9 +96,9 @@ namespace UI
             this.lblHome.Size = new System.Drawing.Size(248, 35);
             this.lblHome.TabIndex = 0;
             this.lblHome.Text = "Admin Dashboard";
-            
-            
-            
+            // 
+            // lblAdminAcc
+            // 
             this.lblAdminAcc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblAdminAcc.AutoSize = true;
             this.lblAdminAcc.Font = new System.Drawing.Font("Times New Roman", 10.2F, System.Drawing.FontStyle.Bold);
@@ -109,9 +109,9 @@ namespace UI
             this.lblAdminAcc.Size = new System.Drawing.Size(101, 19);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "ADMINACC";
-            
-            
-            
+            // 
+            // panelLeft
+            // 
             this.panelLeft.BackColor = System.Drawing.Color.Gainsboro;
             this.panelLeft.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelLeft.Controls.Add(this.btnSalesReport);
@@ -133,9 +133,9 @@ namespace UI
             this.panelLeft.Name = "panelLeft";
             this.panelLeft.Size = new System.Drawing.Size(286, 767);
             this.panelLeft.TabIndex = 1;
-            
-            
-            
+            // 
+            // btnSalesReport
+            // 
             this.btnSalesReport.BackColor = System.Drawing.Color.Gainsboro;
             this.btnSalesReport.FlatAppearance.BorderSize = 0;
             this.btnSalesReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -150,9 +150,9 @@ namespace UI
             this.btnSalesReport.Text = "Sales";
             this.btnSalesReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSalesReport.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // btnInventoryReport
+            // 
             this.btnInventoryReport.BackColor = System.Drawing.Color.Gainsboro;
             this.btnInventoryReport.FlatAppearance.BorderSize = 0;
             this.btnInventoryReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -167,9 +167,9 @@ namespace UI
             this.btnInventoryReport.Text = "Inventory";
             this.btnInventoryReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInventoryReport.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // btnProducts
+            // 
             this.btnProducts.BackColor = System.Drawing.Color.Gainsboro;
             this.btnProducts.FlatAppearance.BorderSize = 0;
             this.btnProducts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -185,9 +185,9 @@ namespace UI
             this.btnProducts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnProducts.UseVisualStyleBackColor = false;
             this.btnProducts.Click += new System.EventHandler(this.btnProducts_Click);
-            
-            
-            
+            // 
+            // lblBrand
+            // 
             this.lblBrand.AutoSize = true;
             this.lblBrand.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold);
             this.lblBrand.ForeColor = System.Drawing.Color.DarkBlue;
@@ -197,9 +197,9 @@ namespace UI
             this.lblBrand.Size = new System.Drawing.Size(180, 23);
             this.lblBrand.TabIndex = 0;
             this.lblBrand.Text = "ACADEMIC GEAR";
-            
-            
-            
+            // 
+            // btnHome
+            // 
             this.btnHome.BackColor = System.Drawing.Color.DarkBlue;
             this.btnHome.FlatAppearance.BorderSize = 0;
             this.btnHome.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -214,9 +214,9 @@ namespace UI
             this.btnHome.Text = "Home";
             this.btnHome.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHome.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // lblInventory
+            // 
             this.lblInventory.BackColor = System.Drawing.Color.Gainsboro;
             this.lblInventory.FlatAppearance.BorderSize = 0;
             this.lblInventory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -232,9 +232,9 @@ namespace UI
             this.lblInventory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblInventory.UseVisualStyleBackColor = false;
             this.lblInventory.Click += new System.EventHandler(this.lblInventory_Click);
-            
-            
-            
+            // 
+            // btnReports
+            // 
             this.btnReports.BackColor = System.Drawing.Color.Gainsboro;
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -250,9 +250,9 @@ namespace UI
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = false;
             this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
-            
-            
-            
+            // 
+            // btnSalesHistory
+            // 
             this.btnSalesHistory.BackColor = System.Drawing.Color.Gainsboro;
             this.btnSalesHistory.FlatAppearance.BorderSize = 0;
             this.btnSalesHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -268,9 +268,9 @@ namespace UI
             this.btnSalesHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSalesHistory.UseVisualStyleBackColor = false;
             this.btnSalesHistory.Click += new System.EventHandler(this.btnSalesHistory_Click);
-            
-            
-            
+            // 
+            // btnSupplier
+            // 
             this.btnSupplier.BackColor = System.Drawing.Color.Gainsboro;
             this.btnSupplier.FlatAppearance.BorderSize = 0;
             this.btnSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -285,9 +285,9 @@ namespace UI
             this.btnSupplier.Text = "Supplier";
             this.btnSupplier.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnSupplier.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // btnManageAcc
+            // 
             this.btnManageAcc.BackColor = System.Drawing.Color.Gainsboro;
             this.btnManageAcc.FlatAppearance.BorderSize = 0;
             this.btnManageAcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -302,9 +302,9 @@ namespace UI
             this.btnManageAcc.Text = "Manage Account";
             this.btnManageAcc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnManageAcc.UseVisualStyleBackColor = false;
-            
-            
-            
+            // 
+            // label2
+            // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label2.ForeColor = System.Drawing.Color.DimGray;
@@ -314,9 +314,9 @@ namespace UI
             this.label2.Size = new System.Drawing.Size(237, 20);
             this.label2.TabIndex = 2;
             this.label2.Text = "--------------------------------------";
-            
-            
-            
+            // 
+            // btnLogout
+            // 
             this.btnLogout.BackColor = System.Drawing.Color.Red;
             this.btnLogout.FlatAppearance.BorderSize = 0;
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -330,16 +330,16 @@ namespace UI
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            
-            
-            
+            // 
+            // pnlReportSubmenu
+            // 
             this.pnlReportSubmenu.Location = new System.Drawing.Point(33, 337);
             this.pnlReportSubmenu.Name = "pnlReportSubmenu";
             this.pnlReportSubmenu.Size = new System.Drawing.Size(242, 97);
             this.pnlReportSubmenu.TabIndex = 21;
-            
-            
-            
+            // 
+            // panelMain
+            // 
             this.panelMain.BackColor = System.Drawing.SystemColors.Control;
             this.panelMain.Controls.Add(this.panelActivity);
             this.panelMain.Controls.Add(this.cardTodaySales);
@@ -352,9 +352,9 @@ namespace UI
             this.panelMain.Name = "panelMain";
             this.panelMain.Size = new System.Drawing.Size(1399, 767);
             this.panelMain.TabIndex = 3;
-            
-            
-            
+            // 
+            // panelActivity
+            // 
             this.panelActivity.BackColor = System.Drawing.Color.White;
             this.panelActivity.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelActivity.Controls.Add(this.dgvRecentActivity);
@@ -364,9 +364,9 @@ namespace UI
             this.panelActivity.Name = "panelActivity";
             this.panelActivity.Size = new System.Drawing.Size(1291, 480);
             this.panelActivity.TabIndex = 7;
-            
-            
-            
+            // 
+            // dgvRecentActivity
+            // 
             this.dgvRecentActivity.AllowUserToAddRows = false;
             this.dgvRecentActivity.AllowUserToDeleteRows = false;
             this.dgvRecentActivity.BackgroundColor = System.Drawing.Color.White;
@@ -380,9 +380,9 @@ namespace UI
             this.dgvRecentActivity.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvRecentActivity.Size = new System.Drawing.Size(1247, 409);
             this.dgvRecentActivity.TabIndex = 1;
-            
-            
-            
+            // 
+            // lblRecentActivity
+            // 
             this.lblRecentActivity.AutoSize = true;
             this.lblRecentActivity.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold);
             this.lblRecentActivity.ForeColor = System.Drawing.Color.Black;
@@ -392,9 +392,9 @@ namespace UI
             this.lblRecentActivity.Size = new System.Drawing.Size(228, 23);
             this.lblRecentActivity.TabIndex = 0;
             this.lblRecentActivity.Text = "Low Stock / Recent Items";
-            
-            
-            
+            // 
+            // cardTodaySales
+            // 
             this.cardTodaySales.BackColor = System.Drawing.Color.White;
             this.cardTodaySales.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardTodaySales.Controls.Add(this.lblTodaySalesValue);
@@ -404,9 +404,9 @@ namespace UI
             this.cardTodaySales.Name = "cardTodaySales";
             this.cardTodaySales.Size = new System.Drawing.Size(406, 141);
             this.cardTodaySales.TabIndex = 6;
-            
-            
-            
+            // 
+            // lblTodaySalesValue
+            // 
             this.lblTodaySalesValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
             this.lblTodaySalesValue.ForeColor = System.Drawing.Color.Green;
             this.lblTodaySalesValue.Location = new System.Drawing.Point(21, 64);
@@ -416,9 +416,9 @@ namespace UI
             this.lblTodaySalesValue.TabIndex = 1;
             this.lblTodaySalesValue.Text = "---";
             this.lblTodaySalesValue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            
-            
-            
+            // 
+            // lblTodaySalesTitle
+            // 
             this.lblTodaySalesTitle.AutoSize = true;
             this.lblTodaySalesTitle.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold);
             this.lblTodaySalesTitle.ForeColor = System.Drawing.Color.Black;
@@ -428,9 +428,9 @@ namespace UI
             this.lblTodaySalesTitle.Size = new System.Drawing.Size(124, 23);
             this.lblTodaySalesTitle.TabIndex = 0;
             this.lblTodaySalesTitle.Text = "Today\'s Sales";
-            
-            
-            
+            // 
+            // cardLowStock
+            // 
             this.cardLowStock.BackColor = System.Drawing.Color.White;
             this.cardLowStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardLowStock.Controls.Add(this.lblLowStockValue);
@@ -440,9 +440,9 @@ namespace UI
             this.cardLowStock.Name = "cardLowStock";
             this.cardLowStock.Size = new System.Drawing.Size(406, 141);
             this.cardLowStock.TabIndex = 5;
-            
-            
-            
+            // 
+            // lblLowStockValue
+            // 
             this.lblLowStockValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
             this.lblLowStockValue.ForeColor = System.Drawing.Color.DarkOrange;
             this.lblLowStockValue.Location = new System.Drawing.Point(21, 64);
@@ -452,9 +452,9 @@ namespace UI
             this.lblLowStockValue.TabIndex = 1;
             this.lblLowStockValue.Text = "---";
             this.lblLowStockValue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            
-            
-            
+            // 
+            // lblLowStockTitle
+            // 
             this.lblLowStockTitle.AutoSize = true;
             this.lblLowStockTitle.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold);
             this.lblLowStockTitle.ForeColor = System.Drawing.Color.Black;
@@ -464,9 +464,9 @@ namespace UI
             this.lblLowStockTitle.Size = new System.Drawing.Size(179, 23);
             this.lblLowStockTitle.TabIndex = 0;
             this.lblLowStockTitle.Text = "Low Stock Products";
-            
-            
-            
+            // 
+            // cardTotalProducts
+            // 
             this.cardTotalProducts.BackColor = System.Drawing.Color.White;
             this.cardTotalProducts.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.cardTotalProducts.Controls.Add(this.lblTotalProductsValue);
@@ -476,9 +476,9 @@ namespace UI
             this.cardTotalProducts.Name = "cardTotalProducts";
             this.cardTotalProducts.Size = new System.Drawing.Size(406, 141);
             this.cardTotalProducts.TabIndex = 4;
-            
-            
-            
+            // 
+            // lblTotalProductsValue
+            // 
             this.lblTotalProductsValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold);
             this.lblTotalProductsValue.ForeColor = System.Drawing.Color.DarkBlue;
             this.lblTotalProductsValue.Location = new System.Drawing.Point(21, 64);
@@ -488,9 +488,9 @@ namespace UI
             this.lblTotalProductsValue.TabIndex = 1;
             this.lblTotalProductsValue.Text = "---";
             this.lblTotalProductsValue.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            
-            
-            
+            // 
+            // lblTotalProductsTitle
+            // 
             this.lblTotalProductsTitle.AutoSize = true;
             this.lblTotalProductsTitle.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold);
             this.lblTotalProductsTitle.ForeColor = System.Drawing.Color.Black;
@@ -500,9 +500,9 @@ namespace UI
             this.lblTotalProductsTitle.Size = new System.Drawing.Size(132, 23);
             this.lblTotalProductsTitle.TabIndex = 0;
             this.lblTotalProductsTitle.Text = "Total Products";
-            
-            
-            
+            // 
+            // lblWelcomeAdmin
+            // 
             this.lblWelcomeAdmin.AutoSize = true;
             this.lblWelcomeAdmin.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
             this.lblWelcomeAdmin.ForeColor = System.Drawing.Color.Black;
@@ -512,9 +512,9 @@ namespace UI
             this.lblWelcomeAdmin.Size = new System.Drawing.Size(227, 35);
             this.lblWelcomeAdmin.TabIndex = 2;
             this.lblWelcomeAdmin.Text = "Welcome, Admin";
-            
-            
-            
+            // 
+            // Dashboard
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1685, 838);
@@ -544,7 +544,7 @@ namespace UI
 
         }
 
-        
+        #endregion
 
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblHome;

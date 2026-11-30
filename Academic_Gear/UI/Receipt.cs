@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Windows.Forms;
@@ -185,7 +185,7 @@ namespace UI
                     Alignment = StringAlignment.Far
                 };
 
-                
+                // Store name
                 g.DrawString("ACADEMIC GEAR", titleFont, Brushes.Black,
                     new RectangleF(x, y, width, 28), center);
                 y += 30;
@@ -194,7 +194,7 @@ namespace UI
                     new RectangleF(x, y, width, 22), center);
                 y += 32;
 
-                
+                // Receipt information
                 g.DrawString("Receipt #: " + sale.Id, normalFont,
                     Brushes.Black, x, y);
                 y += lineHeight;
@@ -211,11 +211,11 @@ namespace UI
                     normalFont, Brushes.Black, x, y);
                 y += 30;
 
-                
+                // Separator
                 g.DrawLine(Pens.Black, x, y, right, y);
                 y += 12;
 
-                
+                // Products
                 foreach (SaleLine line in sale.Items)
                 {
                     g.DrawString(line.ProductName, boldFont,
@@ -235,25 +235,25 @@ namespace UI
                     y += 32;
                 }
 
-                
+                // Separator
                 g.DrawLine(Pens.Black, x, y, right, y);
                 y += 15;
 
-                
+                // Subtotal
                 g.DrawString("Subtotal:", normalFont, Brushes.Black, x, y);
                 g.DrawString(Peso(sale.Subtotal),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += lineHeight;
 
-                
+                // Discount
                 g.DrawString("Discount:", normalFont, Brushes.Black, x, y);
                 g.DrawString(Peso(sale.Discount),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 28;
 
-                
+                // Total
                 g.DrawLine(Pens.Black, x, y, right, y);
                 y += 12;
 
@@ -263,14 +263,14 @@ namespace UI
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 32;
 
-                
+                // Received
                 g.DrawString("Received:", normalFont, Brushes.Black, x, y);
                 g.DrawString(Peso(sale.Received),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += lineHeight;
 
-                
+                // Change
                 g.DrawString("Change:", normalFont, Brushes.Black, x, y);
                 g.DrawString(Peso(sale.Change),
                     normalFont, Brushes.Black,
@@ -280,7 +280,7 @@ namespace UI
                 g.DrawLine(Pens.Black, x, y, right, y);
                 y += 25;
 
-                
+                // Footer
                 g.DrawString("Thank you for shopping!",
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, 30), center);
