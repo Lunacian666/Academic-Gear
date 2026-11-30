@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Printing;
 using System.Windows.Forms;
@@ -34,13 +34,18 @@ namespace UI
             document.OriginAtMargins = true;
         }
 
-        private void Receipt_Shown(object sender, EventArgs e)
+        private static string Peso(decimal amount)
+        {
+            return "₱" + amount.ToString("N2");
+        }
+
+        private bool LoadSale()
         {
             if (!saleId.HasValue)
             {
                 btnPrint.Enabled = false;
                 MessageBox.Show("Open a completed sale to display its receipt.");
-                return;
+                return false;
             }
             try
             {
@@ -49,32 +54,34 @@ namespace UI
                 {
                     MessageBox.Show("Receipt not found for this sale.");
                     btnPrint.Enabled = false;
-                    return;
+                    return false;
                 }
                 Text = "Receipt #" + sale.Id;
                 dtReceipt.Value = sale.Date;
                 lblCashierName.Text = sale.Cashier;
                 lblPayMethod.Text = sale.PaymentMethod;
-                lblNumTotalAmount.Text = sale.Total.ToString("N2");
-                lblNumDiscount.Text = sale.Discount.ToString("N2");
-                lblNumCash.Text = sale.Received.ToString("N2");
-                lblNumChange.Text = sale.Change.ToString("N2");
+                lblNumTotalAmount.Text = Peso(sale.Total);
+                lblNumDiscount.Text = Peso(sale.Discount);
+                lblNumCash.Text = Peso(sale.Received);
+                lblNumChange.Text = Peso(sale.Change);
                 dgvReceipt.Rows.Clear();
                 foreach (SaleLine line in sale.Items)
                     dgvReceipt.Rows.Add(line.ProductName, line.Quantity,
-                        line.UnitPrice.ToString("N2"), line.LineTotal.ToString("N2"));
+                        Peso(line.UnitPrice), Peso(line.LineTotal));
+                return true;
             }
             catch (Exception ex)
             {
                 btnPrint.Enabled = false;
                 MessageBox.Show("Unable to load receipt.\n" + ex.Message,
                     "Receipt Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
-        private void btnPrint_Click(object sender, EventArgs e)
+        public void ShowPrintPreview(IWin32Window owner = null)
         {
-            if (sale == null) return;
+            if (sale == null && !LoadSale()) return;
             try
             {
                 printIndex = 0;
@@ -83,7 +90,8 @@ namespace UI
                     preview.Document = document;
                     preview.Width = 850;
                     preview.Height = 700;
-                    preview.ShowDialog(this);
+                    if (owner != null) preview.ShowDialog(owner);
+                    else preview.ShowDialog();
                 }
             }
             catch (Exception ex)
@@ -91,6 +99,16 @@ namespace UI
                 MessageBox.Show("Printing failed: " + ex.Message,
                     "Print Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void Receipt_Shown(object sender, EventArgs e)
+        {
+            LoadSale();
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            ShowPrintPreview(this);
         }
 
         private void Document_PrintPage(object sender, PrintPageEventArgs e)
@@ -157,13 +175,12 @@ namespace UI
                         Brushes.Black, new RectangleF(x, y, width, 40));
                     y += lineHeight;
 
-                    string details = line.Quantity + " x " +
-                        line.UnitPrice.ToString("N2");
+                    string details = line.Quantity + " x " + Peso(line.UnitPrice);
 
                     g.DrawString(details, normalFont,
                         Brushes.Black, x + 5, y);
 
-                    g.DrawString(line.LineTotal.ToString("N2"),
+                    g.DrawString(Peso(line.LineTotal),
                         normalFont, Brushes.Black,
                         new RectangleF(x, y, width, lineHeight),
                         rightAlign);
@@ -177,14 +194,14 @@ namespace UI
 
                 // Subtotal
                 g.DrawString("Subtotal:", normalFont, Brushes.Black, x, y);
-                g.DrawString(sale.Subtotal.ToString("N2"),
+                g.DrawString(Peso(sale.Subtotal),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += lineHeight;
 
                 // Discount
                 g.DrawString("Discount:", normalFont, Brushes.Black, x, y);
-                g.DrawString(sale.Discount.ToString("N2"),
+                g.DrawString(Peso(sale.Discount),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 28;
@@ -194,21 +211,21 @@ namespace UI
                 y += 12;
 
                 g.DrawString("TOTAL:", boldFont, Brushes.Black, x, y);
-                g.DrawString(sale.Total.ToString("N2"),
+                g.DrawString(Peso(sale.Total),
                     boldFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 32;
 
                 // Received
                 g.DrawString("Received:", normalFont, Brushes.Black, x, y);
-                g.DrawString(sale.Received.ToString("N2"),
+                g.DrawString(Peso(sale.Received),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += lineHeight;
 
                 // Change
                 g.DrawString("Change:", normalFont, Brushes.Black, x, y);
-                g.DrawString(sale.Change.ToString("N2"),
+                g.DrawString(Peso(sale.Change),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 32;
