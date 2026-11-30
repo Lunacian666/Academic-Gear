@@ -34,12 +34,10 @@
             this.btnRefresh = new System.Windows.Forms.Button();
             this.btnBack = new System.Windows.Forms.Button();
             this.grid = new System.Windows.Forms.DataGridView();
-
             this.header.SuspendLayout();
             this.formCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
-
             // 
             // header
             // 
@@ -52,7 +50,6 @@
             this.header.Name = "header";
             this.header.Size = new System.Drawing.Size(1280, 56);
             this.header.TabIndex = 0;
-
             // 
             // lblTitle
             // 
@@ -61,10 +58,9 @@
             this.lblTitle.ForeColor = System.Drawing.Color.White;
             this.lblTitle.Location = new System.Drawing.Point(24, 14);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(270, 28);
+            this.lblTitle.Size = new System.Drawing.Size(271, 27);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "AcademicGear Suppliers";
-
             // 
             // lblAdminAcc
             // 
@@ -76,7 +72,6 @@
             this.lblAdminAcc.Size = new System.Drawing.Size(93, 17);
             this.lblAdminAcc.TabIndex = 1;
             this.lblAdminAcc.Text = "ADMINACC";
-
             // 
             // lblAdministrator
             // 
@@ -88,7 +83,6 @@
             this.lblAdministrator.Size = new System.Drawing.Size(92, 12);
             this.lblAdministrator.TabIndex = 2;
             this.lblAdministrator.Text = "ADMINISTRATOR";
-
             // 
             // formCard
             // 
@@ -104,7 +98,6 @@
             this.formCard.Name = "formCard";
             this.formCard.Size = new System.Drawing.Size(1232, 86);
             this.formCard.TabIndex = 1;
-
             // 
             // lblName
             // 
@@ -112,10 +105,9 @@
             this.lblName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblName.Location = new System.Drawing.Point(18, 12);
             this.lblName.Name = "lblName";
-            this.lblName.Size = new System.Drawing.Size(102, 17);
+            this.lblName.Size = new System.Drawing.Size(99, 17);
             this.lblName.TabIndex = 0;
             this.lblName.Text = "Supplier Name";
-
             // 
             // txtSupplierName
             // 
@@ -125,7 +117,6 @@
             this.txtSupplierName.Name = "txtSupplierName";
             this.txtSupplierName.Size = new System.Drawing.Size(375, 25);
             this.txtSupplierName.TabIndex = 1;
-
             // 
             // lblPerson
             // 
@@ -133,10 +124,9 @@
             this.lblPerson.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblPerson.Location = new System.Drawing.Point(417, 12);
             this.lblPerson.Name = "lblPerson";
-            this.lblPerson.Size = new System.Drawing.Size(105, 17);
+            this.lblPerson.Size = new System.Drawing.Size(101, 17);
             this.lblPerson.TabIndex = 2;
             this.lblPerson.Text = "Contact Person";
-
             // 
             // txtContactPerson
             // 
@@ -146,7 +136,6 @@
             this.txtContactPerson.Name = "txtContactPerson";
             this.txtContactPerson.Size = new System.Drawing.Size(375, 25);
             this.txtContactPerson.TabIndex = 3;
-
             // 
             // lblNumber
             // 
@@ -154,10 +143,9 @@
             this.lblNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.lblNumber.Location = new System.Drawing.Point(816, 12);
             this.lblNumber.Name = "lblNumber";
-            this.lblNumber.Size = new System.Drawing.Size(113, 17);
+            this.lblNumber.Size = new System.Drawing.Size(109, 17);
             this.lblNumber.TabIndex = 4;
             this.lblNumber.Text = "Contact Number";
-
             // 
             // txtContactNumber
             // 
@@ -167,7 +155,6 @@
             this.txtContactNumber.Name = "txtContactNumber";
             this.txtContactNumber.Size = new System.Drawing.Size(396, 25);
             this.txtContactNumber.TabIndex = 5;
-
             // 
             // btnSaveUpdate
             // 
@@ -183,7 +170,6 @@
             this.btnSaveUpdate.Text = "Save / Update";
             this.btnSaveUpdate.UseVisualStyleBackColor = false;
             this.btnSaveUpdate.Click += new System.EventHandler(this.BtnSaveUpdate_Click);
-
             // 
             // btnNewSupplier
             // 
@@ -194,10 +180,9 @@
             this.btnNewSupplier.Name = "btnNewSupplier";
             this.btnNewSupplier.Size = new System.Drawing.Size(135, 34);
             this.btnNewSupplier.TabIndex = 3;
-            this.btnNewSupplier.Text = "New Supplier";
+            this.btnNewSupplier.Text = "Clear";
             this.btnNewSupplier.UseVisualStyleBackColor = false;
             this.btnNewSupplier.Click += new System.EventHandler(this.BtnNewSupplier_Click);
-
             // 
             // btnDeleteSelected
             // 
@@ -211,7 +196,6 @@
             this.btnDeleteSelected.Text = "Delete Selected";
             this.btnDeleteSelected.UseVisualStyleBackColor = false;
             this.btnDeleteSelected.Click += new System.EventHandler(this.BtnDeleteSelected_Click);
-
             // 
             // btnRefresh
             // 
@@ -225,7 +209,6 @@
             this.btnRefresh.Text = "Refresh";
             this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.BtnRefresh_Click);
-
             // 
             // btnBack
             // 
@@ -239,7 +222,6 @@
             this.btnBack.Text = "Back";
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.BtnBack_Click);
-
             // 
             // grid
             // 
@@ -257,7 +239,6 @@
             this.grid.Size = new System.Drawing.Size(1232, 480);
             this.grid.TabIndex = 7;
             this.grid.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Grid_CellClick);
-
             // 
             // SupplierManagement
             // 
@@ -283,6 +264,7 @@
             this.formCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grid)).EndInit();
             this.ResumeLayout(false);
+
         }
 
         #endregion

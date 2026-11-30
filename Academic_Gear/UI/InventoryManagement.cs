@@ -139,7 +139,7 @@ namespace UI
                     int row = dgvProductManagement.Rows.Add(
                         product.ProductCode,
                         product.ProductName,
-                        "", // Supplier (not filled yet)
+                        product.SupplierName,
                         product.CategoryName,
                         product.Price.ToString("N2"),
                         product.Quantity);
