@@ -27,7 +27,6 @@ namespace UI
             FormClosed += Dashboard_FormClosed;
 
             btnSupplier.Click += (s, e) => OpenChild(new SupplierManagement());
-            btnStockAvailability.Click += (s, e) => OpenChild(new StockAvailability());
             btnReports.Click += (s, e) => OpenChild(new ReportsForm());
             btnManageAcc.Click += (s, e) => OpenChild(new ManageAccountCashier());
             btnHome.Click += (s, e) =>
@@ -128,7 +127,6 @@ namespace UI
                 lblInventory,
                 btnReports,
                 btnSalesHistory,
-                btnStockAvailability,
                 btnSupplier,
                 btnManageAcc
             };
@@ -226,6 +224,11 @@ namespace UI
         {
             SetActiveNavButton(lblInventory);
             OpenChild(new InventoryManagement());
+        }
+
+        private void btnReports_Click(object sender, EventArgs e)
+        {
+            pnlReportSubmenu.Visible = !pnlReportSubmenu.Visible;
         }
     }
 }
