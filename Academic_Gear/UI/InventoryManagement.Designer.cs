@@ -56,9 +56,9 @@
             this.panelTop.Controls.Add(this.lblAdminAcc);
             this.panelTop.Controls.Add(this.lblAdministrator);
             this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1707, 69);
+            this.panelTop.Size = new System.Drawing.Size(1280, 56);
             this.panelTop.TabIndex = 4;
             // 
             // lblInventoryManagement
@@ -67,9 +67,10 @@
             this.lblInventoryManagement.BackColor = System.Drawing.Color.Navy;
             this.lblInventoryManagement.Font = new System.Drawing.Font("Britannic Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblInventoryManagement.ForeColor = System.Drawing.Color.White;
-            this.lblInventoryManagement.Location = new System.Drawing.Point(32, 17);
+            this.lblInventoryManagement.Location = new System.Drawing.Point(24, 14);
+            this.lblInventoryManagement.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblInventoryManagement.Name = "lblInventoryManagement";
-            this.lblInventoryManagement.Size = new System.Drawing.Size(317, 33);
+            this.lblInventoryManagement.Size = new System.Drawing.Size(256, 27);
             this.lblInventoryManagement.TabIndex = 0;
             this.lblInventoryManagement.Text = "Inventory Management";
             // 
@@ -79,9 +80,10 @@
             this.lblAdminAcc.BackColor = System.Drawing.Color.Navy;
             this.lblAdminAcc.Font = new System.Drawing.Font("Perpetua Titling MT", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdminAcc.ForeColor = System.Drawing.Color.White;
-            this.lblAdminAcc.Location = new System.Drawing.Point(1500, 12);
+            this.lblAdminAcc.Location = new System.Drawing.Point(1125, 10);
+            this.lblAdminAcc.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAdminAcc.Name = "lblAdminAcc";
-            this.lblAdminAcc.Size = new System.Drawing.Size(112, 21);
+            this.lblAdminAcc.Size = new System.Drawing.Size(93, 17);
             this.lblAdminAcc.TabIndex = 2;
             this.lblAdminAcc.Text = "AdminAcc";
             // 
@@ -91,9 +93,10 @@
             this.lblAdministrator.BackColor = System.Drawing.Color.Navy;
             this.lblAdministrator.Font = new System.Drawing.Font("Perpetua Titling MT", 7.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAdministrator.ForeColor = System.Drawing.Color.White;
-            this.lblAdministrator.Location = new System.Drawing.Point(1501, 37);
+            this.lblAdministrator.Location = new System.Drawing.Point(1126, 30);
+            this.lblAdministrator.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblAdministrator.Name = "lblAdministrator";
-            this.lblAdministrator.Size = new System.Drawing.Size(108, 15);
+            this.lblAdministrator.Size = new System.Drawing.Size(92, 12);
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "Administrator";
             // 
@@ -109,12 +112,12 @@
             this.Category,
             this.Price,
             this.AvailableStock});
-            this.dgvProductManagement.Location = new System.Drawing.Point(32, 396);
-            this.dgvProductManagement.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvProductManagement.Location = new System.Drawing.Point(24, 322);
+            this.dgvProductManagement.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvProductManagement.Name = "dgvProductManagement";
             this.dgvProductManagement.RowHeadersWidth = 45;
             this.dgvProductManagement.RowTemplate.Height = 24;
-            this.dgvProductManagement.Size = new System.Drawing.Size(1643, 460);
+            this.dgvProductManagement.Size = new System.Drawing.Size(1232, 374);
             this.dgvProductManagement.TabIndex = 18;
             // 
             // ProductCode
@@ -167,19 +170,19 @@
             // txtSearchProduct
             // 
             this.txtSearchProduct.ForeColor = System.Drawing.Color.Black;
-            this.txtSearchProduct.Location = new System.Drawing.Point(281, 290);
-            this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtSearchProduct.Location = new System.Drawing.Point(211, 236);
+            this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtSearchProduct.Name = "txtSearchProduct";
-            this.txtSearchProduct.Size = new System.Drawing.Size(305, 22);
+            this.txtSearchProduct.Size = new System.Drawing.Size(230, 20);
             this.txtSearchProduct.TabIndex = 19;
             this.txtSearchProduct.Text = "Search by product name...";
             // 
             // btnSearchPN
             // 
-            this.btnSearchPN.Location = new System.Drawing.Point(604, 290);
-            this.btnSearchPN.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnSearchPN.Location = new System.Drawing.Point(453, 236);
+            this.btnSearchPN.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSearchPN.Name = "btnSearchPN";
-            this.btnSearchPN.Size = new System.Drawing.Size(113, 30);
+            this.btnSearchPN.Size = new System.Drawing.Size(85, 24);
             this.btnSearchPN.TabIndex = 20;
             this.btnSearchPN.Text = "Search";
             this.btnSearchPN.UseVisualStyleBackColor = true;
@@ -188,10 +191,10 @@
             // 
             this.cmbCategories.ForeColor = System.Drawing.Color.Black;
             this.cmbCategories.FormattingEnabled = true;
-            this.cmbCategories.Location = new System.Drawing.Point(32, 290);
-            this.cmbCategories.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cmbCategories.Location = new System.Drawing.Point(24, 236);
+            this.cmbCategories.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cmbCategories.Name = "cmbCategories";
-            this.cmbCategories.Size = new System.Drawing.Size(232, 24);
+            this.cmbCategories.Size = new System.Drawing.Size(175, 21);
             this.cmbCategories.TabIndex = 21;
             this.cmbCategories.Text = "Select Category";
             // 
@@ -199,8 +202,9 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(0, 16);
+            this.label1.Size = new System.Drawing.Size(0, 13);
             this.label1.TabIndex = 23;
             this.label1.Visible = false;
             // 
@@ -208,10 +212,10 @@
             // 
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBack.Location = new System.Drawing.Point(32, 84);
-            this.btnBack.Margin = new System.Windows.Forms.Padding(5);
+            this.btnBack.Location = new System.Drawing.Point(24, 68);
+            this.btnBack.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnBack.Name = "btnBack";
-            this.btnBack.Size = new System.Drawing.Size(127, 37);
+            this.btnBack.Size = new System.Drawing.Size(95, 30);
             this.btnBack.TabIndex = 24;
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
@@ -222,10 +226,10 @@
             this.btnView.BackColor = System.Drawing.Color.Blue;
             this.btnView.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnView.ForeColor = System.Drawing.Color.White;
-            this.btnView.Location = new System.Drawing.Point(567, 340);
-            this.btnView.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnView.Location = new System.Drawing.Point(425, 276);
+            this.btnView.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnView.Name = "btnView";
-            this.btnView.Size = new System.Drawing.Size(180, 39);
+            this.btnView.Size = new System.Drawing.Size(135, 32);
             this.btnView.TabIndex = 25;
             this.btnView.Text = "View";
             this.btnView.UseVisualStyleBackColor = false;
@@ -236,10 +240,10 @@
             this.btnEdit.BackColor = System.Drawing.Color.Orange;
             this.btnEdit.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEdit.ForeColor = System.Drawing.Color.White;
-            this.btnEdit.Location = new System.Drawing.Point(763, 340);
-            this.btnEdit.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnEdit.Location = new System.Drawing.Point(572, 276);
+            this.btnEdit.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(180, 39);
+            this.btnEdit.Size = new System.Drawing.Size(135, 32);
             this.btnEdit.TabIndex = 27;
             this.btnEdit.Text = "Edit";
             this.btnEdit.UseVisualStyleBackColor = false;
@@ -250,10 +254,10 @@
             this.btnRemove.BackColor = System.Drawing.Color.Red;
             this.btnRemove.Font = new System.Drawing.Font("Segoe UI Symbol", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemove.ForeColor = System.Drawing.Color.White;
-            this.btnRemove.Location = new System.Drawing.Point(959, 340);
-            this.btnRemove.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRemove.Location = new System.Drawing.Point(719, 276);
+            this.btnRemove.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnRemove.Name = "btnRemove";
-            this.btnRemove.Size = new System.Drawing.Size(180, 39);
+            this.btnRemove.Size = new System.Drawing.Size(135, 32);
             this.btnRemove.TabIndex = 28;
             this.btnRemove.Text = "Remove";
             this.btnRemove.UseVisualStyleBackColor = false;
@@ -264,18 +268,19 @@
             this.pnlTP.BackColor = System.Drawing.Color.White;
             this.pnlTP.Controls.Add(this.lblOutputTP);
             this.pnlTP.Controls.Add(this.lblTotalProducts);
-            this.pnlTP.Location = new System.Drawing.Point(227, 133);
-            this.pnlTP.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlTP.Location = new System.Drawing.Point(170, 108);
+            this.pnlTP.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlTP.Name = "pnlTP";
-            this.pnlTP.Size = new System.Drawing.Size(560, 135);
+            this.pnlTP.Size = new System.Drawing.Size(420, 110);
             this.pnlTP.TabIndex = 29;
             // 
             // lblOutputTP
             // 
             this.lblOutputTP.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOutputTP.Location = new System.Drawing.Point(21, 59);
+            this.lblOutputTP.Location = new System.Drawing.Point(16, 48);
+            this.lblOutputTP.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblOutputTP.Name = "lblOutputTP";
-            this.lblOutputTP.Size = new System.Drawing.Size(517, 44);
+            this.lblOutputTP.Size = new System.Drawing.Size(388, 36);
             this.lblOutputTP.TabIndex = 31;
             this.lblOutputTP.Text = "---";
             this.lblOutputTP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -284,9 +289,10 @@
             // 
             this.lblTotalProducts.AutoSize = true;
             this.lblTotalProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalProducts.Location = new System.Drawing.Point(21, 15);
+            this.lblTotalProducts.Location = new System.Drawing.Point(16, 12);
+            this.lblTotalProducts.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTotalProducts.Name = "lblTotalProducts";
-            this.lblTotalProducts.Size = new System.Drawing.Size(144, 24);
+            this.lblTotalProducts.Size = new System.Drawing.Size(119, 18);
             this.lblTotalProducts.TabIndex = 0;
             this.lblTotalProducts.Text = "Total Products";
             // 
@@ -294,9 +300,10 @@
             // 
             this.lblLowStockProducts.AutoSize = true;
             this.lblLowStockProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblLowStockProducts.Location = new System.Drawing.Point(21, 15);
+            this.lblLowStockProducts.Location = new System.Drawing.Point(16, 12);
+            this.lblLowStockProducts.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblLowStockProducts.Name = "lblLowStockProducts";
-            this.lblLowStockProducts.Size = new System.Drawing.Size(193, 24);
+            this.lblLowStockProducts.Size = new System.Drawing.Size(161, 18);
             this.lblLowStockProducts.TabIndex = 1;
             this.lblLowStockProducts.Text = "Low Stock Products";
             // 
@@ -305,18 +312,19 @@
             this.pnlLSP.BackColor = System.Drawing.Color.White;
             this.pnlLSP.Controls.Add(this.lblLowStockProducts);
             this.pnlLSP.Controls.Add(this.lblOutputLSP);
-            this.pnlLSP.Location = new System.Drawing.Point(920, 133);
-            this.pnlLSP.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlLSP.Location = new System.Drawing.Point(690, 108);
+            this.pnlLSP.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlLSP.Name = "pnlLSP";
-            this.pnlLSP.Size = new System.Drawing.Size(560, 135);
+            this.pnlLSP.Size = new System.Drawing.Size(420, 110);
             this.pnlLSP.TabIndex = 32;
             // 
             // lblOutputLSP
             // 
             this.lblOutputLSP.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOutputLSP.Location = new System.Drawing.Point(21, 59);
+            this.lblOutputLSP.Location = new System.Drawing.Point(16, 48);
+            this.lblOutputLSP.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblOutputLSP.Name = "lblOutputLSP";
-            this.lblOutputLSP.Size = new System.Drawing.Size(517, 44);
+            this.lblOutputLSP.Size = new System.Drawing.Size(388, 36);
             this.lblOutputLSP.TabIndex = 31;
             this.lblOutputLSP.Text = "---";
             this.lblOutputLSP.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -324,20 +332,19 @@
             // chkLowStock
             // 
             this.chkLowStock.AutoSize = true;
-            this.chkLowStock.Location = new System.Drawing.Point(1373, 294);
-            this.chkLowStock.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.chkLowStock.Location = new System.Drawing.Point(1030, 239);
+            this.chkLowStock.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chkLowStock.Name = "chkLowStock";
-            this.chkLowStock.Size = new System.Drawing.Size(240, 20);
+            this.chkLowStock.Size = new System.Drawing.Size(199, 17);
             this.chkLowStock.TabIndex = 33;
             this.chkLowStock.Text = "Show Low Stock Products (Below 5)";
             this.chkLowStock.UseVisualStyleBackColor = true;
             // 
             // InventoryManagement
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.LightGray;
-            this.ClientSize = new System.Drawing.Size(1707, 886);
+            this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.chkLowStock);
             this.Controls.Add(this.pnlLSP);
             this.Controls.Add(this.pnlTP);
@@ -351,7 +358,7 @@
             this.Controls.Add(this.txtSearchProduct);
             this.Controls.Add(this.dgvProductManagement);
             this.Controls.Add(this.panelTop);
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "InventoryManagement";
             this.panelTop.ResumeLayout(false);
             this.panelTop.PerformLayout();

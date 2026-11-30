@@ -35,6 +35,8 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblSalesItems = new System.Windows.Forms.Label();
             this.btnClear = new System.Windows.Forms.Button();
+            this.btnUpdateCart = new System.Windows.Forms.Button();
+            this.btnRemoveCart = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dgvSalesItem = new System.Windows.Forms.DataGridView();
@@ -77,9 +79,9 @@
             this.panelTop.Controls.Add(this.lblCashierAcc);
             this.panelTop.Controls.Add(this.lblCashier);
             this.panelTop.Location = new System.Drawing.Point(0, 0);
-            this.panelTop.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.panelTop.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panelTop.Name = "panelTop";
-            this.panelTop.Size = new System.Drawing.Size(1707, 69);
+            this.panelTop.Size = new System.Drawing.Size(1280, 56);
             this.panelTop.TabIndex = 0;
             // 
             // lblProducts
@@ -88,10 +90,9 @@
             this.lblProducts.BackColor = System.Drawing.Color.DarkBlue;
             this.lblProducts.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.lblProducts.ForeColor = System.Drawing.Color.White;
-            this.lblProducts.Location = new System.Drawing.Point(32, 16);
-            this.lblProducts.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblProducts.Location = new System.Drawing.Point(24, 13);
             this.lblProducts.Name = "lblProducts";
-            this.lblProducts.Size = new System.Drawing.Size(163, 35);
+            this.lblProducts.Size = new System.Drawing.Size(132, 28);
             this.lblProducts.TabIndex = 0;
             this.lblProducts.Text = "Point of Sale";
             // 
@@ -101,10 +102,9 @@
             this.lblCashierAcc.BackColor = System.Drawing.Color.DarkBlue;
             this.lblCashierAcc.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblCashierAcc.ForeColor = System.Drawing.Color.White;
-            this.lblCashierAcc.Location = new System.Drawing.Point(1513, 12);
-            this.lblCashierAcc.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCashierAcc.Location = new System.Drawing.Point(1135, 10);
             this.lblCashierAcc.Name = "lblCashierAcc";
-            this.lblCashierAcc.Size = new System.Drawing.Size(114, 23);
+            this.lblCashierAcc.Size = new System.Drawing.Size(95, 19);
             this.lblCashierAcc.TabIndex = 1;
             this.lblCashierAcc.Text = "CASHIERACC";
             // 
@@ -114,10 +114,9 @@
             this.lblCashier.BackColor = System.Drawing.Color.DarkBlue;
             this.lblCashier.Font = new System.Drawing.Font("Segoe UI", 7.5F);
             this.lblCashier.ForeColor = System.Drawing.Color.Gainsboro;
-            this.lblCashier.Location = new System.Drawing.Point(1536, 38);
-            this.lblCashier.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblCashier.Location = new System.Drawing.Point(1152, 31);
             this.lblCashier.Name = "lblCashier";
-            this.lblCashier.Size = new System.Drawing.Size(58, 17);
+            this.lblCashier.Size = new System.Drawing.Size(43, 12);
             this.lblCashier.TabIndex = 2;
             this.lblCashier.Text = "CASHIER";
             // 
@@ -128,10 +127,10 @@
             this.btnSearchPN.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearchPN.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSearchPN.ForeColor = System.Drawing.Color.White;
-            this.btnSearchPN.Location = new System.Drawing.Point(32, 86);
-            this.btnSearchPN.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnSearchPN.Location = new System.Drawing.Point(24, 70);
+            this.btnSearchPN.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSearchPN.Name = "btnSearchPN";
-            this.btnSearchPN.Size = new System.Drawing.Size(123, 37);
+            this.btnSearchPN.Size = new System.Drawing.Size(92, 30);
             this.btnSearchPN.TabIndex = 1;
             this.btnSearchPN.Text = "Search";
             this.btnSearchPN.UseVisualStyleBackColor = false;
@@ -141,10 +140,10 @@
             this.txtSearchProduct.BackColor = System.Drawing.Color.White;
             this.txtSearchProduct.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.txtSearchProduct.ForeColor = System.Drawing.Color.Black;
-            this.txtSearchProduct.Location = new System.Drawing.Point(165, 89);
-            this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.txtSearchProduct.Location = new System.Drawing.Point(124, 72);
+            this.txtSearchProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtSearchProduct.Name = "txtSearchProduct";
-            this.txtSearchProduct.Size = new System.Drawing.Size(660, 30);
+            this.txtSearchProduct.Size = new System.Drawing.Size(496, 25);
             this.txtSearchProduct.TabIndex = 2;
             this.txtSearchProduct.Text = "Search by product name...";
             // 
@@ -159,12 +158,12 @@
             this.Price,
             this.AvailableStock});
             this.dgvProducts.EnableHeadersVisualStyles = false;
-            this.dgvProducts.Location = new System.Drawing.Point(32, 133);
-            this.dgvProducts.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.dgvProducts.Location = new System.Drawing.Point(24, 108);
+            this.dgvProducts.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.RowHeadersWidth = 36;
             this.dgvProducts.RowTemplate.Height = 26;
-            this.dgvProducts.Size = new System.Drawing.Size(795, 574);
+            this.dgvProducts.Size = new System.Drawing.Size(596, 466);
             this.dgvProducts.TabIndex = 3;
             // 
             // ProductCode
@@ -206,20 +205,19 @@
             // 
             this.lblQuantity.AutoSize = true;
             this.lblQuantity.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblQuantity.Location = new System.Drawing.Point(32, 724);
-            this.lblQuantity.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblQuantity.Location = new System.Drawing.Point(24, 588);
             this.lblQuantity.Name = "lblQuantity";
-            this.lblQuantity.Size = new System.Drawing.Size(85, 23);
+            this.lblQuantity.Size = new System.Drawing.Size(70, 19);
             this.lblQuantity.TabIndex = 4;
             this.lblQuantity.Text = "Quantity:";
             // 
             // udQuantity
             // 
             this.udQuantity.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.udQuantity.Location = new System.Drawing.Point(147, 721);
-            this.udQuantity.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.udQuantity.Location = new System.Drawing.Point(110, 586);
+            this.udQuantity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.udQuantity.Name = "udQuantity";
-            this.udQuantity.Size = new System.Drawing.Size(147, 30);
+            this.udQuantity.Size = new System.Drawing.Size(110, 25);
             this.udQuantity.TabIndex = 5;
             // 
             // btnAddProduct
@@ -229,10 +227,10 @@
             this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnAddProduct.ForeColor = System.Drawing.Color.White;
-            this.btnAddProduct.Location = new System.Drawing.Point(312, 718);
-            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnAddProduct.Location = new System.Drawing.Point(234, 583);
+            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAddProduct.Name = "btnAddProduct";
-            this.btnAddProduct.Size = new System.Drawing.Size(193, 39);
+            this.btnAddProduct.Size = new System.Drawing.Size(145, 32);
             this.btnAddProduct.TabIndex = 6;
             this.btnAddProduct.Text = "Add Product";
             this.btnAddProduct.UseVisualStyleBackColor = false;
@@ -243,12 +241,14 @@
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.lblSalesItems);
             this.panel1.Controls.Add(this.btnClear);
+            this.panel1.Controls.Add(this.btnUpdateCart);
+            this.panel1.Controls.Add(this.btnRemoveCart);
             this.panel1.Controls.Add(this.label1);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Location = new System.Drawing.Point(848, 86);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.panel1.Location = new System.Drawing.Point(636, 70);
+            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(826, 54);
+            this.panel1.Size = new System.Drawing.Size(620, 44);
             this.panel1.TabIndex = 7;
             // 
             // lblSalesItems
@@ -256,10 +256,9 @@
             this.lblSalesItems.AutoSize = true;
             this.lblSalesItems.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSalesItems.ForeColor = System.Drawing.Color.DarkBlue;
-            this.lblSalesItems.Location = new System.Drawing.Point(19, 10);
-            this.lblSalesItems.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSalesItems.Location = new System.Drawing.Point(14, 8);
             this.lblSalesItems.Name = "lblSalesItems";
-            this.lblSalesItems.Size = new System.Drawing.Size(59, 31);
+            this.lblSalesItems.Size = new System.Drawing.Size(50, 25);
             this.lblSalesItems.TabIndex = 0;
             this.lblSalesItems.Text = "Cart";
             // 
@@ -268,21 +267,46 @@
             this.btnClear.BackColor = System.Drawing.Color.Gainsboro;
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btnClear.Location = new System.Drawing.Point(699, 9);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnClear.Location = new System.Drawing.Point(524, 7);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(107, 34);
+            this.btnClear.Size = new System.Drawing.Size(80, 28);
             this.btnClear.TabIndex = 1;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
+            // 
+            // btnUpdateCart
+            // 
+            this.btnUpdateCart.BackColor = System.Drawing.Color.Gainsboro;
+            this.btnUpdateCart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUpdateCart.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnUpdateCart.Location = new System.Drawing.Point(352, 7);
+            this.btnUpdateCart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnUpdateCart.Name = "btnUpdateCart";
+            this.btnUpdateCart.Size = new System.Drawing.Size(80, 28);
+            this.btnUpdateCart.TabIndex = 4;
+            this.btnUpdateCart.Text = "Update";
+            this.btnUpdateCart.UseVisualStyleBackColor = false;
+            // 
+            // btnRemoveCart
+            // 
+            this.btnRemoveCart.BackColor = System.Drawing.Color.Gainsboro;
+            this.btnRemoveCart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRemoveCart.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRemoveCart.Location = new System.Drawing.Point(438, 7);
+            this.btnRemoveCart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnRemoveCart.Name = "btnRemoveCart";
+            this.btnRemoveCart.Size = new System.Drawing.Size(80, 28);
+            this.btnRemoveCart.TabIndex = 5;
+            this.btnRemoveCart.Text = "Remove";
+            this.btnRemoveCart.UseVisualStyleBackColor = false;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(0, 16);
+            this.label1.Size = new System.Drawing.Size(0, 13);
             this.label1.TabIndex = 2;
             this.label1.Visible = false;
             // 
@@ -290,9 +314,8 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(0, 0);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(0, 16);
+            this.label3.Size = new System.Drawing.Size(0, 13);
             this.label3.TabIndex = 3;
             this.label3.Visible = false;
             // 
@@ -306,12 +329,12 @@
             this.clmPrice,
             this.clmTotal});
             this.dgvSalesItem.EnableHeadersVisualStyles = false;
-            this.dgvSalesItem.Location = new System.Drawing.Point(848, 140);
-            this.dgvSalesItem.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.dgvSalesItem.Location = new System.Drawing.Point(636, 114);
+            this.dgvSalesItem.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dgvSalesItem.Name = "dgvSalesItem";
             this.dgvSalesItem.RowHeadersWidth = 36;
             this.dgvSalesItem.RowTemplate.Height = 26;
-            this.dgvSalesItem.Size = new System.Drawing.Size(827, 320);
+            this.dgvSalesItem.Size = new System.Drawing.Size(620, 260);
             this.dgvSalesItem.TabIndex = 8;
             // 
             // clmProductName
@@ -349,10 +372,10 @@
             this.panel3.Controls.Add(this.lblPayment);
             this.panel3.Controls.Add(this.label2);
             this.panel3.Controls.Add(this.label5);
-            this.panel3.Location = new System.Drawing.Point(848, 478);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.panel3.Location = new System.Drawing.Point(636, 388);
+            this.panel3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(826, 49);
+            this.panel3.Size = new System.Drawing.Size(620, 40);
             this.panel3.TabIndex = 9;
             // 
             // lblPayment
@@ -360,10 +383,9 @@
             this.lblPayment.AutoSize = true;
             this.lblPayment.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblPayment.ForeColor = System.Drawing.Color.DarkBlue;
-            this.lblPayment.Location = new System.Drawing.Point(19, 11);
-            this.lblPayment.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblPayment.Location = new System.Drawing.Point(14, 9);
             this.lblPayment.Name = "lblPayment";
-            this.lblPayment.Size = new System.Drawing.Size(136, 25);
+            this.lblPayment.Size = new System.Drawing.Size(108, 20);
             this.lblPayment.TabIndex = 0;
             this.lblPayment.Text = "Cash Payment";
             // 
@@ -371,9 +393,8 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(0, 0);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(0, 16);
+            this.label2.Size = new System.Drawing.Size(0, 13);
             this.label2.TabIndex = 1;
             this.label2.Visible = false;
             // 
@@ -381,9 +402,8 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(0, 0);
-            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(0, 16);
+            this.label5.Size = new System.Drawing.Size(0, 13);
             this.label5.TabIndex = 2;
             this.label5.Visible = false;
             // 
@@ -399,20 +419,19 @@
             this.panel4.Controls.Add(this.lblNumDiscount);
             this.panel4.Controls.Add(this.lblTotalAmount);
             this.panel4.Controls.Add(this.lblNumTotalAmount);
-            this.panel4.Location = new System.Drawing.Point(848, 527);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.panel4.Location = new System.Drawing.Point(636, 428);
+            this.panel4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(826, 243);
+            this.panel4.Size = new System.Drawing.Size(620, 198);
             this.panel4.TabIndex = 10;
             // 
             // lblSubTotal
             // 
             this.lblSubTotal.AutoSize = true;
             this.lblSubTotal.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSubTotal.Location = new System.Drawing.Point(27, 22);
-            this.lblSubTotal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSubTotal.Location = new System.Drawing.Point(20, 18);
             this.lblSubTotal.Name = "lblSubTotal";
-            this.lblSubTotal.Size = new System.Drawing.Size(84, 23);
+            this.lblSubTotal.Size = new System.Drawing.Size(69, 19);
             this.lblSubTotal.TabIndex = 0;
             this.lblSubTotal.Text = "Subtotal:";
             // 
@@ -420,10 +439,9 @@
             // 
             this.lblNumSubTotal.AutoSize = true;
             this.lblNumSubTotal.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblNumSubTotal.Location = new System.Drawing.Point(653, 22);
-            this.lblNumSubTotal.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblNumSubTotal.Location = new System.Drawing.Point(490, 18);
             this.lblNumSubTotal.Name = "lblNumSubTotal";
-            this.lblNumSubTotal.Size = new System.Drawing.Size(47, 25);
+            this.lblNumSubTotal.Size = new System.Drawing.Size(37, 19);
             this.lblNumSubTotal.TabIndex = 1;
             this.lblNumSubTotal.Text = "0.00";
             // 
@@ -431,20 +449,19 @@
             // 
             this.lblDiscount.AutoSize = true;
             this.lblDiscount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblDiscount.Location = new System.Drawing.Point(27, 71);
-            this.lblDiscount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblDiscount.Location = new System.Drawing.Point(20, 58);
             this.lblDiscount.Name = "lblDiscount";
-            this.lblDiscount.Size = new System.Drawing.Size(131, 23);
+            this.lblDiscount.Size = new System.Drawing.Size(111, 19);
             this.lblDiscount.TabIndex = 2;
             this.lblDiscount.Text = "Cash Tendered:";
             // 
             // txtDiscount
             // 
             this.txtDiscount.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtDiscount.Location = new System.Drawing.Point(600, 68);
-            this.txtDiscount.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.txtDiscount.Location = new System.Drawing.Point(450, 55);
+            this.txtDiscount.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.txtDiscount.Name = "txtDiscount";
-            this.txtDiscount.Size = new System.Drawing.Size(192, 30);
+            this.txtDiscount.Size = new System.Drawing.Size(145, 25);
             this.txtDiscount.TabIndex = 3;
             // 
             // lblChangeLabel
@@ -452,10 +469,9 @@
             this.lblChangeLabel.AutoSize = true;
             this.lblChangeLabel.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.lblChangeLabel.ForeColor = System.Drawing.Color.DarkBlue;
-            this.lblChangeLabel.Location = new System.Drawing.Point(27, 121);
-            this.lblChangeLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblChangeLabel.Location = new System.Drawing.Point(20, 98);
             this.lblChangeLabel.Name = "lblChangeLabel";
-            this.lblChangeLabel.Size = new System.Drawing.Size(81, 25);
+            this.lblChangeLabel.Size = new System.Drawing.Size(63, 19);
             this.lblChangeLabel.TabIndex = 4;
             this.lblChangeLabel.Text = "Change:";
             // 
@@ -464,10 +480,9 @@
             this.lblNumDiscount.AutoSize = true;
             this.lblNumDiscount.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.lblNumDiscount.ForeColor = System.Drawing.Color.Green;
-            this.lblNumDiscount.Location = new System.Drawing.Point(653, 121);
-            this.lblNumDiscount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblNumDiscount.Location = new System.Drawing.Point(490, 98);
             this.lblNumDiscount.Name = "lblNumDiscount";
-            this.lblNumDiscount.Size = new System.Drawing.Size(50, 25);
+            this.lblNumDiscount.Size = new System.Drawing.Size(40, 20);
             this.lblNumDiscount.TabIndex = 5;
             this.lblNumDiscount.Text = "0.00";
             // 
@@ -476,10 +491,9 @@
             this.lblTotalAmount.AutoSize = true;
             this.lblTotalAmount.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTotalAmount.ForeColor = System.Drawing.Color.DarkBlue;
-            this.lblTotalAmount.Location = new System.Drawing.Point(27, 182);
-            this.lblTotalAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTotalAmount.Location = new System.Drawing.Point(20, 148);
             this.lblTotalAmount.Name = "lblTotalAmount";
-            this.lblTotalAmount.Size = new System.Drawing.Size(146, 28);
+            this.lblTotalAmount.Size = new System.Drawing.Size(118, 21);
             this.lblTotalAmount.TabIndex = 6;
             this.lblTotalAmount.Text = "Total Amount:";
             // 
@@ -488,10 +502,9 @@
             this.lblNumTotalAmount.AutoSize = true;
             this.lblNumTotalAmount.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
             this.lblNumTotalAmount.ForeColor = System.Drawing.Color.Green;
-            this.lblNumTotalAmount.Location = new System.Drawing.Point(653, 182);
-            this.lblNumTotalAmount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblNumTotalAmount.Location = new System.Drawing.Point(490, 148);
             this.lblNumTotalAmount.Name = "lblNumTotalAmount";
-            this.lblNumTotalAmount.Size = new System.Drawing.Size(55, 30);
+            this.lblNumTotalAmount.Size = new System.Drawing.Size(45, 23);
             this.lblNumTotalAmount.TabIndex = 7;
             this.lblNumTotalAmount.Text = "0.00";
             // 
@@ -502,10 +515,10 @@
             this.btnProcessPayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnProcessPayment.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnProcessPayment.ForeColor = System.Drawing.Color.White;
-            this.btnProcessPayment.Location = new System.Drawing.Point(848, 790);
-            this.btnProcessPayment.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnProcessPayment.Location = new System.Drawing.Point(636, 642);
+            this.btnProcessPayment.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnProcessPayment.Name = "btnProcessPayment";
-            this.btnProcessPayment.Size = new System.Drawing.Size(827, 57);
+            this.btnProcessPayment.Size = new System.Drawing.Size(620, 46);
             this.btnProcessPayment.TabIndex = 11;
             this.btnProcessPayment.Text = "Process Payment";
             this.btnProcessPayment.UseVisualStyleBackColor = false;
@@ -516,10 +529,10 @@
             this.panel2.Controls.Add(this.btnNewSale);
             this.panel2.Controls.Add(this.btnPrintReceipt);
             this.panel2.Controls.Add(this.btnCancelSale);
-            this.panel2.Location = new System.Drawing.Point(0, 783);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.panel2.Location = new System.Drawing.Point(0, 636);
+            this.panel2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(833, 103);
+            this.panel2.Size = new System.Drawing.Size(625, 84);
             this.panel2.TabIndex = 12;
             // 
             // btnNewSale
@@ -527,10 +540,10 @@
             this.btnNewSale.BackColor = System.Drawing.Color.White;
             this.btnNewSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNewSale.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnNewSale.Location = new System.Drawing.Point(32, 22);
-            this.btnNewSale.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnNewSale.Location = new System.Drawing.Point(24, 18);
+            this.btnNewSale.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnNewSale.Name = "btnNewSale";
-            this.btnNewSale.Size = new System.Drawing.Size(193, 47);
+            this.btnNewSale.Size = new System.Drawing.Size(145, 38);
             this.btnNewSale.TabIndex = 0;
             this.btnNewSale.Text = "New Sale";
             this.btnNewSale.UseVisualStyleBackColor = false;
@@ -540,10 +553,10 @@
             this.btnPrintReceipt.BackColor = System.Drawing.Color.White;
             this.btnPrintReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrintReceipt.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnPrintReceipt.Location = new System.Drawing.Point(244, 22);
-            this.btnPrintReceipt.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnPrintReceipt.Location = new System.Drawing.Point(183, 18);
+            this.btnPrintReceipt.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnPrintReceipt.Name = "btnPrintReceipt";
-            this.btnPrintReceipt.Size = new System.Drawing.Size(193, 47);
+            this.btnPrintReceipt.Size = new System.Drawing.Size(145, 38);
             this.btnPrintReceipt.TabIndex = 1;
             this.btnPrintReceipt.Text = "Print Receipt";
             this.btnPrintReceipt.UseVisualStyleBackColor = false;
@@ -556,10 +569,10 @@
             this.btnCancelSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancelSale.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnCancelSale.ForeColor = System.Drawing.Color.White;
-            this.btnCancelSale.Location = new System.Drawing.Point(456, 22);
-            this.btnCancelSale.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.btnCancelSale.Location = new System.Drawing.Point(342, 18);
+            this.btnCancelSale.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnCancelSale.Name = "btnCancelSale";
-            this.btnCancelSale.Size = new System.Drawing.Size(193, 47);
+            this.btnCancelSale.Size = new System.Drawing.Size(145, 38);
             this.btnCancelSale.TabIndex = 2;
             this.btnCancelSale.Text = "Cancel Sale";
             this.btnCancelSale.UseVisualStyleBackColor = false;
@@ -567,10 +580,9 @@
             // 
             // PointOfSale
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
-            this.ClientSize = new System.Drawing.Size(1707, 886);
+            this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.btnProcessPayment);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
@@ -585,7 +597,7 @@
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panelTop);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.MaximizeBox = false;
             this.Name = "PointOfSale";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -627,6 +639,8 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblSalesItems;
         private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnUpdateCart;
+        private System.Windows.Forms.Button btnRemoveCart;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dgvSalesItem;

@@ -19,7 +19,13 @@ namespace UI
         public PointOfSale()
         {
             InitializeComponent();
+
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(1296, 759);
+            Size = new Size(1296, 759);
+
             StyleGridHeaders();
+
 
             dgvProducts.AllowUserToAddRows = false;
             dgvProducts.ReadOnly = true;
@@ -34,23 +40,6 @@ namespace UI
             dgvSalesItem.MultiSelect = false;
             dgvSalesItem.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSalesItem.RowHeadersVisible = false;
-
-            dgvSalesItem.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "UpdateCart",
-                HeaderText = "UPDATE",
-                Text = "Update",
-                UseColumnTextForButtonValue = true,
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-            });
-            dgvSalesItem.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "RemoveCart",
-                HeaderText = "REMOVE",
-                Text = "Remove",
-                UseColumnTextForButtonValue = true,
-                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
-            });
 
             udQuantity.Minimum = 1;
             udQuantity.Maximum = 1000000;
@@ -68,7 +57,8 @@ namespace UI
             btnNewSale.Click += (s, e) => NewSale();
             btnProcessPayment.Click += ProcessPayment;
             txtDiscount.TextChanged += (s, e) => RefreshTotals();
-            dgvSalesItem.CellContentClick += EditCart;
+            btnUpdateCart.Click += UpdateCartItem;
+            btnRemoveCart.Click += RemoveCartItem;
 
             Shown += (s, e) =>
             {
@@ -142,29 +132,23 @@ namespace UI
             catch (Exception ex) { ShowError(ex); }
         }
 
-        private void EditCart(object sender, DataGridViewCellEventArgs e)
+        // Returns the cart item that is currently highlighted
+        private SaleLine GetSelectedLine()
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            int? id = dgvSalesItem.Rows[e.RowIndex].Tag as int?;
-            if (!id.HasValue) return;
-            SaleLine line = cart.FirstOrDefault(x => x.ProductId == id.Value);
+            int? id = dgvSalesItem.CurrentRow?.Tag as int?;
+            SaleLine line = id.HasValue ? cart.FirstOrDefault(x => x.ProductId == id.Value) : null;
+
+            if (line == null)
+                MessageBox.Show("Select an item in the cart first.", "No Item Selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            return line;
+        }
+
+        private void UpdateCartItem(object sender, EventArgs e)
+        {
+            SaleLine line = GetSelectedLine();
             if (line == null) return;
-
-            string name = dgvSalesItem.Columns[e.ColumnIndex].Name;
-            if (name == "RemoveCart")
-            {
-                DialogResult confirm = MessageBox.Show(
-                    "Do you really want to remove \"" + line.ProductName + "\" from the cart?",
-                    "Remove Item",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-                if (confirm != DialogResult.Yes) return;
-
-                cart.Remove(line);
-                RefreshCart();
-                return;
-            }
-            if (name != "UpdateCart") return;
 
             try
             {
@@ -180,14 +164,33 @@ namespace UI
             catch (Exception ex) { ShowError(ex); }
         }
 
+        private void RemoveCartItem(object sender, EventArgs e)
+        {
+            SaleLine line = GetSelectedLine();
+            if (line == null) return;
+
+            DialogResult confirm = MessageBox.Show(
+                "Do you really want to remove \"" + line.ProductName + "\" from the cart?",
+                "Remove Item",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+            if (confirm != DialogResult.Yes) return;
+
+            cart.Remove(line);
+            RefreshCart();
+        }
+
         private void RefreshCart()
         {
+            int? selectedId = dgvSalesItem.CurrentRow?.Tag as int?;
             dgvSalesItem.Rows.Clear();
             foreach (SaleLine line in cart)
             {
                 int row = dgvSalesItem.Rows.Add(line.ProductName, line.Quantity,
-                    Peso(line.UnitPrice), Peso(line.LineTotal), "Update", "Remove");
+                    Peso(line.UnitPrice), Peso(line.LineTotal));
                 dgvSalesItem.Rows[row].Tag = line.ProductId;
+                // keep the same item selected after refreshing
+                if (selectedId == line.ProductId) dgvSalesItem.CurrentCell = dgvSalesItem.Rows[row].Cells[0];
             }
             RefreshTotals();
         }

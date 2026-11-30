@@ -1,7 +1,8 @@
+using BusinessLogic.Repository;
 using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using BusinessLogic.Repository;
 
 namespace UI
 {
@@ -13,6 +14,11 @@ namespace UI
         public InventoryManagement()
         {
             InitializeComponent();
+
+            AutoScaleMode = AutoScaleMode.None;
+            ClientSize = new Size(1296, 759);
+            Size = new Size(1296, 759);
+
             btnView.Click += btnView_Click;
             btnEdit.Click += btnEdit_Click;
             btnRemove.Click += btnRemove_Click;
