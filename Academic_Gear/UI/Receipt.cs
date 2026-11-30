@@ -108,7 +108,6 @@ namespace UI
                 lblCashierName.Text = sale.Cashier;
                 lblPayMethod.Text = sale.PaymentMethod;
                 lblNumTotalAmount.Text = Peso(sale.Total);
-                lblNumDiscount.Text = Peso(sale.Discount);
                 lblNumCash.Text = Peso(sale.Received);
                 lblNumChange.Text = Peso(sale.Change);
                 dgvReceipt.Rows.Clear();
@@ -242,13 +241,6 @@ namespace UI
                 // Subtotal
                 g.DrawString("Subtotal:", normalFont, Brushes.Black, x, y);
                 g.DrawString(Peso(sale.Subtotal),
-                    normalFont, Brushes.Black,
-                    new RectangleF(x, y, width, lineHeight), rightAlign);
-                y += lineHeight;
-
-                // Discount
-                g.DrawString("Discount:", normalFont, Brushes.Black, x, y);
-                g.DrawString(Peso(sale.Discount),
                     normalFont, Brushes.Black,
                     new RectangleF(x, y, width, lineHeight), rightAlign);
                 y += 28;
