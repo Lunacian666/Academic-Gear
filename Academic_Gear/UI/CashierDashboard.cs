@@ -20,7 +20,6 @@ namespace UI
             StyleGridHeaders();
 
             FormClosed += CashierDashboard_FormClosed;
-            btnProduct.Click += (s, e) => OpenChild(new StockAvailability());
             btnReceipt.Click += (s, e) => OpenChild(new SearchReceipt());
             btnSalesHistory.Click += (s, e) => OpenChild(new SalesHistory());
             btnManageAccount.Click += (s, e) => OpenChild(new ManageAccountCashier());

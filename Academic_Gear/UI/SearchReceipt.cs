@@ -1,7 +1,8 @@
-﻿using System;
+﻿using BusinessLogic.Repository;
+using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
-using BusinessLogic.Repository;
 
 namespace UI
 {
@@ -19,16 +20,15 @@ namespace UI
             dgSearchReceipt.MultiSelect = false;
             dgSearchReceipt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgSearchReceipt.EnableHeadersVisualStyles = false;
-            dgSearchReceipt.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(147, 196, 236);
-            dgSearchReceipt.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.Black;
-            dgSearchReceipt.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            dgSearchReceipt.ReadOnly = true;
-            dgSearchReceipt.AllowUserToAddRows = false;
-            dgSearchReceipt.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgSearchReceipt.MultiSelect = false;
-            dgSearchReceipt.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            clmView.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            clmView.Width = 75;
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(147, 196, 236);
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            dgSearchReceipt.ColumnHeadersDefaultCellStyle.Font = new Font("Microsoft Sans Serif", 8.5F, FontStyle.Bold);
+            dgSearchReceipt.DefaultCellStyle.Font = new Font("Microsoft Sans Serif", 9F);
+
+            if (dgSearchReceipt.Columns.Contains("clmView"))
+                dgSearchReceipt.Columns["clmView"].Visible = false;
+            if (dgSearchReceipt.Columns.Contains("clmDelete"))
+                dgSearchReceipt.Columns["clmDelete"].Visible = false;
 
             cmbPayment.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPayment.Items.Clear();
@@ -46,11 +46,9 @@ namespace UI
             };
             cmbPayment.SelectedIndexChanged += (s, e) => LoadReceipts();
             dtReceipt.ValueChanged += (s, e) => LoadReceipts();
-            dgSearchReceipt.CellContentClick += ReceiptClicked;
             dgSearchReceipt.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) OpenReceipt(e.RowIndex); };
             Shown += (s, e) => LoadReceipts();
         }
-
 
         private void LoadReceipts()
         {
@@ -61,6 +59,7 @@ namespace UI
                 DateTime? date = dtReceipt.Checked ? (DateTime?)dtReceipt.Value.Date : null;
                 DataTable table = sales.SearchReceipts(search, method, date);
                 dgSearchReceipt.Rows.Clear();
+
                 foreach (DataRow record in table.Rows)
                 {
                     bool cancelled = Convert.ToString(record["Status"]) == "Cancelled";
@@ -69,27 +68,50 @@ namespace UI
                         Convert.ToDateTime(record["SaleDate"]).ToString("yyyy-MM-dd HH:mm"),
                         Convert.ToString(record["CashierUsername"]),
                         "₱" + Convert.ToDecimal(record["TotalAmount"]).ToString("N2"),
-                        Convert.ToString(record["PaymentMethod"]),
-                        cancelled ? "Cancelled" : "View",
-                        cancelled ? "Cancelled" : "Cancel Sale");
+                        Convert.ToString(record["PaymentMethod"]));
+
                     dgSearchReceipt.Rows[row].Tag = Convert.ToInt32(record["Id"]);
-                    if (cancelled) dgSearchReceipt.Rows[row].DefaultCellStyle.ForeColor = System.Drawing.Color.Gray;
+                    if (cancelled)
+                        dgSearchReceipt.Rows[row].DefaultCellStyle.ForeColor = Color.Gray;
                 }
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Receipt Search Error"); }
         }
 
-        private void ReceiptClicked(object sender, DataGridViewCellEventArgs e)
+        private int GetSelectedReceiptId()
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
-            string action = dgSearchReceipt.Columns[e.ColumnIndex].Name;
-            if (action == "clmView") OpenReceipt(e.RowIndex);
-            else if (action == "clmDelete") CancelReceipt(e.RowIndex);
+            if (dgSearchReceipt.CurrentRow == null || dgSearchReceipt.CurrentRow.Index < 0)
+            {
+                MessageBox.Show("Please select a receipt row first.", "No Selection",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return -1;
+            }
+
+            return Convert.ToInt32(dgSearchReceipt.CurrentRow.Tag);
+        }
+
+        // Wire your top "View" button's Click event to this method
+        private void btnView_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedReceiptId();
+            if (id > 0) OpenReceiptById(id);
+        }
+
+        // Optional: wire a top "Cancel Sale" button's Click event to this method
+        private void btnCancelSale_Click(object sender, EventArgs e)
+        {
+            int id = GetSelectedReceiptId();
+            if (id > 0) CancelReceiptById(id);
         }
 
         private void OpenReceipt(int row)
         {
             int id = Convert.ToInt32(dgSearchReceipt.Rows[row].Tag);
+            OpenReceiptById(id);
+        }
+
+        private void OpenReceiptById(int id)
+        {
             try
             {
                 if (sales.GetSale(id) == null)
@@ -102,10 +124,9 @@ namespace UI
             catch (Exception ex) { MessageBox.Show(ex.Message, "Receipt Error"); }
         }
 
-        private void CancelReceipt(int row)
+        private void CancelReceiptById(int id)
         {
             if (Session.Role != "Admin") { MessageBox.Show("Only Admin can cancel completed sales."); return; }
-            int id = Convert.ToInt32(dgSearchReceipt.Rows[row].Tag);
             if (MessageBox.Show("Cancel sale #" + id + " and restore its stock? This will preserve its history.",
                 "Cancel Sale", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
             try
