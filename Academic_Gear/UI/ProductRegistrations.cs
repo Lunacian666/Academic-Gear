@@ -5,16 +5,16 @@ using BusinessLogic.Repository;
 
 namespace UI
 {
-    public partial class ProductRegistrations : Form
+    public partial class AddProduct : Form
     {
         private readonly ProductRepo products = new ProductRepo();
         private readonly int editingId;
         private bool loading;
         private readonly string[] units = { "Piece (pc)", "Pack", "Ream", "Box", "Set", "Pad", "Roll", "Bottle", "Tube", "Sheet", "Bundle", "Pair" };
 
-        public ProductRegistrations() : this(0) { }
+        public AddProduct() : this(0) { }
 
-        public ProductRegistrations(int productId)
+        public AddProduct(int productId)
         {
             editingId = productId;
             InitializeComponent();
