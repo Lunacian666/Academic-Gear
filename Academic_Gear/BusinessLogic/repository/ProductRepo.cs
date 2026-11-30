@@ -14,8 +14,10 @@ namespace BusinessLogic.Repository
         public int CategoryId { get; set; }
         public string CategoryName { get; set; }
         public int SupplierId { get; set; }
+        public string SupplierName { get; set; }
         public string UnitOfMeasure { get; set; }
         public decimal Price { get; set; }
+        public decimal Cost { get; set; }
         public int Quantity { get; set; }
     }
 
@@ -42,6 +44,22 @@ namespace BusinessLogic.Repository
                 }
             }
             return categories;
+        }
+
+
+        public DataTable GetSuppliers()
+        {
+            DataTable suppliers = new DataTable();
+
+            using (SqlConnection con = LocalDatabase.CreateConnection())
+            using (SqlDataAdapter adapter = new SqlDataAdapter(
+                "SELECT Id, SupplierName FROM dbo.tblSuppliers ORDER BY SupplierName",
+                con))
+            {
+                adapter.Fill(suppliers);
+            }
+
+            return suppliers;
         }
 
         public List<ProductInfo> GetProducts(string search = "", int? categoryId = null)

@@ -24,7 +24,7 @@
             this.panelLeft = new System.Windows.Forms.Panel();
             this.btnSalesReport = new System.Windows.Forms.Button();
             this.btnInventoryReport = new System.Windows.Forms.Button();
-            this.lblProducts = new System.Windows.Forms.Button();
+            this.btnProducts = new System.Windows.Forms.Button();
             this.lblBrand = new System.Windows.Forms.Label();
             this.btnHome = new System.Windows.Forms.Button();
             this.lblInventory = new System.Windows.Forms.Button();
@@ -116,7 +116,7 @@
             this.panelLeft.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panelLeft.Controls.Add(this.btnSalesReport);
             this.panelLeft.Controls.Add(this.btnInventoryReport);
-            this.panelLeft.Controls.Add(this.lblProducts);
+            this.panelLeft.Controls.Add(this.btnProducts);
             this.panelLeft.Controls.Add(this.lblBrand);
             this.panelLeft.Controls.Add(this.btnHome);
             this.panelLeft.Controls.Add(this.lblInventory);
@@ -168,22 +168,23 @@
             this.btnInventoryReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnInventoryReport.UseVisualStyleBackColor = false;
             // 
-            // lblProducts
+            // btnProducts
             // 
-            this.lblProducts.BackColor = System.Drawing.Color.Gainsboro;
-            this.lblProducts.FlatAppearance.BorderSize = 0;
-            this.lblProducts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.lblProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
-            this.lblProducts.ForeColor = System.Drawing.Color.Black;
-            this.lblProducts.Location = new System.Drawing.Point(11, 186);
-            this.lblProducts.Margin = new System.Windows.Forms.Padding(4);
-            this.lblProducts.Name = "lblProducts";
-            this.lblProducts.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.lblProducts.Size = new System.Drawing.Size(261, 44);
-            this.lblProducts.TabIndex = 18;
-            this.lblProducts.Text = "Products";
-            this.lblProducts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblProducts.UseVisualStyleBackColor = false;
+            this.btnProducts.BackColor = System.Drawing.Color.Gainsboro;
+            this.btnProducts.FlatAppearance.BorderSize = 0;
+            this.btnProducts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProducts.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnProducts.ForeColor = System.Drawing.Color.Black;
+            this.btnProducts.Location = new System.Drawing.Point(11, 186);
+            this.btnProducts.Margin = new System.Windows.Forms.Padding(4);
+            this.btnProducts.Name = "btnProducts";
+            this.btnProducts.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
+            this.btnProducts.Size = new System.Drawing.Size(261, 44);
+            this.btnProducts.TabIndex = 18;
+            this.btnProducts.Text = "Products";
+            this.btnProducts.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnProducts.UseVisualStyleBackColor = false;
+            this.btnProducts.Click += new System.EventHandler(this.btnProducts_Click);
             // 
             // lblBrand
             // 
@@ -573,7 +574,7 @@
         private System.Windows.Forms.Button btnSalesHistory;
         private System.Windows.Forms.Button lblInventory;
         private System.Windows.Forms.Button btnReports;
-        private System.Windows.Forms.Button lblProducts;
+        private System.Windows.Forms.Button btnProducts;
         private System.Windows.Forms.Button btnInventoryReport;
         private System.Windows.Forms.Button btnSalesReport;
         private System.Windows.Forms.FlowLayoutPanel pnlReportSubmenu;

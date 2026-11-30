@@ -23,7 +23,7 @@
             this.cmbCategory = new System.Windows.Forms.ComboBox();
             this.txtQuantity = new System.Windows.Forms.TextBox();
             this.lblQuantity = new System.Windows.Forms.Label();
-            this.txtPrice = new System.Windows.Forms.TextBox();
+            this.txtCostPrice = new System.Windows.Forms.TextBox();
             this.lblPrice = new System.Windows.Forms.Label();
             this.lblCategory = new System.Windows.Forms.Label();
             this.txtProductName = new System.Windows.Forms.TextBox();
@@ -34,13 +34,13 @@
             this.cmbUnitPerMeasure = new System.Windows.Forms.ComboBox();
             this.panelTop = new System.Windows.Forms.Panel();
             this.lblAdministrator = new System.Windows.Forms.Label();
-            this.lblProduct = new System.Windows.Forms.Label();
+            this.lblAddProduct = new System.Windows.Forms.Label();
             this.lblAdminAcc = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.txtSellingPrice = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.cmbSupplier = new System.Windows.Forms.ComboBox();
             this.panelTop.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -112,16 +112,15 @@
             this.lblQuantity.TabIndex = 34;
             this.lblQuantity.Text = "QUANTITY *";
             // 
-            // txtPrice
+            // txtCostPrice
             // 
-            this.txtPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPrice.ForeColor = System.Drawing.Color.Black;
-            this.txtPrice.Location = new System.Drawing.Point(192, 522);
-            this.txtPrice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.txtPrice.Name = "txtPrice";
-            this.txtPrice.Size = new System.Drawing.Size(313, 27);
-            this.txtPrice.TabIndex = 33;
-            this.txtPrice.Text = "Enter cost";
+            this.txtCostPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCostPrice.ForeColor = System.Drawing.Color.Black;
+            this.txtCostPrice.Location = new System.Drawing.Point(192, 522);
+            this.txtCostPrice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtCostPrice.Name = "txtCostPrice";
+            this.txtCostPrice.Size = new System.Drawing.Size(313, 27);
+            this.txtCostPrice.TabIndex = 33;
             // 
             // lblPrice
             // 
@@ -212,7 +211,7 @@
             // 
             this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
             this.panelTop.Controls.Add(this.lblAdministrator);
-            this.panelTop.Controls.Add(this.lblProduct);
+            this.panelTop.Controls.Add(this.lblAddProduct);
             this.panelTop.Controls.Add(this.lblAdminAcc);
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Margin = new System.Windows.Forms.Padding(4);
@@ -233,17 +232,17 @@
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
             // 
-            // lblProduct
+            // lblAddProduct
             // 
-            this.lblProduct.AutoSize = true;
-            this.lblProduct.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
-            this.lblProduct.ForeColor = System.Drawing.Color.White;
-            this.lblProduct.Location = new System.Drawing.Point(32, 17);
-            this.lblProduct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblProduct.Name = "lblProduct";
-            this.lblProduct.Size = new System.Drawing.Size(179, 35);
-            this.lblProduct.TabIndex = 0;
-            this.lblProduct.Text = "Add Product";
+            this.lblAddProduct.AutoSize = true;
+            this.lblAddProduct.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
+            this.lblAddProduct.ForeColor = System.Drawing.Color.White;
+            this.lblAddProduct.Location = new System.Drawing.Point(32, 17);
+            this.lblAddProduct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAddProduct.Name = "lblAddProduct";
+            this.lblAddProduct.Size = new System.Drawing.Size(179, 35);
+            this.lblAddProduct.TabIndex = 0;
+            this.lblAddProduct.Text = "Add Product";
             // 
             // lblAdminAcc
             // 
@@ -270,6 +269,7 @@
             this.btnBack.TabIndex = 46;
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click_1);
             // 
             // label2
             // 
@@ -281,16 +281,15 @@
             this.label2.TabIndex = 47;
             this.label2.Text = "SUPPLIER *";
             // 
-            // textBox2
+            // txtSellingPrice
             // 
-            this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox2.ForeColor = System.Drawing.Color.Black;
-            this.textBox2.Location = new System.Drawing.Point(802, 522);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(313, 27);
-            this.textBox2.TabIndex = 50;
-            this.textBox2.Text = "Enter selling price";
+            this.txtSellingPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSellingPrice.ForeColor = System.Drawing.Color.Black;
+            this.txtSellingPrice.Location = new System.Drawing.Point(802, 522);
+            this.txtSellingPrice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtSellingPrice.Name = "txtSellingPrice";
+            this.txtSellingPrice.Size = new System.Drawing.Size(313, 27);
+            this.txtSellingPrice.TabIndex = 50;
             // 
             // label3
             // 
@@ -302,26 +301,26 @@
             this.label3.TabIndex = 49;
             this.label3.Text = "Selling Price *";
             // 
-            // comboBox1
+            // cmbSupplier
             // 
-            this.comboBox1.AccessibleDescription = "";
-            this.comboBox1.AccessibleName = "";
-            this.comboBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(796, 296);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(4);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(317, 28);
-            this.comboBox1.TabIndex = 51;
-            this.comboBox1.Text = "Select Supplier";
+            this.cmbSupplier.AccessibleDescription = "";
+            this.cmbSupplier.AccessibleName = "";
+            this.cmbSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbSupplier.FormattingEnabled = true;
+            this.cmbSupplier.Location = new System.Drawing.Point(796, 296);
+            this.cmbSupplier.Margin = new System.Windows.Forms.Padding(4);
+            this.cmbSupplier.Name = "cmbSupplier";
+            this.cmbSupplier.Size = new System.Drawing.Size(317, 28);
+            this.cmbSupplier.TabIndex = 51;
+            this.cmbSupplier.Text = "Select Supplier";
             // 
             // AddProduct
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1262, 673);
-            this.Controls.Add(this.comboBox1);
-            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.cmbSupplier);
+            this.Controls.Add(this.txtSellingPrice);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.btnBack);
@@ -334,7 +333,7 @@
             this.Controls.Add(this.cmbCategory);
             this.Controls.Add(this.txtQuantity);
             this.Controls.Add(this.lblQuantity);
-            this.Controls.Add(this.txtPrice);
+            this.Controls.Add(this.txtCostPrice);
             this.Controls.Add(this.lblPrice);
             this.Controls.Add(this.lblCategory);
             this.Controls.Add(this.txtProductName);
@@ -358,7 +357,7 @@
         private System.Windows.Forms.ComboBox cmbCategory;
         private System.Windows.Forms.TextBox txtQuantity;
         private System.Windows.Forms.Label lblQuantity;
-        private System.Windows.Forms.TextBox txtPrice;
+        private System.Windows.Forms.TextBox txtCostPrice;
         private System.Windows.Forms.Label lblPrice;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.TextBox txtProductName;
@@ -369,12 +368,12 @@
         private System.Windows.Forms.ComboBox cmbUnitPerMeasure;
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblAdministrator;
-        private System.Windows.Forms.Label lblProduct;
+        private System.Windows.Forms.Label lblAddProduct;
         private System.Windows.Forms.Label lblAdminAcc;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txtSellingPrice;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.ComboBox cmbSupplier;
     }
 }
