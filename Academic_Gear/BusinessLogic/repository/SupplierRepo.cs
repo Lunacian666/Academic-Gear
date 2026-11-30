@@ -40,22 +40,23 @@ ELSE UPDATE dbo.tblSuppliers SET SupplierName=@name, ContactPerson=@person, Cont
 
         public void Delete(int id)
         {
-            using (var con = LocalDatabase.CreateConnection())
-            using (var cmd = new SqlCommand(@"IF EXISTS (SELECT 1 FROM dbo.tblSuppliers WHERE Id=@id AND SupplierName=N'Default Supplier')
-THROW 50004, 'Default Supplier cannot be deleted.', 1;
-DELETE FROM dbo.tblSuppliers WHERE Id=@id", con))
             {
-                cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
-                con.Open();
-                try
+                using (var con = LocalDatabase.CreateConnection())
+                using (var cmd = new SqlCommand("DELETE FROM dbo.tblSuppliers WHERE Id=@id", con))
                 {
-                    if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("Supplier not found.");
-                }
-                catch (SqlException ex)
-                {
-                    if (ex.Number == 547)
-                        throw new InvalidOperationException("This supplier is used by products and cannot be deleted.", ex);
-                    throw;
+                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
+                    con.Open();
+                    try
+                    {
+                        if (cmd.ExecuteNonQuery() != 1)
+                            throw new InvalidOperationException("Supplier not found.");
+                    }
+                    catch (SqlException ex)
+                    {
+                        if (ex.Number == 547)
+                            throw new InvalidOperationException("This supplier is used by products and cannot be deleted.", ex);
+                        throw;
+                    }
                 }
             }
         }

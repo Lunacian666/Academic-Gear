@@ -112,9 +112,20 @@ BEGIN
         CategoryId INT NOT NULL REFERENCES dbo.tblCategories(Id),
         SupplierId INT NOT NULL REFERENCES dbo.tblSuppliers(Id),
         Price DECIMAL(18,2) NOT NULL CHECK (Price >= 0),
+        Cost DECIMAL(18,2) NOT NULL DEFAULT (0) CHECK (Cost >= 0),
         Quantity INT NOT NULL DEFAULT (0) CHECK (Quantity >= 0),
         UnitOfMeasure NVARCHAR(20) NOT NULL DEFAULT (N'Piece')
     );
+END;
+
+IF OBJECT_ID(N'dbo.tblProducts', N'U') IS NOT NULL
+   AND COL_LENGTH(N'dbo.tblProducts', N'Cost') IS NULL
+BEGIN
+    ALTER TABLE dbo.tblProducts
+        ADD Cost DECIMAL(18,2) NOT NULL
+            CONSTRAINT DF_AcademicGear_Cost DEFAULT (0) WITH VALUES;
+    ALTER TABLE dbo.tblProducts
+        ADD CONSTRAINT CK_AcademicGear_Cost CHECK (Cost >= 0);
 END;
 
 IF OBJECT_ID(N'dbo.tblProducts', N'U') IS NOT NULL
@@ -198,6 +209,7 @@ IF COL_LENGTH(N'dbo.tblLogin', N'Username') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'CategoryId') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'SupplierId') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'Price') IS NULL
+ OR COL_LENGTH(N'dbo.tblProducts', N'Cost') IS NULL
  OR COL_LENGTH(N'dbo.tblProducts', N'Quantity') IS NULL
  OR COL_LENGTH(N'dbo.tblSales', N'TotalAmount') IS NULL
  OR COL_LENGTH(N'dbo.tblSaleItems', N'UnitPrice') IS NULL

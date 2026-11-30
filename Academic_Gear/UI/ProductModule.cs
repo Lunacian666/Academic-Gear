@@ -13,6 +13,10 @@ namespace UI
 {
     public partial class ProductModule : Form
     {
+        private const string SearchPlaceholder = "Search by product name...";
+        private List<ProductInfo> _allProducts = new List<ProductInfo>();
+        private bool _searchInitialized = false;
+
         public ProductModule()
         {
             InitializeComponent();
@@ -26,38 +30,58 @@ namespace UI
             dgvProducts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             LoadProducts();
+            SetupSearchBox();
         }
 
-
-
-        private void btnAddStock_Click(object sender, EventArgs e)
+        private void SetupSearchBox()
         {
-            if (dgvProducts.CurrentRow == null || dgvProducts.CurrentRow.IsNewRow)
-            {
-                MessageBox.Show(
-                    "Please select a product first.",
-                    "No Product Selected",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (_searchInitialized)
                 return;
-            }
 
-            ProductInfo selectedProduct = dgvProducts.CurrentRow.DataBoundItem as ProductInfo;
+            _searchInitialized = true;
+            txtSearchProduct.Text = SearchPlaceholder;
+            txtSearchProduct.ForeColor = Color.Gray;
 
-            using (AddStock addStockForm = new AddStock(selectedProduct))
+            txtSearchProduct.Enter += (s, e) =>
             {
-                if (addStockForm.ShowDialog(this) == DialogResult.OK)
+                if (txtSearchProduct.Text == SearchPlaceholder)
                 {
-                    LoadProducts();
+                    txtSearchProduct.Text = string.Empty;
+                    txtSearchProduct.ForeColor = Color.Black;
                 }
+            };
+
+            txtSearchProduct.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(txtSearchProduct.Text))
+                {
+                    txtSearchProduct.Text = SearchPlaceholder;
+                    txtSearchProduct.ForeColor = Color.Gray;
+                }
+            };
+
+            txtSearchProduct.TextChanged += (s, e) => ApplyProductFilter();
+        }
+
+        private void ApplyProductFilter()
+        {
+            string query = txtSearchProduct.Text.Trim();
+            if (string.IsNullOrEmpty(query) || query == SearchPlaceholder)
+            {
+                BindProducts(_allProducts);
+            }
+            else
+            {
+                var filtered = _allProducts
+                    .Where(p => !string.IsNullOrEmpty(p.ProductName) &&
+                                p.ProductName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .ToList();
+                BindProducts(filtered);
             }
         }
 
-
-        private void LoadProducts()
+        private void BindProducts(List<ProductInfo> products)
         {
-            ProductRepo repository = new ProductRepo();
-            var products = repository.GetProducts();
-
             dgvProducts.DataSource = null;
             dgvProducts.AutoGenerateColumns = false;
 
@@ -67,8 +91,7 @@ namespace UI
             dgvProducts.Columns[3].DataPropertyName = "CategoryName";
             dgvProducts.Columns[4].DataPropertyName = "Quantity";
             dgvProducts.Columns[5].DataPropertyName = "UnitOfMeasure";
-            dgvProducts.Columns[6].DataPropertyName = "Cost";
-            dgvProducts.Columns[7].DataPropertyName = "Price";
+            dgvProducts.Columns[6].DataPropertyName = "Price";
 
             dgvProducts.DataSource = products;
 
@@ -100,6 +123,34 @@ namespace UI
             dgvProducts.Refresh();
         }
 
+        private void btnAddStock_Click(object sender, EventArgs e)
+        {
+            if (dgvProducts.CurrentRow == null || dgvProducts.CurrentRow.IsNewRow)
+            {
+                MessageBox.Show(
+                    "Please select a product first.",
+                    "No Product Selected",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ProductInfo selectedProduct = dgvProducts.CurrentRow.DataBoundItem as ProductInfo;
+
+            using (AddStock addStockForm = new AddStock(selectedProduct))
+            {
+                if (addStockForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    LoadProducts();
+                }
+            }
+        }
+
+        private void LoadProducts()
+        {
+            ProductRepo repository = new ProductRepo();
+            _allProducts = repository.GetProducts() ?? new List<ProductInfo>();
+            ApplyProductFilter();
+        }
 
         private void dgvProducts_CellContentClick(
             object sender, DataGridViewCellEventArgs e)

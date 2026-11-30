@@ -25,7 +25,6 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.btnHome = new System.Windows.Forms.Button();
             this.btnPOS = new System.Windows.Forms.Button();
-            this.btnSalesHistory = new System.Windows.Forms.Button();
             this.btnReceipt = new System.Windows.Forms.Button();
             this.btnManageAccount = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -105,7 +104,6 @@
             this.panelLeft.Controls.Add(this.lblBrand);
             this.panelLeft.Controls.Add(this.btnHome);
             this.panelLeft.Controls.Add(this.btnPOS);
-            this.panelLeft.Controls.Add(this.btnSalesHistory);
             this.panelLeft.Controls.Add(this.btnReceipt);
             this.panelLeft.Controls.Add(this.btnManageAccount);
             this.panelLeft.Controls.Add(this.label2);
@@ -159,22 +157,6 @@
             this.btnPOS.UseVisualStyleBackColor = false;
             this.btnPOS.Click += new System.EventHandler(this.btnPOS_Click);
             // 
-            // btnSalesHistory
-            // 
-            this.btnSalesHistory.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnSalesHistory.FlatAppearance.BorderSize = 0;
-            this.btnSalesHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSalesHistory.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.btnSalesHistory.ForeColor = System.Drawing.Color.Black;
-            this.btnSalesHistory.Location = new System.Drawing.Point(10, 138);
-            this.btnSalesHistory.Name = "btnSalesHistory";
-            this.btnSalesHistory.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnSalesHistory.Size = new System.Drawing.Size(195, 38);
-            this.btnSalesHistory.TabIndex = 4;
-            this.btnSalesHistory.Text = "Sales History";
-            this.btnSalesHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSalesHistory.UseVisualStyleBackColor = false;
-            // 
             // btnReceipt
             // 
             this.btnReceipt.BackColor = System.Drawing.Color.Gainsboro;
@@ -182,7 +164,7 @@
             this.btnReceipt.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReceipt.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnReceipt.ForeColor = System.Drawing.Color.Black;
-            this.btnReceipt.Location = new System.Drawing.Point(10, 182);
+            this.btnReceipt.Location = new System.Drawing.Point(12, 138);
             this.btnReceipt.Name = "btnReceipt";
             this.btnReceipt.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnReceipt.Size = new System.Drawing.Size(195, 38);
@@ -198,7 +180,7 @@
             this.btnManageAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageAccount.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnManageAccount.ForeColor = System.Drawing.Color.Black;
-            this.btnManageAccount.Location = new System.Drawing.Point(10, 226);
+            this.btnManageAccount.Location = new System.Drawing.Point(10, 182);
             this.btnManageAccount.Name = "btnManageAccount";
             this.btnManageAccount.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnManageAccount.Size = new System.Drawing.Size(195, 38);
@@ -427,7 +409,6 @@
         private System.Windows.Forms.Label lblBrand;
         private System.Windows.Forms.Button btnHome;
         private System.Windows.Forms.Button btnPOS;
-        private System.Windows.Forms.Button btnSalesHistory;
         private System.Windows.Forms.Button btnReceipt;
         private System.Windows.Forms.Button btnManageAccount;
         private System.Windows.Forms.Label label2;

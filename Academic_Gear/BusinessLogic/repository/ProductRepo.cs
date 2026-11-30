@@ -46,7 +46,6 @@ namespace BusinessLogic.Repository
             return categories;
         }
 
-
         public DataTable GetSuppliers()
         {
             DataTable suppliers = new DataTable();
@@ -67,9 +66,11 @@ namespace BusinessLogic.Repository
             var products = new List<ProductInfo>();
             const string query = @"
 SELECT p.Id, p.ProductCode, p.ProductName, p.CategoryId,
-       c.CategoryName, p.SupplierId, p.Price, p.Quantity, p.UnitOfMeasure
+       c.CategoryName, p.SupplierId, COALESCE(s.SupplierName, N'') AS SupplierName,
+       p.Price, p.Quantity, p.UnitOfMeasure
 FROM dbo.tblProducts p
 JOIN dbo.tblCategories c ON p.CategoryId = c.Id
+LEFT JOIN dbo.tblSuppliers s ON p.SupplierId = s.Id
 WHERE (@search = N'' OR p.ProductName LIKE N'%' + @search + N'%' OR p.ProductCode LIKE N'%' + @search + N'%')
   AND (@categoryId IS NULL OR p.CategoryId = @categoryId)
 ORDER BY p.ProductName, p.Id;";
@@ -93,9 +94,11 @@ ORDER BY p.ProductName, p.Id;";
         {
             const string query = @"
 SELECT p.Id, p.ProductCode, p.ProductName, p.CategoryId,
-       c.CategoryName, p.SupplierId, p.Price, p.Quantity, p.UnitOfMeasure
+       c.CategoryName, p.SupplierId, COALESCE(s.SupplierName, N'') AS SupplierName,
+       p.Price, p.Quantity, p.UnitOfMeasure
 FROM dbo.tblProducts p
 JOIN dbo.tblCategories c ON p.CategoryId = c.Id
+LEFT JOIN dbo.tblSuppliers s ON p.SupplierId = s.Id
 WHERE p.Id = @id;";
             using (var con = LocalDatabase.CreateConnection())
             using (var cmd = new SqlCommand(query, con))
@@ -117,9 +120,10 @@ WHERE p.Id = @id;";
                 CategoryId = r.GetInt32(3),
                 CategoryName = r.GetString(4),
                 SupplierId = r.GetInt32(5),
-                Price = r.GetDecimal(6),
-                Quantity = r.GetInt32(7),
-                UnitOfMeasure = r.GetString(8)
+                SupplierName = r.IsDBNull(6) ? string.Empty : r.GetString(6),
+                Price = r.GetDecimal(7),
+                Quantity = r.GetInt32(8),
+                UnitOfMeasure = r.GetString(9)
             };
         }
 
@@ -128,22 +132,11 @@ WHERE p.Id = @id;";
             if (product == null) throw new ArgumentNullException("product");
             if (string.IsNullOrWhiteSpace(product.ProductCode) || product.ProductCode.Length > 50 ||
                 string.IsNullOrWhiteSpace(product.ProductName) || product.ProductName.Length > 100 ||
-                product.CategoryId <= 0 || product.Price < 0 || product.Quantity < 0 ||
+                product.CategoryId <= 0 || product.SupplierId <= 0 || product.Price < 0 || product.Quantity < 0 ||
                 string.IsNullOrWhiteSpace(product.UnitOfMeasure) || product.UnitOfMeasure.Length > 20)
-                throw new ArgumentException("Enter valid product details, including a category and unit.");
+                throw new ArgumentException("Enter valid product details, including category, supplier, and unit.");
 
-            using (var con = LocalDatabase.CreateConnection())
-            {
-                con.Open();
-                using (var supplierCmd = new SqlCommand(
-                    "SELECT TOP 1 Id FROM dbo.tblSuppliers WHERE SupplierName=N'Default Supplier' ORDER BY Id", con))
-                {
-                    object supplier = supplierCmd.ExecuteScalar();
-                    if (supplier == null) throw new InvalidOperationException("Default Supplier missing. Restart the application.");
-                    product.SupplierId = Convert.ToInt32(supplier);
-                }
-
-                const string sql = @"
+            const string sql = @"
 IF @id = 0
 BEGIN
  INSERT INTO dbo.tblProducts
@@ -153,24 +146,26 @@ END
 ELSE
 BEGIN
  UPDATE dbo.tblProducts SET
-    ProductCode=@code, ProductName=@name, CategoryId=@category,
+    ProductCode=@code, ProductName=@name, CategoryId=@category, SupplierId=@supplier,
     Price=@price, Quantity=@quantity, UnitOfMeasure=@unit
  WHERE Id = @id;
  IF @@ROWCOUNT = 0 THROW 50002, 'Product no longer exists.', 1;
 END;";
-                using (var cmd = new SqlCommand(sql, con))
-                {
-                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = product.Id;
-                    cmd.Parameters.Add("@code", SqlDbType.NVarChar, 50).Value = product.ProductCode.Trim();
-                    cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = product.ProductName.Trim();
-                    cmd.Parameters.Add("@category", SqlDbType.Int).Value = product.CategoryId;
-                    cmd.Parameters.Add("@supplier", SqlDbType.Int).Value = product.SupplierId;
-                    var price = cmd.Parameters.Add("@price", SqlDbType.Decimal);
-                    price.Precision = 18; price.Scale = 2; price.Value = product.Price;
-                    cmd.Parameters.Add("@quantity", SqlDbType.Int).Value = product.Quantity;
-                    cmd.Parameters.Add("@unit", SqlDbType.NVarChar, 20).Value = product.UnitOfMeasure.Trim();
-                    cmd.ExecuteNonQuery();
-                }
+
+            using (var con = LocalDatabase.CreateConnection())
+            using (var cmd = new SqlCommand(sql, con))
+            {
+                cmd.Parameters.Add("@id", SqlDbType.Int).Value = product.Id;
+                cmd.Parameters.Add("@code", SqlDbType.NVarChar, 50).Value = product.ProductCode.Trim();
+                cmd.Parameters.Add("@name", SqlDbType.NVarChar, 100).Value = product.ProductName.Trim();
+                cmd.Parameters.Add("@category", SqlDbType.Int).Value = product.CategoryId;
+                cmd.Parameters.Add("@supplier", SqlDbType.Int).Value = product.SupplierId;
+                var price = cmd.Parameters.Add("@price", SqlDbType.Decimal);
+                price.Precision = 18; price.Scale = 2; price.Value = product.Price;
+                cmd.Parameters.Add("@quantity", SqlDbType.Int).Value = product.Quantity;
+                cmd.Parameters.Add("@unit", SqlDbType.NVarChar, 20).Value = product.UnitOfMeasure.Trim();
+                con.Open();
+                cmd.ExecuteNonQuery();
             }
         }
 
