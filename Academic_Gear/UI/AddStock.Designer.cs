@@ -32,7 +32,7 @@
             this.lblCurrentStock = new System.Windows.Forms.Label();
             this.panelTop = new System.Windows.Forms.Panel();
             this.lblAdministrator = new System.Windows.Forms.Label();
-            this.lblProduct = new System.Windows.Forms.Label();
+            this.lblAddStock = new System.Windows.Forms.Label();
             this.lblAdminAcc = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.lblSupplier = new System.Windows.Forms.Label();
@@ -44,8 +44,8 @@
             this.panel6 = new System.Windows.Forms.Panel();
             this.label10 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.btnBack = new System.Windows.Forms.Button();
             this.lblNewTotalStock = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numAdditionalQuantity)).BeginInit();
             this.panelTop.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -213,7 +213,7 @@
             // 
             this.panelTop.BackColor = System.Drawing.Color.DarkBlue;
             this.panelTop.Controls.Add(this.lblAdministrator);
-            this.panelTop.Controls.Add(this.lblProduct);
+            this.panelTop.Controls.Add(this.lblAddStock);
             this.panelTop.Controls.Add(this.lblAdminAcc);
             this.panelTop.Location = new System.Drawing.Point(0, 0);
             this.panelTop.Margin = new System.Windows.Forms.Padding(4);
@@ -234,17 +234,17 @@
             this.lblAdministrator.TabIndex = 3;
             this.lblAdministrator.Text = "ADMINISTRATOR";
             // 
-            // lblProduct
+            // lblAddStock
             // 
-            this.lblProduct.AutoSize = true;
-            this.lblProduct.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
-            this.lblProduct.ForeColor = System.Drawing.Color.White;
-            this.lblProduct.Location = new System.Drawing.Point(32, 17);
-            this.lblProduct.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblProduct.Name = "lblProduct";
-            this.lblProduct.Size = new System.Drawing.Size(116, 35);
-            this.lblProduct.TabIndex = 0;
-            this.lblProduct.Text = "Product";
+            this.lblAddStock.AutoSize = true;
+            this.lblAddStock.Font = new System.Drawing.Font("Times New Roman", 18F, System.Drawing.FontStyle.Bold);
+            this.lblAddStock.ForeColor = System.Drawing.Color.White;
+            this.lblAddStock.Location = new System.Drawing.Point(31, 15);
+            this.lblAddStock.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblAddStock.Name = "lblAddStock";
+            this.lblAddStock.Size = new System.Drawing.Size(148, 35);
+            this.lblAddStock.TabIndex = 0;
+            this.lblAddStock.Text = "Add Stock";
             // 
             // lblAdminAcc
             // 
@@ -361,6 +361,17 @@
             this.panel4.Size = new System.Drawing.Size(374, 100);
             this.panel4.TabIndex = 22;
             // 
+            // lblNewTotalStock
+            // 
+            this.lblNewTotalStock.AutoSize = true;
+            this.lblNewTotalStock.BackColor = System.Drawing.Color.White;
+            this.lblNewTotalStock.Font = new System.Drawing.Font("Segoe UI Variable Display", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNewTotalStock.Location = new System.Drawing.Point(175, 33);
+            this.lblNewTotalStock.Name = "lblNewTotalStock";
+            this.lblNewTotalStock.Size = new System.Drawing.Size(36, 27);
+            this.lblNewTotalStock.TabIndex = 27;
+            this.lblNewTotalStock.Text = "---";
+            // 
             // btnBack
             // 
             this.btnBack.BackColor = System.Drawing.Color.Gainsboro;
@@ -373,17 +384,6 @@
             this.btnBack.TabIndex = 26;
             this.btnBack.Text = "<-Back";
             this.btnBack.UseVisualStyleBackColor = false;
-            // 
-            // lblNewTotalStock
-            // 
-            this.lblNewTotalStock.AutoSize = true;
-            this.lblNewTotalStock.BackColor = System.Drawing.Color.White;
-            this.lblNewTotalStock.Font = new System.Drawing.Font("Segoe UI Variable Display", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNewTotalStock.Location = new System.Drawing.Point(175, 33);
-            this.lblNewTotalStock.Name = "lblNewTotalStock";
-            this.lblNewTotalStock.Size = new System.Drawing.Size(36, 27);
-            this.lblNewTotalStock.TabIndex = 27;
-            this.lblNewTotalStock.Text = "---";
             // 
             // AddStock
             // 
@@ -446,7 +446,7 @@
         private System.Windows.Forms.Label lblCurrentStock;
         private System.Windows.Forms.Panel panelTop;
         private System.Windows.Forms.Label lblAdministrator;
-        private System.Windows.Forms.Label lblProduct;
+        private System.Windows.Forms.Label lblAddStock;
         private System.Windows.Forms.Label lblAdminAcc;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblSupplier;
