@@ -36,26 +36,36 @@ namespace UI
                 cmbCategory.Items.Clear();
                 foreach (CategoryInfo category in products.GetCategories()) cmbCategory.Items.Add(category);
                 cmbCategory.SelectedIndex = -1;
+
+                cmbSupplier.DataSource = null;
+                cmbSupplier.DisplayMember = "SupplierName";
+                cmbSupplier.ValueMember = "Id";
+                cmbSupplier.DataSource = products.GetSuppliers();
+                cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
+                cmbSupplier.SelectedIndex = -1;
                 if (editingId > 0)
                 {
                     ProductInfo product = products.GetProduct(editingId);
                     if (product == null) { MessageBox.Show("Product no longer exists."); Close(); return; }
                     txtProductCode.Text = product.ProductCode;
                     txtProductName.Text = product.ProductName;
-                    txtPrice.Text = product.Price.ToString("0.00");
+                    txtCostPrice.Text = product.Cost.ToString("0.00");
+                    txtSellingPrice.Text = product.Price.ToString("0.00");
                     txtQuantity.Text = product.Quantity.ToString();
                     for (int i = 0; i < cmbCategory.Items.Count; i++)
                         if (((CategoryInfo)cmbCategory.Items[i]).Id == product.CategoryId) cmbCategory.SelectedIndex = i;
                     if (!cmbUnitPerMeasure.Items.Contains(product.UnitOfMeasure))
                         cmbUnitPerMeasure.Items.Add(product.UnitOfMeasure);
                     cmbUnitPerMeasure.SelectedItem = product.UnitOfMeasure;
-                    lblProductRegistration.Text = "Edit Product";
+                    cmbSupplier.SelectedValue = product.SupplierId;
+                    lblAddProduct.Text = "Edit Product";
                     btnSave.Text = "Update";
                 }
                 else
                 {
                     txtProductName.Clear();
-                    txtPrice.Clear();
+                    txtCostPrice.Clear();
+                    txtSellingPrice.Clear();
                     txtQuantity.Clear();
                     txtProductCode.Clear();
                 }
@@ -84,7 +94,7 @@ namespace UI
             int stock;
             if (category == null || string.IsNullOrWhiteSpace(name) || name.Length > 100 ||
                 string.IsNullOrEmpty(unit) || string.IsNullOrWhiteSpace(txtProductCode.Text) ||
-                !decimal.TryParse(txtPrice.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out price) ||
+                !decimal.TryParse(txtCostPrice.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out price) ||
                 price < 0 || price > 9999999999999999m ||
                 !int.TryParse(txtQuantity.Text.Trim(), out stock) || stock < 0)
             {
@@ -124,6 +134,11 @@ namespace UI
                 LoadRegistration();
                 if (editingId == 0 && cmbCategory.SelectedItem != null) GenerateCode();
             }
+        }
+
+        private void btnBack_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

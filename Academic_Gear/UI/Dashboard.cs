@@ -216,8 +216,8 @@ namespace UI
 
         private void btnProductManagement_Click(object sender, EventArgs e)
         {
-            SetActiveNavButton(lblInventory);
-            OpenChild(new InventoryManagement());
+            SetActiveNavButton(btnProducts);
+            OpenChild(new ProductModule());
         }
 
         private void lblInventory_Click(object sender, EventArgs e)
@@ -229,6 +229,12 @@ namespace UI
         private void btnReports_Click(object sender, EventArgs e)
         {
             pnlReportSubmenu.Visible = !pnlReportSubmenu.Visible;
+        }
+
+        private void btnProducts_Click(object sender, EventArgs e)
+        {
+            SetActiveNavButton(btnProducts);
+            OpenChild(new ProductModule());
         }
     }
 }
