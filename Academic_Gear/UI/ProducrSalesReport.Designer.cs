@@ -29,12 +29,18 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnPrintReport = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lblTotalInventoryValue = new System.Windows.Forms.Label();
+            this.lblTotalSales = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.dgvProductSalesReport = new System.Windows.Forms.DataGridView();
+            this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colQuantitySold = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSalesAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
             this.dtpDateFrom = new System.Windows.Forms.DateTimePicker();
@@ -45,70 +51,52 @@
             this.lblAdminAcc = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dtpTo = new System.Windows.Forms.DateTimePicker();
-            this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colUnit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colQuantitySold = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colSalesAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProductSalesReport)).BeginInit();
             this.panelTop.SuspendLayout();
             this.SuspendLayout();
             // 
-            // btnCancel
+            // btnBack
             // 
-            this.btnCancel.BackColor = System.Drawing.SystemColors.HighlightText;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI Variable Text", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCancel.ForeColor = System.Drawing.SystemColors.MenuHighlight;
-            this.btnCancel.Location = new System.Drawing.Point(727, 611);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(162, 36);
-            this.btnCancel.TabIndex = 39;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            // 
-            // btnPrintReport
-            // 
-            this.btnPrintReport.BackColor = System.Drawing.SystemColors.MenuHighlight;
-            this.btnPrintReport.Font = new System.Drawing.Font("Segoe UI Variable Text", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPrintReport.ForeColor = System.Drawing.Color.Snow;
-            this.btnPrintReport.Location = new System.Drawing.Point(938, 611);
-            this.btnPrintReport.Name = "btnPrintReport";
-            this.btnPrintReport.Size = new System.Drawing.Size(162, 36);
-            this.btnPrintReport.TabIndex = 38;
-            this.btnPrintReport.Text = "Print Report";
-            this.btnPrintReport.UseVisualStyleBackColor = false;
+            this.btnBack.BackColor = System.Drawing.SystemColors.HighlightText;
+            this.btnBack.Font = new System.Drawing.Font("Segoe UI Variable Text", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.ForeColor = System.Drawing.SystemColors.MenuHighlight;
+            this.btnBack.Location = new System.Drawing.Point(33, 78);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(137, 30);
+            this.btnBack.TabIndex = 39;
+            this.btnBack.Text = "<- Back";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.panel1.Controls.Add(this.lblTotalInventoryValue);
+            this.panel1.Controls.Add(this.lblTotalSales);
             this.panel1.Controls.Add(this.label2);
-            this.panel1.Location = new System.Drawing.Point(106, 596);
+            this.panel1.Location = new System.Drawing.Point(429, 606);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(449, 65);
+            this.panel1.Size = new System.Drawing.Size(449, 55);
             this.panel1.TabIndex = 37;
             // 
-            // lblTotalInventoryValue
+            // lblTotalSales
             // 
-            this.lblTotalInventoryValue.AutoSize = true;
-            this.lblTotalInventoryValue.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalInventoryValue.ForeColor = System.Drawing.Color.Black;
-            this.lblTotalInventoryValue.Location = new System.Drawing.Point(251, 15);
-            this.lblTotalInventoryValue.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTotalInventoryValue.Name = "lblTotalInventoryValue";
-            this.lblTotalInventoryValue.Size = new System.Drawing.Size(41, 32);
-            this.lblTotalInventoryValue.TabIndex = 4;
-            this.lblTotalInventoryValue.Text = "---";
+            this.lblTotalSales.AutoSize = true;
+            this.lblTotalSales.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalSales.ForeColor = System.Drawing.Color.Black;
+            this.lblTotalSales.Location = new System.Drawing.Point(251, 13);
+            this.lblTotalSales.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTotalSales.Name = "lblTotalSales";
+            this.lblTotalSales.Size = new System.Drawing.Size(41, 32);
+            this.lblTotalSales.TabIndex = 4;
+            this.lblTotalSales.Text = "---";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(13, 15);
+            this.label2.Location = new System.Drawing.Point(13, 12);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(151, 32);
@@ -135,7 +123,7 @@
             this.colQuantitySold,
             this.colSalesAmount});
             this.dgvProductSalesReport.GridColor = System.Drawing.Color.DimGray;
-            this.dgvProductSalesReport.Location = new System.Drawing.Point(35, 152);
+            this.dgvProductSalesReport.Location = new System.Drawing.Point(35, 170);
             this.dgvProductSalesReport.Name = "dgvProductSalesReport";
             this.dgvProductSalesReport.ReadOnly = true;
             this.dgvProductSalesReport.RowHeadersWidth = 51;
@@ -144,10 +132,59 @@
             this.dgvProductSalesReport.Size = new System.Drawing.Size(1185, 430);
             this.dgvProductSalesReport.TabIndex = 36;
             // 
+            // colProductCode
+            // 
+            this.colProductCode.HeaderText = "PRODUCT CODE";
+            this.colProductCode.MinimumWidth = 6;
+            this.colProductCode.Name = "colProductCode";
+            this.colProductCode.ReadOnly = true;
+            // 
+            // colProductName
+            // 
+            this.colProductName.HeaderText = "PRODUCT NAME";
+            this.colProductName.MinimumWidth = 6;
+            this.colProductName.Name = "colProductName";
+            this.colProductName.ReadOnly = true;
+            // 
+            // colSupplier
+            // 
+            this.colSupplier.HeaderText = "SUPPLIER";
+            this.colSupplier.MinimumWidth = 6;
+            this.colSupplier.Name = "colSupplier";
+            this.colSupplier.ReadOnly = true;
+            // 
+            // colCategory
+            // 
+            this.colCategory.HeaderText = "CATEGORY";
+            this.colCategory.MinimumWidth = 6;
+            this.colCategory.Name = "colCategory";
+            this.colCategory.ReadOnly = true;
+            // 
+            // colUnit
+            // 
+            this.colUnit.HeaderText = "UNIT";
+            this.colUnit.MinimumWidth = 6;
+            this.colUnit.Name = "colUnit";
+            this.colUnit.ReadOnly = true;
+            // 
+            // colQuantitySold
+            // 
+            this.colQuantitySold.HeaderText = "QUANTITY SOLD";
+            this.colQuantitySold.MinimumWidth = 6;
+            this.colQuantitySold.Name = "colQuantitySold";
+            this.colQuantitySold.ReadOnly = true;
+            // 
+            // colSalesAmount
+            // 
+            this.colSalesAmount.HeaderText = "SALES AMOUNT";
+            this.colSalesAmount.MinimumWidth = 6;
+            this.colSalesAmount.Name = "colSalesAmount";
+            this.colSalesAmount.ReadOnly = true;
+            // 
             // cmbCategory
             // 
             this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.Location = new System.Drawing.Point(1058, 92);
+            this.cmbCategory.Location = new System.Drawing.Point(1058, 129);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(162, 24);
             this.cmbCategory.TabIndex = 35;
@@ -157,7 +194,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(945, 90);
+            this.label1.Location = new System.Drawing.Point(945, 127);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(107, 25);
             this.label1.TabIndex = 34;
@@ -165,7 +202,7 @@
             // 
             // dtpDateFrom
             // 
-            this.dtpDateFrom.Location = new System.Drawing.Point(155, 93);
+            this.dtpDateFrom.Location = new System.Drawing.Point(155, 130);
             this.dtpDateFrom.Name = "dtpDateFrom";
             this.dtpDateFrom.Size = new System.Drawing.Size(228, 22);
             this.dtpDateFrom.TabIndex = 33;
@@ -175,7 +212,7 @@
             this.lblReportAsOf.AutoSize = true;
             this.lblReportAsOf.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReportAsOf.ForeColor = System.Drawing.Color.Black;
-            this.lblReportAsOf.Location = new System.Drawing.Point(30, 90);
+            this.lblReportAsOf.Location = new System.Drawing.Point(30, 127);
             this.lblReportAsOf.Name = "lblReportAsOf";
             this.lblReportAsOf.Size = new System.Drawing.Size(119, 25);
             this.lblReportAsOf.TabIndex = 32;
@@ -237,7 +274,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(407, 91);
+            this.label3.Location = new System.Drawing.Point(407, 128);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(45, 25);
             this.label3.TabIndex = 40;
@@ -245,59 +282,10 @@
             // 
             // dtpTo
             // 
-            this.dtpTo.Location = new System.Drawing.Point(458, 94);
+            this.dtpTo.Location = new System.Drawing.Point(458, 131);
             this.dtpTo.Name = "dtpTo";
             this.dtpTo.Size = new System.Drawing.Size(228, 22);
             this.dtpTo.TabIndex = 41;
-            // 
-            // colProductCode
-            // 
-            this.colProductCode.HeaderText = "PRODUCT CODE";
-            this.colProductCode.MinimumWidth = 6;
-            this.colProductCode.Name = "colProductCode";
-            this.colProductCode.ReadOnly = true;
-            // 
-            // colProductName
-            // 
-            this.colProductName.HeaderText = "PRODUCT NAME";
-            this.colProductName.MinimumWidth = 6;
-            this.colProductName.Name = "colProductName";
-            this.colProductName.ReadOnly = true;
-            // 
-            // colSupplier
-            // 
-            this.colSupplier.HeaderText = "SUPPLIER";
-            this.colSupplier.MinimumWidth = 6;
-            this.colSupplier.Name = "colSupplier";
-            this.colSupplier.ReadOnly = true;
-            // 
-            // colCategory
-            // 
-            this.colCategory.HeaderText = "CATEGORY";
-            this.colCategory.MinimumWidth = 6;
-            this.colCategory.Name = "colCategory";
-            this.colCategory.ReadOnly = true;
-            // 
-            // colUnit
-            // 
-            this.colUnit.HeaderText = "UNIT";
-            this.colUnit.MinimumWidth = 6;
-            this.colUnit.Name = "colUnit";
-            this.colUnit.ReadOnly = true;
-            // 
-            // colQuantitySold
-            // 
-            this.colQuantitySold.HeaderText = "QUANTITY SOLD";
-            this.colQuantitySold.MinimumWidth = 6;
-            this.colQuantitySold.Name = "colQuantitySold";
-            this.colQuantitySold.ReadOnly = true;
-            // 
-            // colSalesAmount
-            // 
-            this.colSalesAmount.HeaderText = "SALES AMOUNT";
-            this.colSalesAmount.MinimumWidth = 6;
-            this.colSalesAmount.Name = "colSalesAmount";
-            this.colSalesAmount.ReadOnly = true;
             // 
             // ProductSalesReport
             // 
@@ -306,8 +294,7 @@
             this.ClientSize = new System.Drawing.Size(1262, 673);
             this.Controls.Add(this.dtpTo);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnPrintReport);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.dgvProductSalesReport);
             this.Controls.Add(this.cmbCategory);
@@ -329,10 +316,9 @@
 
         #endregion
 
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Button btnPrintReport;
+        private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label lblTotalInventoryValue;
+        private System.Windows.Forms.Label lblTotalSales;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.DataGridView dgvProductSalesReport;
         private System.Windows.Forms.ComboBox cmbCategory;
