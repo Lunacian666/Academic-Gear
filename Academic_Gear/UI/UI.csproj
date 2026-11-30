@@ -94,6 +94,12 @@
     <Compile Include="InventoryManagement.Designer.cs">
       <DependentUpon>InventoryManagement.cs</DependentUpon>
     </Compile>
+    <Compile Include="ProducrSalesReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ProducrSalesReport.Designer.cs">
+      <DependentUpon>ProducrSalesReport.cs</DependentUpon>
+    </Compile>
     <Compile Include="ProductModule.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -181,6 +187,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="InventoryManagement.resx">
       <DependentUpon>InventoryManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ProducrSalesReport.resx">
+      <DependentUpon>ProducrSalesReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ProductModule.resx">
       <DependentUpon>ProductModule.cs</DependentUpon>

@@ -27,7 +27,6 @@ namespace UI
             FormClosed += Dashboard_FormClosed;
 
             btnSupplier.Click += (s, e) => OpenChild(new SupplierManagement());
-            btnReports.Click += (s, e) => OpenChild(new ReportsForm());
             btnManageAcc.Click += (s, e) => OpenChild(new ManageAccountCashier());
             btnHome.Click += (s, e) =>
             {
@@ -125,8 +124,7 @@ namespace UI
             {
                 btnHome,
                 lblInventory,
-                btnReports,
-                btnSalesHistory,
+                btnProductSalesReport,
                 btnSupplier,
                 btnManageAcc
             };
@@ -208,12 +206,6 @@ namespace UI
             Close();
         }
 
-        private void btnSalesHistory_Click(object sender, EventArgs e)
-        {
-            SetActiveNavButton(btnSalesHistory);
-            OpenChild(new SalesHistory());
-        }
-
         private void btnProductManagement_Click(object sender, EventArgs e)
         {
             SetActiveNavButton(btnProducts);
@@ -226,15 +218,18 @@ namespace UI
             OpenChild(new InventoryManagement());
         }
 
-        private void btnReports_Click(object sender, EventArgs e)
-        {
-            pnlReportSubmenu.Visible = !pnlReportSubmenu.Visible;
-        }
-
         private void btnProducts_Click(object sender, EventArgs e)
         {
             SetActiveNavButton(btnProducts);
             OpenChild(new ProductModule());
+        }
+
+        private void btnProductSalesReport_Click(object sender, EventArgs e)
+        {
+            using (ProductSalesReport form = new ProductSalesReport())
+            {
+                form.ShowDialog(this);
+            }
         }
     }
 }

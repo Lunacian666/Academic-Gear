@@ -48,8 +48,8 @@
             this.colStockValue = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
             this.lblTotalInventoryValue = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
             this.btnPrintReport = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
@@ -249,18 +249,6 @@
             this.panel1.Size = new System.Drawing.Size(533, 65);
             this.panel1.TabIndex = 28;
             // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(13, 15);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(280, 32);
-            this.label2.TabIndex = 4;
-            this.label2.Text = "Total Inventory Value:";
-            // 
             // lblTotalInventoryValue
             // 
             this.lblTotalInventoryValue.AutoSize = true;
@@ -272,6 +260,18 @@
             this.lblTotalInventoryValue.Size = new System.Drawing.Size(41, 32);
             this.lblTotalInventoryValue.TabIndex = 4;
             this.lblTotalInventoryValue.Text = "---";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Black;
+            this.label2.Location = new System.Drawing.Point(13, 15);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(280, 32);
+            this.label2.TabIndex = 4;
+            this.label2.Text = "Total Inventory Value:";
             // 
             // btnPrintReport
             // 

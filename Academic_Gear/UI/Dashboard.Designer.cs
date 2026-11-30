@@ -22,19 +22,14 @@
             this.lblHome = new System.Windows.Forms.Label();
             this.lblAdminAcc = new System.Windows.Forms.Label();
             this.panelLeft = new System.Windows.Forms.Panel();
-            this.btnSalesReport = new System.Windows.Forms.Button();
-            this.btnInventoryReport = new System.Windows.Forms.Button();
             this.btnProducts = new System.Windows.Forms.Button();
             this.lblBrand = new System.Windows.Forms.Label();
             this.btnHome = new System.Windows.Forms.Button();
             this.lblInventory = new System.Windows.Forms.Button();
-            this.btnReports = new System.Windows.Forms.Button();
-            this.btnSalesHistory = new System.Windows.Forms.Button();
             this.btnSupplier = new System.Windows.Forms.Button();
             this.btnManageAcc = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.btnLogout = new System.Windows.Forms.Button();
-            this.pnlReportSubmenu = new System.Windows.Forms.FlowLayoutPanel();
             this.panelMain = new System.Windows.Forms.Panel();
             this.panelActivity = new System.Windows.Forms.Panel();
             this.dgvRecentActivity = new System.Windows.Forms.DataGridView();
@@ -49,6 +44,7 @@
             this.lblTotalProductsValue = new System.Windows.Forms.Label();
             this.lblTotalProductsTitle = new System.Windows.Forms.Label();
             this.lblWelcomeAdmin = new System.Windows.Forms.Label();
+            this.btnProductSalesReport = new System.Windows.Forms.Button();
             this.panelTop.SuspendLayout();
             this.panelLeft.SuspendLayout();
             this.panelMain.SuspendLayout();
@@ -114,59 +110,21 @@
             // 
             this.panelLeft.BackColor = System.Drawing.Color.Gainsboro;
             this.panelLeft.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panelLeft.Controls.Add(this.btnSalesReport);
-            this.panelLeft.Controls.Add(this.btnInventoryReport);
+            this.panelLeft.Controls.Add(this.btnProductSalesReport);
             this.panelLeft.Controls.Add(this.btnProducts);
             this.panelLeft.Controls.Add(this.lblBrand);
             this.panelLeft.Controls.Add(this.btnHome);
             this.panelLeft.Controls.Add(this.lblInventory);
-            this.panelLeft.Controls.Add(this.btnReports);
-            this.panelLeft.Controls.Add(this.btnSalesHistory);
             this.panelLeft.Controls.Add(this.btnSupplier);
             this.panelLeft.Controls.Add(this.btnManageAcc);
             this.panelLeft.Controls.Add(this.label2);
             this.panelLeft.Controls.Add(this.btnLogout);
-            this.panelLeft.Controls.Add(this.pnlReportSubmenu);
             this.panelLeft.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelLeft.Location = new System.Drawing.Point(0, 71);
             this.panelLeft.Margin = new System.Windows.Forms.Padding(4);
             this.panelLeft.Name = "panelLeft";
             this.panelLeft.Size = new System.Drawing.Size(286, 767);
             this.panelLeft.TabIndex = 1;
-            // 
-            // btnSalesReport
-            // 
-            this.btnSalesReport.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnSalesReport.FlatAppearance.BorderSize = 0;
-            this.btnSalesReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSalesReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSalesReport.ForeColor = System.Drawing.Color.Black;
-            this.btnSalesReport.Location = new System.Drawing.Point(47, 383);
-            this.btnSalesReport.Margin = new System.Windows.Forms.Padding(4);
-            this.btnSalesReport.Name = "btnSalesReport";
-            this.btnSalesReport.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.btnSalesReport.Size = new System.Drawing.Size(234, 38);
-            this.btnSalesReport.TabIndex = 20;
-            this.btnSalesReport.Text = "Sales";
-            this.btnSalesReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSalesReport.UseVisualStyleBackColor = false;
-            // 
-            // btnInventoryReport
-            // 
-            this.btnInventoryReport.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnInventoryReport.FlatAppearance.BorderSize = 0;
-            this.btnInventoryReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInventoryReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnInventoryReport.ForeColor = System.Drawing.Color.Black;
-            this.btnInventoryReport.Location = new System.Drawing.Point(47, 337);
-            this.btnInventoryReport.Margin = new System.Windows.Forms.Padding(4);
-            this.btnInventoryReport.Name = "btnInventoryReport";
-            this.btnInventoryReport.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.btnInventoryReport.Size = new System.Drawing.Size(226, 38);
-            this.btnInventoryReport.TabIndex = 19;
-            this.btnInventoryReport.Text = "Inventory";
-            this.btnInventoryReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInventoryReport.UseVisualStyleBackColor = false;
             // 
             // btnProducts
             // 
@@ -233,42 +191,6 @@
             this.lblInventory.UseVisualStyleBackColor = false;
             this.lblInventory.Click += new System.EventHandler(this.lblInventory_Click);
             // 
-            // btnReports
-            // 
-            this.btnReports.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnReports.FlatAppearance.BorderSize = 0;
-            this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReports.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
-            this.btnReports.ForeColor = System.Drawing.Color.Black;
-            this.btnReports.Location = new System.Drawing.Point(7, 295);
-            this.btnReports.Margin = new System.Windows.Forms.Padding(4);
-            this.btnReports.Name = "btnReports";
-            this.btnReports.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.btnReports.Size = new System.Drawing.Size(261, 44);
-            this.btnReports.TabIndex = 13;
-            this.btnReports.Text = "Reports";
-            this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReports.UseVisualStyleBackColor = false;
-            this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
-            // 
-            // btnSalesHistory
-            // 
-            this.btnSalesHistory.BackColor = System.Drawing.Color.Gainsboro;
-            this.btnSalesHistory.FlatAppearance.BorderSize = 0;
-            this.btnSalesHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSalesHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
-            this.btnSalesHistory.ForeColor = System.Drawing.Color.Black;
-            this.btnSalesHistory.Location = new System.Drawing.Point(12, 424);
-            this.btnSalesHistory.Margin = new System.Windows.Forms.Padding(4);
-            this.btnSalesHistory.Name = "btnSalesHistory";
-            this.btnSalesHistory.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
-            this.btnSalesHistory.Size = new System.Drawing.Size(261, 44);
-            this.btnSalesHistory.TabIndex = 14;
-            this.btnSalesHistory.Text = "Sales History";
-            this.btnSalesHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSalesHistory.UseVisualStyleBackColor = false;
-            this.btnSalesHistory.Click += new System.EventHandler(this.btnSalesHistory_Click);
-            // 
             // btnSupplier
             // 
             this.btnSupplier.BackColor = System.Drawing.Color.Gainsboro;
@@ -293,7 +215,7 @@
             this.btnManageAcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnManageAcc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnManageAcc.ForeColor = System.Drawing.Color.Black;
-            this.btnManageAcc.Location = new System.Drawing.Point(12, 476);
+            this.btnManageAcc.Location = new System.Drawing.Point(11, 350);
             this.btnManageAcc.Margin = new System.Windows.Forms.Padding(4);
             this.btnManageAcc.Name = "btnManageAcc";
             this.btnManageAcc.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
@@ -308,7 +230,7 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.label2.ForeColor = System.Drawing.Color.DimGray;
-            this.label2.Location = new System.Drawing.Point(19, 543);
+            this.label2.Location = new System.Drawing.Point(20, 398);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(237, 20);
@@ -322,7 +244,7 @@
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.Location = new System.Drawing.Point(22, 576);
+            this.btnLogout.Location = new System.Drawing.Point(23, 431);
             this.btnLogout.Margin = new System.Windows.Forms.Padding(4);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(245, 42);
@@ -330,13 +252,6 @@
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
             this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
-            // 
-            // pnlReportSubmenu
-            // 
-            this.pnlReportSubmenu.Location = new System.Drawing.Point(33, 337);
-            this.pnlReportSubmenu.Name = "pnlReportSubmenu";
-            this.pnlReportSubmenu.Size = new System.Drawing.Size(242, 97);
-            this.pnlReportSubmenu.TabIndex = 21;
             // 
             // panelMain
             // 
@@ -513,6 +428,24 @@
             this.lblWelcomeAdmin.TabIndex = 2;
             this.lblWelcomeAdmin.Text = "Welcome, Admin";
             // 
+            // btnProductSalesReport
+            // 
+            this.btnProductSalesReport.BackColor = System.Drawing.Color.Gainsboro;
+            this.btnProductSalesReport.FlatAppearance.BorderSize = 0;
+            this.btnProductSalesReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProductSalesReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.5F, System.Drawing.FontStyle.Bold);
+            this.btnProductSalesReport.ForeColor = System.Drawing.Color.Black;
+            this.btnProductSalesReport.Location = new System.Drawing.Point(12, 296);
+            this.btnProductSalesReport.Margin = new System.Windows.Forms.Padding(4);
+            this.btnProductSalesReport.Name = "btnProductSalesReport";
+            this.btnProductSalesReport.Padding = new System.Windows.Forms.Padding(13, 0, 0, 0);
+            this.btnProductSalesReport.Size = new System.Drawing.Size(261, 44);
+            this.btnProductSalesReport.TabIndex = 19;
+            this.btnProductSalesReport.Text = "Product Sales Report";
+            this.btnProductSalesReport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnProductSalesReport.UseVisualStyleBackColor = false;
+            this.btnProductSalesReport.Click += new System.EventHandler(this.btnProductSalesReport_Click);
+            // 
             // Dashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -571,12 +504,8 @@
         private System.Windows.Forms.Button btnManageAcc;
         private System.Windows.Forms.Button btnSupplier;
         private System.Windows.Forms.Button btnHome;
-        private System.Windows.Forms.Button btnSalesHistory;
         private System.Windows.Forms.Button lblInventory;
-        private System.Windows.Forms.Button btnReports;
         private System.Windows.Forms.Button btnProducts;
-        private System.Windows.Forms.Button btnInventoryReport;
-        private System.Windows.Forms.Button btnSalesReport;
-        private System.Windows.Forms.FlowLayoutPanel pnlReportSubmenu;
+        private System.Windows.Forms.Button btnProductSalesReport;
     }
 }
