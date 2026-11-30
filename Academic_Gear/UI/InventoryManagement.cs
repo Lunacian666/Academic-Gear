@@ -14,6 +14,12 @@ namespace UI
         public InventoryManagement()
         {
             InitializeComponent();
+            {
+                LoadProducts();
+            };
+            btnView.Click += btnView_Click;
+            btnEdit.Click += btnEdit_Click;
+            btnRemove.Click += btnRemove_Click;
             dgvProductManagement.ReadOnly = true;
             dgvProductManagement.AllowUserToAddRows = false;
             dgvProductManagement.AllowUserToDeleteRows = false;
@@ -96,8 +102,35 @@ namespace UI
             }
         }
 
+
         private void LoadProducts()
         {
+            if (loading)
+                return;
+
+            try
+            {
+                string search = txtSearchProduct.Text.Trim();
+
+                if (string.Equals(
+                    search,
+                    "Search by product name...",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    search = "";
+                }
+
+                int? category =
+                    (cmbCategories.SelectedItem as CategoryInfo)?.Id;
+
+                var productList = products.GetProducts(search, category);
+
+                if (chkLowStock.Checked)
+                {
+                    productList = productList
+                        .Where(p => p.Quantity <= 5)
+                        .ToList();
+                }
             if (loading) return;
             try
             {
@@ -113,6 +146,25 @@ namespace UI
                 dgvProductManagement.Rows.Clear();
                 foreach (ProductInfo product in filtered)
                 {
+                    int row = dgvProductManagement.Rows.Add(
+                        product.ProductCode,
+                        product.ProductName,
+                        product.SupplierName ?? "",
+                        product.CategoryName,
+                        product.Price.ToString("N2"),
+                        product.Quantity
+                    );
+
+                    dgvProductManagement.Rows[row].Tag = product;
+                }
+
+                dgvProductManagement.ClearSelection();
+                dgvProductManagement.Refresh();
+            }
+            catch (Exception ex)
+            {
+                ShowError(ex);
+            }
                     int row = dgvProductManagement.Rows.Add(product.ProductCode, product.ProductName,
                         product.SupplierName, product.CategoryName, product.Price.ToString("N2"), product.Quantity);
                     dgvProductManagement.Rows[row].Tag = product;

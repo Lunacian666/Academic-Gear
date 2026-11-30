@@ -13,6 +13,9 @@ namespace UI
         public ProductModule()
         {
             InitializeComponent();
+
+            txtSearchProduct.Enter += txtSearchProduct_Enter;
+            txtSearchProduct.Leave += txtSearchProduct_Leave;
             dgvProducts.AutoGenerateColumns = false;
             dgvProducts.AllowUserToAddRows = false;
             dgvProducts.AllowUserToDeleteRows = false;
@@ -20,18 +23,13 @@ namespace UI
             dgvProducts.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvProducts.MultiSelect = false;
             dgvProducts.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvProducts.DefaultCellStyle.BackColor = Color.White;
-            dgvProducts.DefaultCellStyle.ForeColor = Color.Black;
-            dgvProducts.DefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
-            dgvProducts.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgvProducts.RowsDefaultCellStyle.ForeColor = Color.Black;
-            dgvProducts.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
-            dgvProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.WhiteSmoke;
 
-            string[] fields = { "ProductCode", "ProductName", "SupplierName", "CategoryName", "Quantity", "UnitOfMeasure", "Cost", "Price" };
-            if (dgvProducts.Columns.Count != fields.Length)
-                throw new InvalidOperationException("The Product Module must contain eight product columns.");
-            for (int i = 0; i < fields.Length; i++)
+            LoadProducts();
+        }
+
+        private void btnAddStock_Click(object sender, EventArgs e)
+        {
+            if (dgvProducts.CurrentRow == null || dgvProducts.CurrentRow.IsNewRow)
             {
                 dgvProducts.Columns[i].DataPropertyName = fields[i];
                 dgvProducts.Columns[i].DefaultCellStyle.ForeColor = Color.Black;
@@ -52,10 +50,32 @@ namespace UI
             Shown += (s, e) => LoadProducts();
         }
 
-        private void LoadProducts()
+
+        private void LoadProducts(string search = "")
         {
-            if (loading) return;
-            try
+            ProductRepo repository = new ProductRepo();
+
+            if (search == "Search by product name...")
+                search = "";
+
+            var products = repository.GetProducts(search.Trim());
+
+            dgvProducts.DataSource = null;
+            dgvProducts.AutoGenerateColumns = false;
+
+            dgvProducts.Columns[0].DataPropertyName = "ProductCode";
+            dgvProducts.Columns[1].DataPropertyName = "ProductName";
+            dgvProducts.Columns[2].DataPropertyName = "SupplierName";
+            dgvProducts.Columns[3].DataPropertyName = "CategoryName";
+            dgvProducts.Columns[4].DataPropertyName = "Quantity";
+            dgvProducts.Columns[5].DataPropertyName = "UnitOfMeasure";
+            dgvProducts.Columns[6].DataPropertyName = "Cost";
+            dgvProducts.Columns[7].DataPropertyName = "Price";
+
+            dgvProducts.DataSource = products;
+            dgvProducts.ClearSelection();
+
+            foreach (DataGridViewColumn column in dgvProducts.Columns)
             {
                 loading = true;
                 string search = txtSearchProduct.Text == "Search by product name..." ? "" : txtSearchProduct.Text.Trim();
@@ -110,6 +130,25 @@ namespace UI
         {
         }
 
+        private void txtSearchProduct_TextChanged(object sender, EventArgs e)
+        {
+            LoadProducts(txtSearchProduct.Text);
+        }
+
+        private void txtSearchProduct_Enter(object sender, EventArgs e)
+        {
+            if(txtSearchProduct.Text == "Search by product name...")
+            {
+                txtSearchProduct.Clear();
+            }
+        }
+        private void txtSearchProduct_Leave(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtSearchProduct.Text))
+            {
+                txtSearchProduct.Text = "Search by product name...";
+            }
+        }
         private void btnBack_Click(object sender, EventArgs e) { Close(); }
     }
 }
